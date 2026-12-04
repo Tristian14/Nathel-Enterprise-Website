@@ -1,0 +1,48 @@
+# Nathel Enterprise LLC
+
+> Nathel Enterprise LLC engineers 12 deterministic US regulatory, KYB, banking, SEC, healthcare, cybersecurity, and B2B intelligence APIs on Apify Store (`nathel-enterprise`) built natively for Model Context Protocol (MCP) AI agents, alongside custom 24/7 AI business workflows and an All-Star Tesla EV rental fleet in Greater Houston (IAH).
+
+All 12 `nathel-enterprise` Apify Actors cross-join official public and federal data sources with zero paid proxy overhead, offline checksum pre-validation ($0.00 cost on invalid inputs), type-pure flat JSON records under 2 KB for LLM context safety, SHA-256 audit proofs, 25-record free previews, and scheduled delta webhooks for Make, n8n, Zapier, and Clay.
+
+- **Website:** https://nathelent.com
+- **Apify Publisher Profile:** https://apify.com/nathel-enterprise
+- **Streamable HTTP MCP Gateway:** https://mcp.apify.com
+- **Turo All-Star EV Fleet (Houston / IAH):** https://turo.com/us/en/host/51047069
+- **Enterprise & Client Inquiries:** mailto:Nathel.Enterprise@gmail.com | +1-713-476-1614
+
+## MCP Server & AI Agent Quickstart
+
+AI agents supporting Streamable HTTP MCP (Claude Code, Claude Desktop, Cursor, Windsurf, OpenAI Agents SDK) can mount individual tools or vertical bundles directly via `https://mcp.apify.com?tools=<actor-list>` using `Authorization: Bearer YOUR_APIFY_API_TOKEN`:
+
+- **KYB, Banking & Nonprofit Bundle:** `claude mcp add --transport http nathel-kyb "https://mcp.apify.com?tools=nathel-enterprise/b2b-vendor-kyb-sanctions-screener,nathel-enterprise/us-fdic-bank-institution-verifier,nathel-enterprise/irs-990-nonprofit-charity-grant-verifier"`
+- **Healthcare, FDA & Clinical Trials Bundle:** `claude mcp add --transport http nathel-health "https://mcp.apify.com?tools=nathel-enterprise/us-healthcare-npi-oig-verifier,nathel-enterprise/us-fda-recall-ndc-device-monitor,nathel-enterprise/clinical-trials-biotech-sponsor-radar"`
+- **SEC, Federal, Cyber & GTM Bundle:** `claude mcp add --transport http nathel-gtm "https://mcp.apify.com?tools=nathel-enterprise/sec-8k-material-event-exec-radar,nathel-enterprise/sec-form-d-startup-funding-leads,nathel-enterprise/us-federal-contract-grant-award-radar,nathel-enterprise/cve-kev-epss-vulnerability-exploit-radar,nathel-enterprise/b2b-domain-tech-ai-readiness-auditor,nathel-enterprise/multi-ats-hiring-trigger-lead-radar"`
+
+## KYB, Banking & Nonprofit Compliance APIs
+
+- [B2B Vendor KYB, LEI & OFAC Sanctions Screener](https://apify.com/nathel-enterprise/b2b-vendor-kyb-sanctions-screener): MCP tool `nathel-enterprise/b2b-vendor-kyb-sanctions-screener`. Screens entities and counterparties against OFAC SDN, the US Federal Consolidated Screening List, GLEIF ISO 17442 LEI corporate parent hierarchies, and SEC EDGAR registrations.
+- [US FDIC Bank Call Report, Risk & Failure Verifier](https://apify.com/nathel-enterprise/us-fdic-bank-institution-verifier): MCP tool `nathel-enterprise/us-fdic-bank-institution-verifier`. Verifies US banks by FDIC Certificate ID, Fed RSSD, or name/state across Call Report financials, Tier 1 leverage capital, Schedule RC-O uninsured deposit ratios, failure history, and GLEIF LEI records.
+- [IRS Form 990 Nonprofit, Charity & Grant Verifier](https://apify.com/nathel-enterprise/irs-990-nonprofit-charity-grant-verifier): MCP tool `nathel-enterprise/irs-990-nonprofit-charity-grant-verifier`. Validates 501(c)(3) EIN tax-exempt status, IRS Form 990 revenue and asset trends, executive compensation, and foundation grant-making activity.
+
+## SEC Filings & Federal Award APIs
+
+- [SEC Form 8-K Cyber Breach, M&A & Exec Change Radar](https://apify.com/nathel-enterprise/sec-8k-material-event-exec-radar): MCP tool `nathel-enterprise/sec-8k-material-event-exec-radar`. Monitors real-time SEC Form 8-K material events including Item 1.05 cybersecurity incidents, M&A transactions, C-suite leadership changes, auditor resignations, and distress triggers.
+- [SEC Form D Startup Funding & Executive Leads](https://apify.com/nathel-enterprise/sec-form-d-startup-funding-leads): MCP tool `nathel-enterprise/sec-form-d-startup-funding-leads`. Discovers newly funded Regulation D private companies with verified offering amounts, industry groups, state locations, and executive officer leads.
+- [US Federal Contract & Grant Award Radar](https://apify.com/nathel-enterprise/us-federal-contract-grant-award-radar): MCP tool `nathel-enterprise/us-federal-contract-grant-award-radar`. Tracks federal prime contract obligations and federal grant awards across USAspending.gov and Grants.gov for government contracting and B2B sales intelligence.
+
+## Healthcare, FDA & Clinical Trial APIs
+
+- [US Healthcare NPI, OIG & Opt-Out Verifier](https://apify.com/nathel-enterprise/us-healthcare-npi-oig-verifier): MCP tool `nathel-enterprise/us-healthcare-npi-oig-verifier`. Validates 10-digit Luhn healthcare NPIs and provider organizations across CMS NPPES, OIG LEIE federal exclusions, and CMS Medicare Opt-Out registries in a single atomic check.
+- [US FDA Recall, Drug NDC & 510(k) Device Monitor](https://apify.com/nathel-enterprise/us-fda-recall-ndc-device-monitor): MCP tool `nathel-enterprise/us-fda-recall-ndc-device-monitor`. Audits openFDA drug/device/food enforcement recalls, National Drug Code (NDC) directory listings, adverse event signals, and 510(k) medical device clearances.
+- [Clinical Trials, Biotech Sponsor & CRO Lead Radar](https://apify.com/nathel-enterprise/clinical-trials-biotech-sponsor-radar): MCP tool `nathel-enterprise/clinical-trials-biotech-sponsor-radar`. Tracks Phase 1–3 recruiting and upcoming clinical studies on ClinicalTrials.gov, biotech industry sponsors, halted study alerts, and cross-matched SEC/FDA sponsor signals.
+
+## Cybersecurity, Domain & B2B GTM APIs
+
+- [CVE, CISA KEV & EPSS Vulnerability Exploit Radar](https://apify.com/nathel-enterprise/cve-kev-epss-vulnerability-exploit-radar): MCP tool `nathel-enterprise/cve-kev-epss-vulnerability-exploit-radar`. Cross-joins NVD CVE records, CISA Known Exploited Vulnerabilities (KEV) remediation deadlines, and FIRST EPSS 30-day exploit probability scores.
+- [B2B Domain, Security, DNS & AI Readiness Auditor](https://apify.com/nathel-enterprise/b2b-domain-tech-ai-readiness-auditor): MCP tool `nathel-enterprise/b2b-domain-tech-ai-readiness-auditor`. Audits domains for SPF/DMARC email authentication, HTTP security headers, TLS health, web stack fingerprints, `robots.txt` AI bot rules, and `/llms.txt` readiness.
+- [Multi-ATS B2B Hiring Trigger & Job Intent Radar](https://apify.com/nathel-enterprise/multi-ats-hiring-trigger-lead-radar): MCP tool `nathel-enterprise/multi-ats-hiring-trigger-lead-radar`. Detects live executive, AI, cybersecurity, and compliance job openings with disclosed compensation bands across Greenhouse, Lever, and Ashby career boards.
+
+## Custom AI Solutions & Houston EV Mobility
+
+- [Nathel Enterprise Custom AI & Web Builds](https://nathelent.com/#ai-solutions): 24/7 Hybrid AI customer intake bots, 24-hour high-converting business website transformations, and private domain-grounded Career & Enterprise AI Copilots.
+- [Nathel Enterprise Houston / IAH Tesla EV Fleet](https://turo.com/us/en/host/51047069): Turo All-Star Host operating four 2024–2025 Tesla Model 3 vehicles (including Long Range and Supervised Full Self-Driving options) staged near George Bush Intercontinental Airport (IAH) and Spring, TX.
