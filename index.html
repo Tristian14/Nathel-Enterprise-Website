@@ -1,432 +1,1379 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nathel Enterprise | AI & EV Solutions</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-        
-        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathel Enterprise LLC | B2B Compliance APIs, Custom AI Agents &amp; Houston EV Fleet</title>
+  <meta name="description" content="Nathel Enterprise LLC engineers deterministic US regulatory, KYB, healthcare, SEC, and GTM APIs on Apify (MCP-ready), custom AI agents, and premium Tesla EV rentals near Houston IAH." />
+  <meta name="keywords" content="Nathel Enterprise, Apify Actors, MCP tools, KYB API, OFAC sanctions API, NPI OIG verifier, FDIC bank verifier, SEC Form 8-K API, SEC Form D leads, clinical trials API, Houston Tesla rental IAH, custom AI agents" />
+  <link rel="canonical" href="https://nathelent.com/" />
 
-        .btn-base {
-            padding: 0.75rem 1.5rem;
-            font-weight: 700;
-            transition: all 0.2s ease-in-out;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 0.875rem;
-            border: 2px solid black;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-        .btn-primary { background-color: black; color: white; }
-        .btn-primary:hover { background-color: #262626; transform: translateY(-2px); }
-        .btn-primary:active { transform: translateY(1px); }
-        
-        .btn-secondary { background-color: white; color: black; }
-        .btn-secondary:hover { background-color: #f5f5f5; transform: translateY(-2px); }
-        .btn-secondary:active { transform: translateY(1px); }
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nathel Enterprise LLC | B2B Data APIs, AI Agents &amp; EV Mobility" />
+  <meta property="og:description" content="12 deterministic US regulatory &amp; B2B intelligence APIs built for MCP AI agents, custom 24/7 AI bots, and All-Star Tesla EV rentals in Greater Houston." />
+  <meta property="og:url" content="https://nathelent.com/" />
 
-        /* Navigation Views */
-        .view-section {
-            display: none;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.3s ease-out;
-        }
-        .view-section.active {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
+  <!-- Structured Data for Google & AI Search Crawlers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Nathel Enterprise LLC",
+    "url": "https://nathelent.com",
+    "email": "Nathel.Enterprise@gmail.com",
+    "telephone": "+1-713-476-1614",
+    "founder": {
+      "@type": "Person",
+      "name": "Tristian Anderson"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Houston",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://apify.com/nathel-enterprise",
+      "https://turo.com/us/en/host/51047069"
+    ]
+  }
+  </script>
 
-        .brutalist-card {
-            border: 4px solid black;
-            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            touch-action: manipulation;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            cursor: pointer;
-        }
-        .brutalist-card:hover {
-            transform: translate(-4px, -4px);
-            box-shadow: 12px 12px 0px 0px rgba(0,0,0,1);
-        }
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: #0f1014;
+      --surface-elevated: #16181f;
+      --border: #242731;
+      --border-hover: #eab308;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --gold: #eab308;
+      --gold-bright: #facc15;
+      --gold-dim: rgba(234, 179, 8, 0.12);
+      --green: #22c55e;
+      --max-w: 1200px;
+      --radius: 12px;
+    }
 
-        .input-brutalist {
-            border: 2px solid black;
-            padding: 0.75rem;
-            width: 100%;
-            font-weight: 600;
-            font-size: 0.875rem;
-            outline: none;
-            transition: all 0.2s;
-        }
-        .input-brutalist:focus {
-            background-color: #f9fafb;
-            box-shadow: 4px 4px 0px 0px black;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Chat Bubbles */
-        .chat-bubble {
-            max-width: 85%;
-            padding: 1rem;
-            border-radius: 1rem;
-            margin-bottom: 1rem;
-            font-weight: 500;
-            line-height: 1.4;
-        }
-        .bubble-bot { background: #f3f4f6; color: black; border: 2px solid black; border-bottom-left-radius: 0; align-self: flex-start; }
-        .bubble-user { background: black; color: white; border-bottom-right-radius: 0; align-self: flex-end; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
 
-        .typing-dot { width: 6px; height: 6px; background: #9ca3af; border-radius: 50%; display: inline-block; animation: dotPulse 1s infinite ease-in-out; }
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-        @keyframes dotPulse { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.5); opacity: 1; } }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
 
-        /* Floating Widget */
-        #site-chat-widget { z-index: 1000; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .widget-open { transform: scale(1); opacity: 1; pointer-events: auto; }
-        .widget-closed { transform: scale(0.9); opacity: 0; pointer-events: none; }
-    </style>
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 6, 8, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #050505 !important;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.11), transparent 55%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      max-width: 920px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-bright);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #050505;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .metric-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-value span {
+      color: var(--gold-bright);
+    }
+
+    .metric-label {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 680px;
+      margin-top: 8px;
+      font-size: 1rem;
+    }
+
+    /* Controls Bar for API Catalog */
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--gold);
+      color: #050505;
+      border-color: var(--gold);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 260px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Actor Grid */
+    .actor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .actor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .actor-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .actor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .actor-card h3 {
+      font-size: 1.05rem;
+      font-weight: 750;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .actor-slug {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    .actor-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .actor-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .card-btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .card-btn-gold {
+      background: var(--gold);
+      color: #050505;
+      border: 1px solid var(--gold);
+    }
+
+    .card-btn-gold:hover {
+      background: var(--gold-bright);
+    }
+
+    .card-btn-dark {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .card-btn-dark:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* MCP Bundle Box */
+    .mcp-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .code-box {
+      position: relative;
+      background: #050507;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      overflow-x: auto;
+    }
+
+    .code-box pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-all;
+      padding-right: 90px;
+    }
+
+    .copy-floating {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: #050505;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .copy-floating:hover {
+      background: var(--gold-bright);
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .spec-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* 3-Column Feature Cards (AI Solutions & EV Fleet) */
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card.featured {
+      border-color: rgba(234, 179, 8, 0.65);
+      box-shadow: 0 0 28px rgba(234, 179, 8, 0.06);
+    }
+
+    .feature-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .check-list li {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    /* EV Fleet Grid */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .vehicle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vehicle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Contact Section */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+    }
+
+    .contact-info-box,
+    .contact-form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .info-item {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .info-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .info-val a:hover {
+      color: var(--gold-bright);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #07070a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gold);
+      color: #050505;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .actor-grid,
+      .three-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px 24px;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .actor-grid,
+      .three-col,
+      .two-col,
+      .fleet-grid,
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-white text-black selection:bg-black selection:text-white">
+<body>
 
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed w-full top-0 z-50 bg-white h-20 border-b-2 border-black">
-        <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-            <a href="#home" class="flex items-center">
-                <span class="text-lg md:text-xl font-black tracking-tighter uppercase">Nathel Enterprise</span>
-            </a>
-            
-            <div class="hidden lg:flex items-center gap-8 text-xs font-bold tracking-widest uppercase mt-1">
-                <a href="#individuals" class="hover:line-through decoration-2 underline-offset-4">Individuals</a>
-                <a href="#solutions" class="hover:line-through decoration-2 underline-offset-4">Businesses</a>
-                <a href="#fleet" class="hover:line-through decoration-2 underline-offset-4">EV Fleet</a>
-                <a href="#contact" class="btn-base btn-primary py-2 px-4 text-xs">Contact Us</a>
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand">
+        <span class="brand-mark">NE</span>
+        <span>Nathel Enterprise</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">Menu ☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#apis">Apify APIs (12)</a>
+        <a href="#mcp">1-Click MCP</a>
+        <a href="#ai-solutions">Custom AI</a>
+        <a href="#ev-fleet">EV Fleet</a>
+        <a href="#contact">Contact</a>
+        <a href="https://apify.com/nathel-enterprise" target="_blank" rel="noopener" class="nav-cta">Apify Store ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">
+        <span class="pulse-dot"></span>
+        Nathel Enterprise LLC • Houston, TX • Agentic Data &amp; Mobility
+      </div>
+      <h1>Deterministic B2B Data APIs, <span>Custom AI Agents</span> &amp; Executive EV Mobility.</h1>
+      <p>
+        We engineer zero-hallucination US regulatory, KYB, healthcare, and GTM APIs built natively for Model Context Protocol (MCP) AI agents, deploy custom 24/7 AI business workflows, and operate an All-Star Tesla fleet staged near Houston IAH.
+      </p>
+
+      <div class="btn-row">
+        <a href="#apis" class="btn btn-primary">Explore 12 Apify APIs</a>
+        <a href="#mcp" class="btn btn-outline">Copy 1-Click MCP Config</a>
+        <a href="#ai-solutions" class="btn btn-outline">Custom AI Builds</a>
+        <a href="https://turo.com/us/en/host/51047069" target="_blank" rel="noopener" class="btn btn-outline">Book Tesla Fleet ↗</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">12 <span>Live APIs</span></div>
+          <div class="metric-label">US Regulatory, KYB, SEC, Cyber &amp; Bio Suite</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">&lt;2 KB <span>JSON</span></div>
+          <div class="metric-label">Type-Pure MCP Output &amp; SHA-256 Audit Proofs</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">24/7 <span>AI Intake</span></div>
+          <div class="metric-label">Custom Hybrid Bots &amp; Career Pro Copilots</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">4-Car <span>EV Fleet</span></div>
+          <div class="metric-label">All-Star Tesla Model 3 Host • Houston / IAH</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 1: 12 Apify APIs -->
+  <section id="apis">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Pillar 01 • Apify Store Publisher (nathel-enterprise)</div>
+          <h2 class="section-title">US Compliance, KYB &amp; B2B Intelligence API Catalog</h2>
+          <p class="section-sub">
+            Pay-per-event APIs cross-joining official federal registries with offline checksum validation ($0.00 on invalid inputs), 25-record free previews, and scheduled delta webhooks for Make, n8n, Zapier, and Clay.
+          </p>
+        </div>
+        <a href="https://apify.com/nathel-enterprise" target="_blank" rel="noopener" class="btn btn-outline">View Publisher Profile ↗</a>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-cat="ALL">All Suite (12)</button>
+          <button class="tab-btn" data-cat="KYB & FinReg">KYB &amp; FinReg</button>
+          <button class="tab-btn" data-cat="SEC & Federal">SEC &amp; Federal</button>
+          <button class="tab-btn" data-cat="Healthcare & Bio">Healthcare &amp; Bio</button>
+          <button class="tab-btn" data-cat="Cyber & GTM">Cyber &amp; GTM</button>
+        </div>
+        <input type="search" id="actorSearch" class="search-input" placeholder="Search NPI, OFAC, FDIC, 8-K, CVE, ATS..." aria-label="Search APIs" />
+      </div>
+
+      <div class="actor-grid" id="actorGrid"></div>
+    </div>
+  </section>
+
+  <!-- MCP Quick Setup -->
+  <section id="mcp">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Model Context Protocol • Streamable HTTP Standard</div>
+          <h2 class="section-title">1-Click AI Agent &amp; MCP Bundle Integration</h2>
+          <p class="section-sub">
+            Connect our compliance and lead radars directly into Claude Code, Claude Desktop, Cursor, Windsurf, or OpenAI Agents SDK via Apify's Streamable HTTP MCP gateway.
+          </p>
+        </div>
+      </div>
+
+      <div class="mcp-panel">
+        <div class="filter-tabs" id="mcpTabs">
+          <button class="tab-btn active" data-mcp="kyb">KYB, Banking &amp; Nonprofit Bundle</button>
+          <button class="tab-btn" data-mcp="health">Healthcare, FDA &amp; Clinical Trials</button>
+          <button class="tab-btn" data-mcp="gtm">SEC, Federal, Cyber &amp; GTM Bundle</button>
+          <button class="tab-btn" data-mcp="json">.mcp.json Config (Cursor / Claude Desktop)</button>
+        </div>
+
+        <div class="code-box">
+          <button class="copy-floating" id="copyMcpBtn">Copy Snippet</button>
+          <pre id="mcpCodeDisplay"></pre>
+        </div>
+
+        <div class="spec-pills">
+          <span class="spec-pill">✓ Streamable HTTP (mcp.apify.com)</span>
+          <span class="spec-pill">✓ LIMITED_PERMISSIONS Safe</span>
+          <span class="spec-pill">✓ x402 / Skyfire / Stripe MPP Ready</span>
+          <span class="spec-pill">✓ Zero Fake Error Rows in Datasets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 2: Custom AI Agents & Digital Agency -->
+  <section id="ai-solutions">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Pillar 02 • Custom AI Infrastructure</div>
+          <h2 class="section-title">Custom AI Agents &amp; High-Converting Web Builds</h2>
+          <p class="section-sub">
+            Stop losing inbound leads and repetitive operational hours. Select the deployment track engineered for your business stage or career workflow.
+          </p>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="feature-card">
+          <div class="feature-label">Option A • Existing Websites</div>
+          <h3>The Hybrid Bot</h3>
+          <p>Intelligent 24/7 customer intake and automated lead capture plugged straight into your current website.</p>
+          <ul class="check-list">
+            <li>Trained on your custom business services, policies &amp; pricing</li>
+            <li>24/7 instant FAQ resolution &amp; call/chat triage</li>
+            <li>Automated SMS &amp; email lead capture routing</li>
+            <li>Built for Auto/HVAC, MedSpas, Salons &amp; Local Legal intake</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" onclick="selectTrack('Option A: The Hybrid Bot')">Request Hybrid Bot</a>
+        </div>
+
+        <div class="feature-card featured">
+          <div class="feature-label">Option B • Full Digital Presence</div>
+          <h3>The 24h Transformation</h3>
+          <p>Zero digital footprint or outdated site? We launch your modern web architecture + integrated AI intake fast.</p>
+          <ul class="check-list">
+            <li>High-contrast, mobile-first conversion website build</li>
+            <li>Integrated 24/7 Hybrid AI Bot pre-trained on your brand</li>
+            <li>Search &amp; AI crawler structured metadata baked in</li>
+            <li>Ongoing hosting guidance, maintenance &amp; updates</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" onclick="selectTrack('Option B: The 24h Transformation')">Start 24h Transformation</a>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-label">Individual Pros &amp; Teams</div>
+          <h3>Personalized Career Copilots</h3>
+          <p>Private, domain-grounded AI agents engineered to accelerate daily executive and operational output.</p>
+          <ul class="check-list">
+            <li>HR Leaders: multi-state compliance, ER &amp; retention playbooks</li>
+            <li>Retail &amp; Field Ops: store execution &amp; associate coaching bots</li>
+            <li>Custom Enterprise Apify data pipelines &amp; scheduled alerts</li>
+            <li>Scoped privately to your exact documents &amp; SOPs</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" onclick="selectTrack('Individual Career Pro / Enterprise AI Copilot')">Build My Copilot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillar 3: EV Fleet -->
+  <section id="ev-fleet">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Pillar 03 • Greater Houston &amp; IAH Mobility</div>
+          <h2 class="section-title">Premium Tesla Model 3 Fleet — Book on Turo</h2>
+          <p class="section-sub">
+            Turo All-Star Host staged minutes from George Bush Intercontinental Airport (IAH) and Spring, TX. Delivered spotless, charged, and ready for executive travel or extended stays.
+          </p>
+        </div>
+        <a href="https://turo.com/us/en/host/51047069" target="_blank" rel="noopener" class="btn btn-primary">Book Direct on Turo ↗</a>
+      </div>
+
+      <div class="fleet-grid">
+        <div class="vehicle-card">
+          <div class="vehicle-meta">
+            <span>2025 Tesla Model 3 Long Range</span>
+            <span>FSD Supervised Included</span>
+          </div>
+          <h3>Stealth Gray • Executive Flagship</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Equipped with Full Self-Driving (Supervised), acoustic glass cabin, ventilated seats, rear passenger touchscreen, and extended highway range for effortless Houston business travel.
+          </p>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-meta">
+            <span>2025 Tesla Model 3 Long Range</span>
+            <span>Extended Range</span>
+          </div>
+          <h3>Diamond Black • Long Range</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Refreshed Highland interior, ultra-quiet ride, wireless dual phone charging, fast Supercharger access, and seamless contactless pickup near IAH.
+          </p>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-meta">
+            <span>2024 Tesla Model 3</span>
+            <span>Alloy Wheels</span>
+          </div>
+          <h3>Ultra Red • Highland Edition</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Sleek aerodynamic redesign with sport alloy wheels, wrap-around ambient lighting, premium audio, and instant Turo app check-in.
+          </p>
+        </div>
+
+        <div class="vehicle-card">
+          <div class="vehicle-meta">
+            <span>2024 Tesla Model 3</span>
+            <span>Alloy Wheels</span>
+          </div>
+          <h3>Pearl White • Highland Edition</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">
+            Clean high-contrast Pearl White exterior with alloy wheels, heat-rejecting glass roof, generous trunk storage, and All-Star Host reliability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Direct Enterprise &amp; Client Desk</div>
+          <h2 class="section-title">Connect With Nathel Enterprise</h2>
+          <p class="section-sub">
+            Reach out for custom Apify B2B data cohorts, AI bot deployments, personalized career copilots, or Houston EV fleet bookings.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-info-box">
+          <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Direct Contact Details</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Fast response from Houston, Texas (CST).</p>
+
+          <div class="info-item">
+            <div class="info-label">Representative</div>
+            <div class="info-val">Tristian Anderson</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">Direct Line</div>
+            <div class="info-val"><a href="tel:7134761614">713-476-1614</a></div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">Email Address</div>
+            <div class="info-val"><a href="mailto:Nathel.Enterprise@gmail.com">Nathel.Enterprise@gmail.com</a></div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">Official Marketplaces</div>
+            <div class="info-val" style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;">
+              <a href="https://apify.com/nathel-enterprise" target="_blank" rel="noopener" style="color: var(--gold-bright);">Apify Store Catalog ↗</a>
+              <a href="https://turo.com/us/en/host/51047069" target="_blank" rel="noopener" style="color: var(--gold-bright);">Turo Host Profile ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <form id="inquiryForm">
+            <div class="two-col" style="gap: 14px;">
+              <div class="form-group">
+                <label for="clientName">Your Name</label>
+                <input type="text" id="clientName" class="form-control" placeholder="Jane Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="clientContact">Email or Phone</label>
+                <input type="text" id="clientContact" class="form-control" placeholder="jane@company.com" required />
+              </div>
             </div>
 
-            <button id="mobile-menu-btn" class="lg:hidden p-2 text-black active:scale-90" aria-label="Toggle Menu">
-                <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
-                <i data-lucide="x" id="close-icon" class="w-8 h-8 hidden"></i>
-            </button>
-        </div>
-
-        <div id="mobile-menu" class="lg:hidden absolute top-full left-0 w-full bg-black text-white border-t border-neutral-800 p-8 flex flex-col gap-6 shadow-2xl transition-all duration-300 origin-top scale-y-0 opacity-0 pointer-events-none z-[60]">
-            <a href="#individuals" class="mobile-link text-left text-lg font-bold uppercase tracking-widest hover:text-neutral-400">Individuals</a>
-            <a href="#solutions" class="mobile-link text-left text-lg font-bold uppercase tracking-widest hover:text-neutral-400">Businesses</a>
-            <a href="#fleet" class="mobile-link text-left text-lg font-bold uppercase tracking-widest hover:text-neutral-400">EV Fleet</a>
-            <a href="#contact" class="mobile-link btn-base btn-secondary w-full mt-4 border-white text-center">Contact Us</a>
-        </div>
-    </nav>
-
-    <main class="pt-20">
-        
-        <!-- HOME VIEW -->
-        <div id="view-home" class="view-section active">
-            <section class="py-12 md:py-16 px-6 max-w-7xl mx-auto overflow-hidden">
-                <div class="grid lg:grid-cols-3 gap-8 items-stretch min-h-[500px]">
-                    <a href="#solutions" class="flex flex-col justify-center p-8 bg-white brutalist-card group">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 w-fit">
-                            <span class="w-2 h-2 bg-white animate-pulse"></span>
-                            Digital Agency
-                        </div>
-                        <h1 class="text-3xl md:text-4xl font-black leading-[0.9] tracking-tighter mb-6 uppercase">Scale Your <br /> Business <br /> <span class="text-neutral-400">With AI.</span></h1>
-                        <p class="text-sm md:text-base font-medium mb-8 text-neutral-700 leading-snug">AI Chatbots that answer calls 24/7 and high-converting websites. Stop losing leads.</p>
-                        <div class="mt-auto">
-                            <div class="btn-base btn-primary w-fit text-[10px] md:text-xs">View Solutions <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></div>
-                        </div>
-                    </a>
-                    <a href="#individuals" class="flex flex-col justify-center p-8 bg-black text-white brutalist-card group">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white text-black text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 w-fit"><i data-lucide="user" class="w-3 h-3"></i> Individual Pros</div>
-                        <h1 class="text-3xl md:text-4xl font-black leading-[0.9] tracking-tighter mb-6 uppercase text-white">Personal <br /> AI Agents <br /> <span class="text-neutral-500">For You.</span></h1>
-                        <p class="text-sm md:text-base font-medium mb-8 text-neutral-400 leading-snug">Custom bots designed for different professions. Enhance your daily productivity.</p>
-                        <div class="mt-auto"><div class="btn-base btn-secondary w-fit text-[10px] md:text-xs border-white">Learn More <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i></div></div>
-                    </a>
-                    <a href="#fleet" class="flex flex-col justify-center p-8 bg-neutral-50 brutalist-card group relative overflow-hidden">
-                        <i data-lucide="car-front" class="absolute -right-16 -bottom-16 w-80 h-80 text-black opacity-5 pointer-events-none group-hover:scale-110 transition-transform duration-700"></i>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6 w-fit z-10 relative"><i data-lucide="zap" class="w-3 h-3 text-white fill-current"></i> EV Fleet</div>
-                        <h1 class="text-3xl md:text-4xl font-black leading-[0.9] tracking-tighter mb-6 uppercase z-10 relative">Drive The <br /> <span class="text-neutral-400">Future.</span></h1>
-                        <p class="text-sm md:text-base font-medium mb-8 text-neutral-700 leading-snug z-10 relative">Premium Electric Vehicle fleet. Fully charged and clean.</p>
-                        <div class="mt-auto z-10 relative"><div class="btn-base btn-primary w-fit text-[10px] md:text-xs">View Fleet <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i></div></div>
-                    </a>
-                </div>
-            </section>
-
-            <section class="pt-16 pb-0 px-6 bg-neutral-50 border-t-2 border-black">
-                <div class="max-w-7xl mx-auto text-center">
-                    <h2 class="text-3xl md:text-5xl font-black tracking-tighter uppercase mb-16">Who We Build For</h2>
-                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 pb-12">
-                        <a href="#demo-auto" class="group border-2 border-black p-8 bg-white hover:bg-black hover:text-white transition-all duration-500 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"><i data-lucide="wrench" class="w-10 h-10 mb-4 transition-transform group-hover:-rotate-12"></i><h3 class="text-xl font-black uppercase tracking-widest">Auto & Home</h3><p class="text-sm font-medium mt-4">Mechanics, HVAC, and Roofers.</p><div class="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                        <a href="#demo-wellness" class="group border-2 border-black p-8 bg-white hover:bg-black hover:text-white transition-all duration-500 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"><i data-lucide="sparkles" class="w-10 h-10 mb-4 transition-transform group-hover:scale-125"></i><h3 class="text-xl font-black uppercase tracking-widest">Wellness</h3><p class="text-sm font-medium mt-4">MedSpas and Salons.</p><div class="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                        <a href="#demo-legal" class="group border-2 border-black p-8 bg-white hover:bg-black hover:text-white transition-all duration-500 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"><i data-lucide="scale" class="w-10 h-10 mb-4 transition-transform group-hover:rotate-12"></i><h3 class="text-xl font-black uppercase tracking-widest">Local Legal</h3><p class="text-sm font-medium mt-4">Simulation of legal intake.</p><div class="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                        <a href="#demo-career" class="group border-2 border-black p-8 bg-white hover:bg-black hover:text-white transition-all duration-500 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1"><i data-lucide="user-check" class="w-10 h-10 mb-4 transition-transform group-hover:translate-x-1"></i><h3 class="text-xl font-black uppercase tracking-widest">Career Pros</h3><p class="text-sm font-medium mt-4">For HR, Retail, and more.</p><div class="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- INDIVIDUALS VIEW -->
-        <div id="view-individuals" class="view-section pt-24 pb-0 px-6 bg-white">
-            <div class="max-w-7xl mx-auto">
-                <a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a>
-                <div class="flex flex-col lg:flex-row justify-between items-start gap-8 mb-16">
-                    <div class="max-w-2xl"><div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] font-bold uppercase tracking-widest mb-6">For High-Performers</div><h2 class="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.9]">Personalized AI <br /> <span class="text-neutral-400">For Your Career.</span></h2></div>
-                    <p class="text-base md:text-lg font-medium text-neutral-600 lg:max-w-md">We build private, personalized AI Solutions to boost your individual productivity.</p>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-                    <a href="#demo-hr" class="group brutalist-card p-8 bg-white hover:bg-black hover:text-white transition-all duration-500"><i data-lucide="users-2" class="w-12 h-12 mb-6"></i><h3 class="text-2xl font-black uppercase mb-4">HR Professionals</h3><p class="text-sm font-medium opacity-70 mb-6">Internal knowledge bot for management guidelines and strategy.</p><div class="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                    <a href="#demo-retail" class="group brutalist-card p-8 bg-white hover:bg-black hover:text-white transition-all duration-500"><i data-lucide="store" class="w-12 h-12 mb-6"></i><h3 class="text-2xl font-black uppercase mb-4">Retail Managers</h3><p class="text-sm font-medium opacity-70 mb-6">Subject matter expert for floor management and associate inquiries.</p><div class="mt-auto flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest opacity-60">View Demo <i data-lucide="play" class="w-3 h-3"></i></div></a>
-                    <div class="group brutalist-card p-8 bg-black text-white"><i data-lucide="infinity" class="w-12 h-12 mb-6 text-white"></i><h3 class="text-2xl font-black uppercase mb-4 text-white">Endless Potential</h3><p class="text-sm font-medium opacity-70 text-white">Teachers, Agents, and Managers—the possibilities are endless.</p></div>
-                    <a href="#intake?package=Pro" class="group brutalist-card p-8 bg-white hover:bg-black hover:text-white transition-all duration-500">
-                        <div class="inline-block px-3 py-1 bg-black text-white group-hover:bg-white group-hover:text-black text-[10px] font-bold uppercase tracking-widest mb-6 self-start">Career Solution</div>
-                        <h3 class="text-2xl font-black uppercase mb-4">Competitive Pricing</h3>
-                        <p class="text-sm font-medium opacity-70 mb-8 flex-grow">Customized pricing based on your professional requirements and bot depth.</p>
-                        <div class="btn-base btn-primary w-full text-center group-hover:bg-white group-hover:text-black group-hover:border-white">Submit Request</div>
-                    </a>
-                </div>
+            <div class="form-group">
+              <label for="serviceTrack">Solution Track</label>
+              <select id="serviceTrack" class="form-control">
+                <option value="Apify Enterprise API / Custom Data Cohort">Apify Enterprise API / Custom Data Cohort</option>
+                <option value="Option A: The Hybrid Bot">Option A: The Hybrid Bot</option>
+                <option value="Option B: The 24h Transformation">Option B: The 24h Transformation</option>
+                <option value="Individual Career Pro / Enterprise AI Copilot">Individual Career Pro / Enterprise AI Copilot</option>
+                <option value="Houston Tesla EV Fleet Inquiry">Houston Tesla EV Fleet Inquiry</option>
+              </select>
             </div>
-        </div>
 
-        <!-- DEMO VIEWS -->
-        <div id="view-demo-auto" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a><div id="chat-auto" class="bg-white border-4 border-black p-8 min-h-[400px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-        <div id="view-demo-wellness" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a><div id="chat-wellness" class="bg-white border-4 border-black p-8 min-h-[400px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-        <div id="view-demo-legal" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a><div id="chat-legal" class="bg-white border-4 border-black p-8 min-h-[400px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-        <div id="view-demo-career" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a><div id="chat-career" class="bg-white border-4 border-black p-8 min-h-[400px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-        <div id="view-demo-hr" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#individuals" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Individuals</a><div id="chat-hr" class="bg-white border-4 border-black p-8 min-h-[500px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-        <div id="view-demo-retail" class="view-section pt-24 pb-0 px-6 bg-neutral-50"><div class="max-w-4xl mx-auto pb-12"><a href="#individuals" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Individuals</a><div id="chat-retail" class="bg-white border-4 border-black p-8 min-h-[500px] flex flex-col shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-y-auto"></div></div></div>
-
-        <!-- SOLUTIONS VIEW -->
-        <div id="view-solutions" class="view-section pt-24 pb-0 px-6 bg-black text-white">
-            <div class="max-w-7xl mx-auto pb-12">
-                <a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:text-neutral-400"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a>
-                <div class="mb-16 border-b border-neutral-800 pb-10"><h2 class="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-6 text-white">The Dual-Offer.</h2><p class="text-lg max-w-2xl font-medium text-neutral-400 text-white opacity-60">Select the infrastructure that matches your business stage.</p></div>
-                <div class="grid lg:grid-cols-2 gap-12 mb-12">
-                    <div class="border-4 border-white p-12 hover:bg-neutral-900 transition-all duration-300 flex flex-col">
-                        <div class="inline-block px-4 py-1 bg-white text-black text-xs font-bold uppercase tracking-widest mb-8">Option A</div>
-                        <h3 class="text-3xl font-black uppercase mb-6 text-white">The Hybrid Bot</h3>
-                        <p class="text-base text-neutral-400 mb-8 pb-8 border-b border-neutral-800">For existing websites needing intelligence.</p>
-                        <ul class="space-y-6 mb-12 flex-grow text-white">
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> Trained on custom site data</li>
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> 24/7 Instant FAQ Answers</li>
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> SMS & Email Lead Capture</li>
-                        </ul>
-                        <div class="mt-auto">
-                            <div class="text-2xl font-black uppercase tracking-tight mb-6 text-white">Competitive Pricing</div>
-                            <a href="#intake?package=A" class="btn-base btn-secondary bg-white text-black w-full text-center">Submit Request</a>
-                        </div>
-                    </div>
-                    <div class="border-4 border-white bg-white text-black p-12 hover:bg-neutral-100 transition-all duration-300 flex flex-col">
-                        <div class="inline-block px-4 py-1 bg-black text-white text-xs font-bold uppercase tracking-widest mb-8">Option B</div>
-                        <h3 class="text-3xl font-black uppercase mb-6 text-white">The Transformation</h3>
-                        <p class="text-base text-neutral-500 mb-8 pb-8 border-b border-neutral-200">Zero digital footprint? We build your entire online presence in 24h.</p>
-                        <ul class="space-y-6 mb-12 flex-grow">
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> AI-Powered Website Build</li>
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> Integrated Hybrid Bot</li>
-                            <li class="flex gap-4"><i data-lucide="check" class="w-6 h-6 shrink-0"></i> Ongoing Maintenance & Updates</li>
-                        </ul>
-                        <div class="mt-auto">
-                            <div class="text-2xl font-black uppercase tracking-tight mb-6">Competitive Pricing</div>
-                            <a href="#intake?package=B" class="btn-base btn-primary w-full text-center">Submit Request</a>
-                        </div>
-                    </div>
-                </div>
+            <div class="form-group">
+              <label for="projectNotes">Primary Goal &amp; Requirements</label>
+              <textarea id="projectNotes" class="form-control" placeholder="Tell us about your data pipeline, website, AI workflow, or fleet needs..." required></textarea>
             </div>
-        </div>
 
-        <!-- INTAKE FORM -->
-        <div id="view-intake" class="view-section pt-24 pb-0 px-6 bg-white">
-            <div class="max-w-3xl mx-auto pb-12">
-                <a href="#home" id="intake-back-link" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</a>
-                <h2 class="text-4xl font-black uppercase mb-12">Project Intake</h2>
-                <form id="project-intake-form" class="space-y-8" onsubmit="handleIntakeSubmit(event)">
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div><label class="block text-[10px] font-black uppercase mb-2">Name</label><input type="text" id="intake-name" required class="input-brutalist"></div>
-                        <div>
-                            <label id="label-business" class="block text-[10px] font-black uppercase mb-2">Business Name</label>
-                            <input type="text" id="intake-business" class="input-brutalist">
-                        </div>
-                    </div>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div><label class="block text-[10px] font-black uppercase mb-2">Email</label><input type="email" id="intake-email" required class="input-brutalist"></div>
-                        <div><label class="block text-[10px] font-black uppercase mb-2">Phone</label><input type="tel" id="intake-phone" required class="input-brutalist"></div>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-black uppercase mb-2">Package</label>
-                        <select id="intake-package" class="input-brutalist pointer-events-none bg-neutral-100" tabindex="-1">
-                            <option value="Option A">Option A: The Hybrid Bot</option>
-                            <option value="Option B">Option B: The Transformation</option>
-                            <option value="Individual Pro">Individual Pro Bot</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-black uppercase mb-2">Primary Goal</label>
-                        <textarea id="intake-goal" required rows="3" class="input-brutalist"></textarea>
-                        <p id="desc-goal" class="text-[10px] font-bold text-neutral-500 mt-2 uppercase tracking-wide"></p>
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-black uppercase mb-2">Knowledge Base Requirements</label>
-                        <textarea id="intake-knowledge" required rows="4" class="input-brutalist"></textarea>
-                        <p id="desc-knowledge" class="text-[10px] font-bold text-neutral-500 mt-2 uppercase tracking-wide"></p>
-                    </div>
-                    <button type="submit" class="btn-base btn-primary w-full py-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">Submit Request for Review</button>
-                </form>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Compose Direct Inquiry →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Nathel Enterprise LLC. All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="#apis">Apify APIs</a>
+        <a href="https://apify.com/nathel-enterprise" target="_blank" rel="noopener">Apify Profile</a>
+        <a href="https://turo.com/us/en/host/51047069" target="_blank" rel="noopener">Turo EV Fleet</a>
+        <a href="mailto:Nathel.Enterprise@gmail.com">Nathel.Enterprise@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const ACTORS = [
+      {
+        slug: "b2b-vendor-kyb-sanctions-screener",
+        title: "B2B Vendor KYB, LEI & OFAC Sanctions Screener",
+        cat: "KYB & FinReg",
+        desc: "Screen vendors and counterparties against OFAC SDN, Federal Consolidated Screening List, GLEIF ISO 17442 LEI parent trees, and SEC EDGAR."
+      },
+      {
+        slug: "us-fdic-bank-institution-verifier",
+        title: "US FDIC Bank Call Report, Risk & Failure Verifier",
+        cat: "KYB & FinReg",
+        desc: "Verify FDIC Cert IDs, Fed RSSDs, Tier 1 leverage capital, Schedule RC-O uninsured deposit ratios, and bank failures enriched with GLEIF LEI."
+      },
+      {
+        slug: "irs-990-nonprofit-charity-grant-verifier",
+        title: "IRS Form 990 Nonprofit, Charity & Grant Verifier",
+        cat: "KYB & FinReg",
+        desc: "Validate 501(c)(3) EIN tax-exempt standing, Form 990 revenue/assets, executive compensation, and grant-making posture for KYB and philanthropy."
+      },
+      {
+        slug: "sec-8k-material-event-exec-radar",
+        title: "SEC Form 8-K Cyber Breach, M&A & Exec Change Radar",
+        cat: "SEC & Federal",
+        desc: "Monitor real-time SEC Form 8-K material corporate events including Item 1.05 cyber breaches, M&A deals, C-suite turnover, and distress triggers."
+      },
+      {
+        slug: "sec-form-d-startup-funding-leads",
+        title: "SEC Form D Startup Funding & Executive Leads",
+        cat: "SEC & Federal",
+        desc: "Discover newly funded Regulation D private startups with verified raise amounts, industry classifications, and executive officer contact records."
+      },
+      {
+        slug: "us-federal-contract-grant-award-radar",
+        title: "US Federal Contract & Grant Award Radar",
+        cat: "SEC & Federal",
+        desc: "Track federal contract obligations and grant awards via USAspending and Grants.gov for B2B govcon capture, sub-award teaming, and GTM outreach."
+      },
+      {
+        slug: "us-healthcare-npi-oig-verifier",
+        title: "US Healthcare NPI, OIG & Opt-Out Verifier",
+        cat: "Healthcare & Bio",
+        desc: "Cross-check 10-digit Luhn NPIs and organizations against CMS NPPES, OIG LEIE federal exclusions, and Medicare Opt-Out registries in one call."
+      },
+      {
+        slug: "us-fda-recall-ndc-device-monitor",
+        title: "US FDA Recall, Drug NDC & 510(k) Device Monitor",
+        cat: "Healthcare & Bio",
+        desc: "Audit FDA enforcement recalls, drug NDC directory records, adverse events, and 510(k) medical device clearances for supply-chain compliance."
+      },
+      {
+        slug: "clinical-trials-biotech-sponsor-radar",
+        title: "Clinical Trials, Biotech Sponsor & CRO Lead Radar",
+        cat: "Healthcare & Bio",
+        desc: "Track Phase 1–3 recruiting and upcoming clinical trials, industry biotech sponsors, halted study risks, and SEC/FDA cross-matched leads."
+      },
+      {
+        slug: "cve-kev-epss-vulnerability-exploit-radar",
+        title: "CVE, CISA KEV & EPSS Vulnerability Exploit Radar",
+        cat: "Cyber & GTM",
+        desc: "Prioritize active vulnerabilities by cross-joining NVD CVEs, CISA Known Exploited Vulnerabilities (KEV) deadlines, and FIRST EPSS exploit scores."
+      },
+      {
+        slug: "b2b-domain-tech-ai-readiness-auditor",
+        title: "B2B Domain, Security, DNS & AI Readiness Auditor",
+        cat: "Cyber & GTM",
+        desc: "Audit company domains for SPF/DMARC email security, HTTP security headers, TLS health, tech stack signals, and /llms.txt AI agent readiness."
+      },
+      {
+        slug: "multi-ats-hiring-trigger-lead-radar",
+        title: "Multi-ATS B2B Hiring Trigger & Job Intent Radar",
+        cat: "Cyber & GTM",
+        desc: "Detect live executive, AI, security, and compliance hiring signals with salary bands across Greenhouse, Lever, and Ashby career portals."
+      }
+    ];
+
+    const MCP_SNIPPETS = {
+      kyb: `claude mcp add --transport http nathel-kyb "https://mcp.apify.com?tools=nathel-enterprise/b2b-vendor-kyb-sanctions-screener,nathel-enterprise/us-fdic-bank-institution-verifier,nathel-enterprise/irs-990-nonprofit-charity-grant-verifier"`,
+      health: `claude mcp add --transport http nathel-health "https://mcp.apify.com?tools=nathel-enterprise/us-healthcare-npi-oig-verifier,nathel-enterprise/us-fda-recall-ndc-device-monitor,nathel-enterprise/clinical-trials-biotech-sponsor-radar"`,
+      gtm: `claude mcp add --transport http nathel-gtm "https://mcp.apify.com?tools=nathel-enterprise/sec-8k-material-event-exec-radar,nathel-enterprise/sec-form-d-startup-funding-leads,nathel-enterprise/us-federal-contract-grant-award-radar,nathel-enterprise/cve-kev-epss-vulnerability-exploit-radar,nathel-enterprise/b2b-domain-tech-ai-readiness-auditor,nathel-enterprise/multi-ats-hiring-trigger-lead-radar"`,
+      json: `{
+  "mcpServers": {
+    "nathel-compliance-suite": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=nathel-enterprise/b2b-vendor-kyb-sanctions-screener,nathel-enterprise/us-fdic-bank-institution-verifier,nathel-enterprise/us-healthcare-npi-oig-verifier,nathel-enterprise/sec-8k-material-event-exec-radar,nathel-enterprise/multi-ats-hiring-trigger-lead-radar",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}`
+    };
+
+    let activeCategory = "ALL";
+    let activeMcpKey = "kyb";
+
+    const actorGrid = document.getElementById("actorGrid");
+    const actorSearch = document.getElementById("actorSearch");
+    const mcpCodeDisplay = document.getElementById("mcpCodeDisplay");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(label || "Copied to clipboard!");
+      });
+    }
+
+    function renderActors() {
+      const q = actorSearch.value.trim().toLowerCase();
+      const filtered = ACTORS.filter(a => {
+        const matchCat = activeCategory === "ALL" || a.cat === activeCategory;
+        const matchQuery = !q ||
+          a.title.toLowerCase().includes(q) ||
+          a.slug.toLowerCase().includes(q) ||
+          a.desc.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        actorGrid.innerHTML = `<div style="grid-column: 1 / -1; padding: 32px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px;">No matching APIs found. Try clearing your search filter.</div>`;
+        return;
+      }
+
+      actorGrid.innerHTML = filtered.map(a => {
+        const storeUrl = `https://apify.com/nathel-enterprise/${a.slug}`;
+        const mcpCmd = `claude mcp add --transport http apify "https://mcp.apify.com?tools=nathel-enterprise/${a.slug}"`;
+        return `
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <span class="cat-badge">${a.cat}</span>
+                <span class="status-pill">● MCP Ready</span>
+              </div>
+              <h3>${a.title}</h3>
+              <div class="actor-slug">nathel-enterprise/${a.slug}</div>
+              <p class="actor-desc">${a.desc}</p>
             </div>
-        </div>
-
-        <!-- FLEET VIEW -->
-        <div id="view-fleet" class="view-section pt-24 pb-0 px-6 bg-white"><div class="max-w-7xl mx-auto pb-12"><a href="#home" class="mb-12 inline-flex items-center gap-2 font-bold uppercase tracking-widest text-xs hover:line-through"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a><div class="grid lg:grid-cols-2 gap-16 items-center"><div class="text-left"><div class="inline-flex items-center gap-2 px-3 py-1 bg-black text-white text-[10px] font-bold uppercase tracking-widest mb-6"><i data-lucide="zap" class="w-3 h-3 text-white fill-current"></i> Premium Mobility</div><h2 class="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-8">Premium EV <br/> <span class="text-neutral-400">Rentals.</span></h2><p class="text-lg font-medium text-neutral-600 mb-10 leading-relaxed">Experience the future of driving. Entire fleet is FSD enabled.</p><a href="https://turo.com/us/en/host/51047069" target="_blank" class="btn-base btn-primary py-4 px-10 text-base">Book on Turo <i data-lucide="external-link" class="w-5 h-5"></i></a></div><div class="bg-neutral-50 border-4 border-black p-12 shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] text-center"><i data-lucide="car-front" class="w-48 h-48 mx-auto text-black mb-8"></i><h3 class="text-2xl font-black uppercase mb-4">Tesla Model 3 Fleet</h3></div></div></div></div>
-
-        <!-- CONTACT VIEW -->
-        <div id="view-contact" class="view-section py-24 px-6 bg-neutral-100 flex items-center justify-center"><div class="bg-white border-4 border-black p-12 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] w-full max-w-xl relative"><a href="#home" class="absolute top-6 left-6 font-bold text-[10px] uppercase tracking-widest hover:line-through flex items-center gap-1"><i data-lucide="arrow-left" class="w-3 h-3"></i> Back</a><div class="text-center mt-8"><h2 class="text-4xl font-black uppercase mb-12">Contact Us</h2><div class="space-y-10"><div><p class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Representative</p><p class="text-2xl font-black">Tristian Anderson</p></div><div><p class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Direct Line</p><a href="tel:7134761614" class="text-2xl font-black hover:underline">713-476-1614</a></div><div><p class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-2">Email Address</p><a href="mailto:Nathel.Enterprise@gmail.com" class="text-xl font-black hover:underline break-all">Nathel.Enterprise@gmail.com</a></div></div></div></div></div>
-    </main>
-
-    <!-- Global Footer -->
-    <footer class="bg-black text-white py-16 px-6 border-t-2 border-neutral-800">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-12 mb-12">
-            <div class="flex flex-col gap-4">
-                 <span class="text-2xl font-black tracking-tighter uppercase text-white">Nathel Enterprise</span>
+            <div class="actor-actions">
+              <a href="${storeUrl}" target="_blank" rel="noopener" class="card-btn card-btn-gold">Open API ↗</a>
+              <button type="button" class="card-btn card-btn-dark" data-mcp-cmd='${mcpCmd.replace(/'/g, "&#39;")}'>Copy MCP CLI</button>
             </div>
-            <div class="grid grid-cols-2 gap-10 text-sm">
-                 <div class="flex flex-col gap-3">
-                      <h5 class="font-black uppercase tracking-widest text-[10px] opacity-40 text-left text-white">Services</h5>
-                      <a href="#solutions" class="text-left hover:underline text-white">Businesses</a>
-                      <a href="#individuals" class="text-left hover:underline text-white">Individuals</a>
-                      <a href="#fleet" class="text-left hover:underline text-white">EV Fleet</a>
-                 </div>
-                 <div class="flex flex-col gap-3">
-                      <h5 class="font-black uppercase tracking-widest text-[10px] opacity-40 text-left text-white">Connect</h5>
-                      <a href="https://turo.com/us/en/host/51047069" target="_blank" class="hover:underline text-white">Turo Profile</a>
-                      <a href="#contact" class="hover:underline text-white">Contact Us</a>
-                 </div>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto pt-8 border-t border-neutral-900 text-neutral-500 font-bold uppercase tracking-widest text-[10px]">
-            © <span id="year"></span> Nathel Enterprise LLC. ALL RIGHTS RESERVED.
-        </div>
-    </footer>
+          </article>
+        `;
+      }).join("");
 
-    <script>
-        const chatScripts = {
-            'auto': [{ role: 'user', text: "My AC stopped working!" }, { role: 'bot', text: "We have an opening at 2:00 PM. Secure it?" }, { role: 'user', text: "Yes." }, { role: 'bot', text: "What is your name?" }, { role: 'user', text: "Jordan Smith" }, { role: 'bot', text: "Phone number?" }, { role: 'user', text: "555-0123" }, { role: 'bot', text: "Email?" }, { role: 'user', text: "j@email.com" }, { role: 'bot', text: "Your information is captured!" }],
-            'wellness': [{ role: 'user', text: "Botox consultations today?" }, { role: 'bot', text: "We have an opening at 3:30. Secure it?" }, { role: 'user', text: "Yes." }, { role: 'bot', text: "Name?" }, { role: 'user', text: "Sarah" }, { role: 'bot', text: "Phone?" }, { role: 'user', text: "555-0987" }, { role: 'bot', text: "Email?" }, { role: 'user', text: "s@email.com" }, { role: 'bot', text: "Your information is captured!" }],
-            'legal': [{ role: 'user', text: "I was in an accident." }, { role: 'bot', text: "To help our attorneys, what is your name?" }, { role: 'user', text: "Robert" }, { role: 'bot', text: "Phone?" }, { role: 'user', text: "555-4433" }, { role: 'bot', text: "Email?" }, { role: 'user', text: "r@legal.com" }, { role: 'bot', text: "Your information is captured!" }],
-            'career': [{ role: 'user', text: "How do I manage urgent priorities?" }, { role: 'bot', text: "Use the Eisenhower Matrix to categorize tasks by urgency and importance." }],
-            'hr': [
-                { role: 'user', text: "What are the California requirements for final pay when an employee resigns?" },
-                { role: 'bot', text: "In CA, final pay is due within 72 hours without notice. With notice, it's due on their last day." },
-                { role: 'user', text: "Does that include unused vacation?" },
-                { role: 'bot', text: "Yes, all earned and unused vacation time must be paid out at the final rate of pay." }
-            ],
-            'retail': [
-                { role: 'user', text: "How does the PTO accrual work for part-time staff?" },
-                { role: 'bot', text: "Typically, part-time staff accrue 1 hour of PTO for every 30 hours worked." },
-                { role: 'user', text: "Can they use it for a shift tomorrow?" },
-                { role: 'bot', text: "Planned PTO usually requires 14-day notice. Last-minute needs usually fall under sick leave policies." }
-            ]
-        };
-
-        function handleRouting() {
-            const hashFull = window.location.hash.replace('#', '') || 'home';
-            const [hash, query] = hashFull.split('?');
-            const views = document.querySelectorAll('.view-section');
-            views.forEach(v => v.classList.remove('active'));
-
-            const target = document.getElementById('view-' + hash);
-            if (target) {
-                target.classList.add('active');
-                window.scrollTo(0, 0);
-                if (hash.startsWith('demo-')) runChatSimulation(hash.replace('demo-', ''));
-                
-                if (hash === 'intake') {
-                    const params = new URLSearchParams(query);
-                    const pkg = params.get('package');
-                    const select = document.getElementById('intake-package');
-                    const businessLabel = document.getElementById('label-business');
-                    const businessInput = document.getElementById('intake-business');
-                    const goalDesc = document.getElementById('desc-goal');
-                    const knowDesc = document.getElementById('desc-knowledge');
-                    const backLink = document.getElementById('intake-back-link');
-
-                    if (pkg === 'Pro') {
-                        select.value = 'Individual Pro';
-                        businessLabel.textContent = "Industry or Profession";
-                        businessInput.placeholder = "e.g., HR Manager, Retail Lead";
-                        goalDesc.textContent = "Example: 'I want to answer complex state compliance questions instantly.' This helps us define the bot's tone.";
-                        knowDesc.textContent = "Example: 'My bot needs to know California final pay laws.' This provides the data your expert bot needs.";
-                        backLink.href = "#individuals";
-                    } else {
-                        select.value = pkg === 'A' ? 'Option A' : 'Option B';
-                        businessLabel.textContent = "Business Name";
-                        businessInput.placeholder = "Acme Corp";
-                        goalDesc.textContent = "Example: 'Automate customer FAQ and lead qualification.' Defines the business outcome.";
-                        knowDesc.textContent = "Example: 'Pricing lists, service descriptions, and booking links.' The source data for your bot.";
-                        backLink.href = "#solutions";
-                    }
-                }
-            }
-        }
-
-        function handleIntakeSubmit(e) {
-            e.preventDefault();
-            const data = {
-                name: document.getElementById('intake-name').value,
-                org: document.getElementById('intake-business').value || 'N/A',
-                email: document.getElementById('intake-email').value,
-                phone: document.getElementById('intake-phone').value,
-                package: document.getElementById('intake-package').value,
-                goal: document.getElementById('intake-goal').value,
-                knowledge: document.getElementById('intake-knowledge').value
-            };
-            const subject = encodeURIComponent(`Project Intake: ${data.package} - ${data.name}`);
-            const body = encodeURIComponent(`NEW PROJECT INQUIRY\nName: ${data.name}\nIndustry/Org: ${data.org}\nEmail: ${data.email}\nPhone: ${data.phone}\nPackage: ${data.package}\nGoal: ${data.goal}\nKnowledge: ${data.knowledge}`);
-            window.location.href = `mailto:nathel.enterprise@gmail.com?subject=${subject}&body=${body}`;
-        }
-
-        function runChatSimulation(type) {
-            const container = document.getElementById('chat-' + type);
-            if (!container) return;
-            container.innerHTML = '';
-            let script = chatScripts[type];
-            let i = 0;
-            function next() {
-                if (i >= script.length) return;
-                const m = script[i];
-                const b = document.createElement('div');
-                b.className = `chat-bubble ${m.role === 'bot' ? 'bubble-bot' : 'bubble-user'} text-left`;
-                b.textContent = m.text;
-                container.appendChild(b);
-                container.scrollTop = container.scrollHeight;
-                i++;
-                setTimeout(next, 2000);
-            }
-            next();
-        }
-
-        window.addEventListener('hashchange', handleRouting);
-        window.addEventListener('load', () => {
-            handleRouting();
-            document.getElementById('year').textContent = new Date().getFullYear();
-            lucide.createIcons();
+      actorGrid.querySelectorAll("[data-mcp-cmd]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-mcp-cmd"), "Copied single-tool MCP command!");
         });
+      });
+    }
 
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        function toggleMenu() {
-            const open = mobileMenu.classList.contains('scale-y-100');
-            if (!open) { mobileMenu.classList.add('scale-y-100', 'opacity-100'); mobileMenu.classList.remove('scale-y-0', 'opacity-0', 'pointer-events-none'); }
-            else { mobileMenu.classList.remove('scale-y-100', 'opacity-100'); mobileMenu.classList.add('scale-y-0', 'opacity-0', 'pointer-events-none'); }
-        }
-        mobileMenuBtn.addEventListener('click', toggleMenu);
-    </script>
+    // Category Filter Tabs
+    document.querySelectorAll("#filterTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderActors();
+      });
+    });
+
+    actorSearch.addEventListener("input", renderActors);
+
+    // MCP Tabs
+    function renderMcp() {
+      mcpCodeDisplay.textContent = MCP_SNIPPETS[activeMcpKey];
+    }
+
+    document.querySelectorAll("#mcpTabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mcpTabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMcpKey = btn.getAttribute("data-mcp");
+        renderMcp();
+      });
+    });
+
+    document.getElementById("copyMcpBtn").addEventListener("click", () => {
+      copyText(MCP_SNIPPETS[activeMcpKey], "Copied MCP bundle config!");
+    });
+
+    // Mobile Menu
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    // Preselect track helper
+    window.selectTrack = function(trackName) {
+      const sel = document.getElementById("serviceTrack");
+      if (sel) sel.value = trackName;
+    };
+
+    // Serverless Mailto Inquiry Handler
+    document.getElementById("inquiryForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const contact = document.getElementById("clientContact").value.trim();
+      const track = document.getElementById("serviceTrack").value;
+      const notes = document.getElementById("projectNotes").value.trim();
+
+      const subject = encodeURIComponent(`[Nathel Enterprise] ${track} — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nContact: ${contact}\nTrack: ${track}\n\nRequirements:\n${notes}`
+      );
+      window.location.href = `mailto:Nathel.Enterprise@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // Initial render
+    renderActors();
+    renderMcp();
+  </script>
 </body>
 </html>
