@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NE // RSI Terminal — Institutional Divergence &amp; 10-Bay Options Feed</title>
+  <meta name="description" content="Nathel Enterprise Private RSI Divergence, 11-Sector GICS Rotation &amp; 10-Bay Options Terminal (v1.3.2)" />
+  <meta name="theme-color" content="#000000" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NE // RSI" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root, html[data-theme="paper"] {
+      --bg: #ffffff;
+      --bg-alt: #f6f6f7;
+      --bg-elev: #ffffff;
+      --fg: #09090b;
+      --fg-muted: #52525b;
+      --fg-subtle: #71717a;
+      --border: #d4d4d8;
+      --border-strong: #09090b;
+      --accent-inv-bg: #09090b;
+      --accent-inv-fg: #ffffff;
+      --green-bg: #dcfce7;
+      --green-fg: #14532d;
+      --green-bd: #86efac;
+      --green-strong-bg: #bbf7d0;
+      --yellow-bg: #fef9c3;
+      --yellow-fg: #713f12;
+      --yellow-bd: #fde047;
+      --red-bg: #fee2e2;
+      --red-fg: #7f1d1d;
+      --red-bd: #fca5a5;
+      --red-strong-bg: #fecaca;
+      --neutral-cell: #f4f4f5;
+      --shadow: 0 -8px 28px rgba(0,0,0,0.12);
+    }
+    html[data-theme="ink"] {
+      --bg: #050505;
+      --bg-alt: #0e0e11;
+      --bg-elev: #121216;
+      --fg: #f4f4f5;
+      --fg-muted: #a1a1aa;
+      --fg-subtle: #71717a;
+      --border: #27272a;
+      --border-strong: #f4f4f5;
+      --accent-inv-bg: #f4f4f5;
+      --accent-inv-fg: #050505;
+      --green-bg: rgba(22, 163, 74, 0.18);
+      --green-fg: #86efac;
+      --green-bd: rgba(74, 222, 128, 0.42);
+      --green-strong-bg: rgba(22, 163, 74, 0.34);
+      --yellow-bg: rgba(202, 138, 4, 0.18);
+      --yellow-fg: #fde047;
+      --yellow-bd: rgba(250, 204, 21, 0.42);
+      --red-bg: rgba(220, 38, 38, 0.20);
+      --red-fg: #fca5a5;
+      --red-bd: rgba(248, 113, 113, 0.42);
+      --red-strong-bg: rgba(220, 38, 38, 0.34);
+      --neutral-cell: #18181b;
+      --shadow: 0 -10px 34px rgba(0,0,0,0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .mono {
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Swiss Grid Shell */
+    .app-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .header-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      font-size: 11px;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .gate-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .header-row-2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 14px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    /* Desktop Tab Strip */
+    .desktop-tabs {
+      display: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    @media (min-width: 860px) {
+      .desktop-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+      .app-shell {
+        padding-bottom: 32px;
+      }
+    }
+    .desk-tab-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--fg-muted);
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.12s, color 0.12s;
+    }
+    .desk-tab-btn:last-child { border-right: none; }
+    .desk-tab-btn:hover { background: var(--bg-alt); color: var(--fg); }
+    .desk-tab-btn.active {
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+    }
+
+    /* Fixed Mobile Bottom Tab Nav */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--bg);
+      border-top: 1px solid var(--border-strong);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .mob-tab-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--fg-muted);
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 8px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .mob-tab-btn:last-child { border-right: none; }
+    .mob-tab-btn .mob-ico { font-size: 13px; line-height: 1; }
+    .mob-tab-btn.active {
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+    }
+
+    /* Buttons, Inputs & Badges */
+    .btn {
+      appearance: none;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg-alt); }
+    .btn-inv {
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+      border-color: var(--border-strong);
+    }
+    .btn-inv:hover { opacity: 0.9; background: var(--accent-inv-bg); }
+    .select-input, .text-input {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .select-input:focus, .text-input:focus { border-color: var(--border-strong); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+    .badge-yellow { background: var(--yellow-bg); color: var(--yellow-fg); border-color: var(--yellow-bd); }
+    .badge-red { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+    .badge-mono { background: var(--bg-alt); color: var(--fg); border-color: var(--border); }
+    .badge-inv { background: var(--accent-inv-bg); color: var(--accent-inv-fg); border-color: var(--border-strong); }
+
+    /* Content Sections & Swiss Panels */
+    .main-area { padding: 14px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .section-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 14px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .section-sub {
+      font-size: 11px;
+      color: var(--fg-muted);
+    }
+    .section-body { padding: 12px; }
+
+    /* 5-KPI Swiss Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    @media (min-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .kpi-card {
+      padding: 11px 12px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fg-muted);
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .kpi-foot {
+      font-size: 11px;
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.swiss-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.swiss-table th {
+      background: var(--bg-alt);
+      color: var(--fg-muted);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.swiss-table th.r, table.swiss-table td.r { text-align: right; }
+    table.swiss-table th.c, table.swiss-table td.c { text-align: center; }
+    table.swiss-table th:last-child, table.swiss-table td:last-child { border-right: none; }
+    table.swiss-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.swiss-table tr.clickable-row { cursor: pointer; }
+    table.swiss-table tr.clickable-row:hover td { background: var(--bg-alt); }
+    table.swiss-table tr.total-row td {
+      font-weight: 800;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    /* Heat cells for 1D-7D & Daily Session Tape */
+    .heat-cell {
+      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      padding: 4px 5px !important;
+      min-width: 54px;
+      white-space: nowrap;
+    }
+    .heat-pos-strong { background: var(--green-strong-bg); color: var(--green-fg); }
+    .heat-pos { background: var(--green-bg); color: var(--green-fg); }
+    .heat-neg-strong { background: var(--red-strong-bg); color: var(--red-fg); }
+    .heat-neg { background: var(--red-bg); color: var(--red-fg); }
+    .heat-flat { background: var(--neutral-cell); color: var(--fg-muted); }
+
+    /* Confluence Dots & DRC bar */
+    .dots-row {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border: 1px solid var(--fg);
+      display: inline-block;
+    }
+    .dot.filled { background: var(--fg); }
+    .drc-wrap {
+      width: 58px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .drc-track {
+      width: 100%;
+      height: 5px;
+      background: var(--neutral-cell);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .drc-fill { height: 100%; background: var(--fg); }
+    .drc-fill.high { background: #16a34a; }
+    .drc-fill.low { background: #dc2626; }
+
+    /* Filter Chips & Strips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip {
+      appearance: none;
+      background: var(--bg);
+      color: var(--fg-muted);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { color: var(--fg); border-color: var(--border-strong); }
+    .chip.active {
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+      border-color: var(--border-strong);
+    }
+
+    /* Grids for Guardrails, Bays, Callouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .bay-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .bay-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .bay-cards-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .mini-card {
+      border: 1px solid var(--border);
+      padding: 10px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-card.clickable { cursor: pointer; }
+    .mini-card.clickable:hover { border-color: var(--border-strong); background: var(--bg-alt); }
+
+    /* Text colors */
+    .txt-pos { color: var(--green-fg); font-weight: 700; }
+    .txt-neg { color: var(--red-fg); font-weight: 700; }
+    .txt-warn { color: var(--yellow-fg); font-weight: 700; }
+    .txt-muted { color: var(--fg-muted); }
+
+    /* SVG Chart Container */
+    .chart-stage {
+      width: 100%;
+      height: 250px;
+      position: relative;
+    }
+    .chart-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Modals & Slide-Up Inspector Bottom Sheet */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      z-index: 70;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+    .bottom-sheet {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-top: 2px solid var(--border-strong);
+      border-left: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .drawer-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      margin: auto;
+      padding: 16px;
+    }
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .kv-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kv-cell {
+      padding: 8px 10px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-k { font-size: 10px; text-transform: uppercase; color: var(--fg-muted); font-weight: 700; }
+    .kv-v { font-size: 13px; font-weight: 700; margin-top: 2px; }
+
+    .toast-banner {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 95;
+      background: var(--accent-inv-bg);
+      color: var(--accent-inv-fg);
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: none;
+      max-width: 360px;
+    }
+    .toast-banner.show { display: block; }
+  </style>
+</head>
+<body>
+  <div id="toastBanner" class="toast-banner mono" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- STICKY TOP HEADER -->
+    <header class="top-header">
+      <div class="header-row-1">
+        <div class="brand-group">
+          <span class="brand-mark mono">NE // RSI</span>
+          <span class="brand-title">Divergence Terminal <span class="mono txt-muted" style="font-size:11px;">v1.3.2</span></span>
+          <div class="gate-strip" id="headerGateStrip"></div>
+        </div>
+
+        <div class="header-controls">
+          <select id="sessionSelect" class="select-input mono" aria-label="Session History Switcher" title="Switch Historical Session Snapshot"></select>
+          <button type="button" id="btnPrivacyToggle" class="btn" title="Toggle Personal Portfolio vs Subscriber $10k View"></button>
+          <button type="button" id="btnSyncNow" class="btn" title="Fetch latest snapshots from Google Sheet Apps Script">⟳ Sync Now</button>
+          <button type="button" id="btnOpenDrawer" class="btn" title="Configure Apps Script Feed URL, Secret PIN, or Quick-Paste Snapshot JSON">⚙ Sync / Paste</button>
+          <button type="button" id="btnThemeToggle" class="btn mono" title="Switch Paper / Ink Monochrome Theme">◐ Ink</button>
+          <button type="button" id="btnInstallApp" class="btn btn-inv" title="Install standalone NE // RSI WebAPK">⬇ Install App</button>
+        </div>
+      </div>
+
+      <div class="header-row-2">
+        <div id="headerSessionSummary" class="mono" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"></div>
+        <div id="headerSyncStatus" class="mono txt-muted"></div>
+      </div>
+
+      <!-- DESKTOP 5-TAB BAR -->
+      <nav class="desktop-tabs" aria-label="Primary Institutional Views">
+        <button type="button" class="desk-tab-btn active" data-tab="tab-overview">
+          <span>01 // Overview &amp; $10k Ledger</span>
+          <span class="mono" id="tabBadge1">$10.33k</span>
+        </button>
+        <button type="button" class="desk-tab-btn" data-tab="tab-bays">
+          <span>02 // 10 Option Bays (A/B/C)</span>
+          <span class="mono" id="tabBadge2">8/10</span>
+        </button>
+        <button type="button" class="desk-tab-btn" data-tab="tab-top20">
+          <span>03 // Top 20 Confluence + Benches</span>
+          <span class="mono" id="tabBadge3">20+10</span>
+        </button>
+        <button type="button" class="desk-tab-btn" data-tab="tab-sectors">
+          <span>04 // 11-Sector GICS &amp; Flow Shift</span>
+          <span class="mono" id="tabBadge4">11 ETFs</span>
+        </button>
+        <button type="button" class="desk-tab-btn" data-tab="tab-ronnie">
+          <span>05 // Ronnie V 2027 Tracker</span>
+          <span class="mono" id="tabBadge5">12 Picks</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN 5-TAB CONTENT AREA -->
+    <main class="main-area">
+      <!-- TAB 1: OVERVIEW & $10K LEDGER -->
+      <section id="tab-overview" class="tab-pane active" aria-label="Overview and $10k Ledger">
+        <div id="overviewKpis" class="kpi-grid"></div>
+
+        <!-- SVG CHART TOGGLE PANEL -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title" id="chartPanelTitle">WTD Cumulative Return Curve (%) — Model $10k vs. Sleeves A/B &amp; SPY</div>
+              <div class="section-sub" id="chartPanelSub">Clean $1,000-per-pick mark-to-market attribution (zero half-spread haircuts)</div>
+            </div>
+            <div class="chip-bar">
+              <button type="button" class="chip active" id="btnChartCurve">📈 WTD Curve (%)</button>
+              <button type="button" class="chip" id="btnChartWaterfall">📊 10-Bay P/L Waterfall ($)</button>
+            </div>
+          </div>
+          <div class="section-body">
+            <div id="overviewSvgStage" class="chart-stage"></div>
+          </div>
+        </div>
+
+        <!-- $10,000 SCOREBOARD ATTRIBUTION TABLE -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🏆 Standardized $10,000 Paper Scoreboard Attribution</div>
+              <div class="section-sub" id="scoreboardPrivacyNote">Sleeve A ($5,000) + Sleeve B ($5,000) + Sleeve C ($1,000/alert) vs. SPY</div>
+            </div>
+            <span class="badge badge-mono mono" id="scoreboardWinBadge"></span>
+          </div>
+          <div class="table-wrap" id="scoreboardTableWrap"></div>
+        </div>
+
+        <!-- CONDITIONAL PERSONAL REAL-MONEY HOLDINGS PANEL (HIDDEN IN SUBSCRIBER VIEW) -->
+        <div id="personalHoldingsSection" class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">💼 Personal Real-Money Active Portfolio (Private View Only)</div>
+              <div class="section-sub">Verified Merrill Edge contract basis, delta-anchored closing marks, trim shelves &amp; Weekend Hold verdicts</div>
+            </div>
+            <span class="badge badge-inv mono">PRIVATE // HIDDEN IN SUBSCRIBER MODE</span>
+          </div>
+          <div class="table-wrap" id="personalHoldingsTableWrap"></div>
+        </div>
+
+        <!-- GUARDRAILS 1-6 + 48H SHIELD & 9:15 AM CT HANDOFF -->
+        <div class="grid-2">
+          <div class="section-box" style="margin-bottom:0;">
+            <div class="section-head">
+              <div class="section-title">🛡️ Institutional Guardrails (1–6) &amp; 48h Binary Shield</div>
+              <span class="badge badge-green mono">v1.3.1 ACTIVE</span>
+            </div>
+            <div class="section-body">
+              <div id="guardrailsGrid" class="grid-2" style="gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="section-box" style="margin-bottom:0;">
+            <div class="section-head">
+              <div class="section-title">⏭️ Next-Session (9:15 AM CT) Executive Handoff</div>
+              <span class="badge badge-mono mono">GUARDRAIL 2A</span>
+            </div>
+            <div class="section-body" id="handoffCardBody"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 10 SEPARATED OPTION BAYS (A / B / C) -->
+      <section id="tab-bays" class="tab-pane" aria-label="10 Separated Option Bays">
+        <!-- MAX 2/5 SECTOR CORRELATION CAP STRIP -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🧭 Max 2/5 Sector Correlation Cap &amp; Guardrail 5A Bay Lock</div>
+              <div class="section-sub">Maximum 2 bays (40% capital) per GICS sector inside each 5-bay sleeve; tap any bay to open Bay Inspector</div>
+            </div>
+            <div class="chip-bar" id="baySleeveFilterBar">
+              <button type="button" class="chip active" data-bay-filter="ALL">All (10 + C)</button>
+              <button type="button" class="chip" data-bay-filter="A">🏛️ Sleeve A (5)</button>
+              <button type="button" class="chip" data-bay-filter="B">⚡ Sleeve B (5)</button>
+              <button type="button" class="chip" data-bay-filter="C">🚨 Sleeve C (5-Gate)</button>
+            </div>
+          </div>
+          <div class="section-body" id="sectorCapStripBody"></div>
+        </div>
+
+        <!-- SLEEVE A BAYS -->
+        <div id="sleeveABlock" class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🏛️ Sleeve A — 5 Locked Regular-Leg 2028 LEAP Bays ($1,000 Each = $5,000)</div>
+              <div class="section-sub">Strictly from Top 20 · 0.70–0.80+ Delta · 48h Binary-Clear · Guardrail 5A Multi-Day Lock</div>
+            </div>
+            <span class="badge badge-green mono" id="sleeveASummaryBadge"></span>
+          </div>
+          <div class="section-body">
+            <div id="sleeveACards" class="bay-cards-grid"></div>
+            <div class="table-wrap" id="sleeveATableWrap"></div>
+          </div>
+        </div>
+
+        <!-- SLEEVE B BAYS -->
+        <div id="sleeveBBlock" class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">⚡ Sleeve B — 5 ~3x Leverage Swing Bays ($1,000 Each = $5,000 · 9:15 AM ORB+VWAP)</div>
+              <div class="section-sub">120–180 DTE ~0.60–0.70 Delta · Untriggered bays remain in $1,000.00 Protected Cash (0.00%)</div>
+            </div>
+            <span class="badge badge-green mono" id="sleeveBSummaryBadge"></span>
+          </div>
+          <div class="section-body">
+            <div id="sleeveBCards" class="bay-cards-grid"></div>
+            <div class="table-wrap" id="sleeveBTableWrap"></div>
+          </div>
+        </div>
+
+        <!-- SLEEVE C 5-GATE VERIFICATION BOX -->
+        <div id="sleeveCBlock" class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🚨 Sleeve C — 5-Gate Off-List Institutional Breakout Verification ($1,000 / Trigger)</div>
+              <div class="section-sub">Strict Silence Rule unless an off-list $5B+ stock clears all 5 hard gates simultaneously in Mode 2</div>
+            </div>
+            <span class="badge badge-mono mono" id="sleeveCSummaryBadge"></span>
+          </div>
+          <div class="section-body" id="sleeveCBody"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TOP 20 VISUAL CONFLUENCE MATRIX + BENCHES -->
+      <section id="tab-top20" class="tab-pane" aria-label="Top 20 Visual Confluence Matrix and Benches">
+        <!-- FILTER CHIPS, SEARCH & 1D-7D VS DAILY TAPE TOGGLE -->
+        <div class="section-box">
+          <div class="section-head">
+            <div class="section-title">🔬 Top 20 Multi-Factor Confluence Filter &amp; Money-Flow Mode</div>
+            <div class="chip-bar">
+              <input type="search" id="top20Search" class="text-input mono" placeholder="Filter ticker / sector..." aria-label="Filter Top 20 by ticker or sector" style="width:165px;" />
+              <button type="button" class="chip active" id="btnFlowCum">1D–7D Cumulative %</button>
+              <button type="button" class="chip" id="btnFlowDaily">7-Session Daily Tape %</button>
+            </div>
+          </div>
+          <div class="section-body" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="chip-bar" id="top20CriteriaChips"></div>
+            <div id="lev3xBadgesStrip" style="border-top:1px solid var(--border);padding-top:9px;"></div>
+          </div>
+        </div>
+
+        <!-- TOP 20 MATRIX TABLE -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title" id="top20TableHeading">Top 20 Bullish Divergence Visual Confluence Matrix</div>
+              <div class="section-sub">4-Dot Confluence · 1D–2D Trend / RVOL / Valuation Pills · 7 Individual Heat Cells · [⚡ COIL-READY] · DRC % · 20D EMA Dist % · [REV-DIV]/[CONT-DIV] (Tap row to inspect)</div>
+            </div>
+            <span class="badge badge-mono mono" id="top20CountBadge">20 / 20</span>
+          </div>
+          <div class="table-wrap" id="top20TableWrap"></div>
+        </div>
+
+        <!-- 6-SECTOR BALANCED ON-DECK BENCH -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🔭 6-Sector Balanced On-Deck Honorable Mentions Bench</div>
+              <div class="section-sub">1-for-1 GICS sector replacement bench wired with 1D–7D flows, DRC %, 20D EMA Dist %, [⚡ COIL-READY] &amp; [REV-DIV]/[CONT-DIV]</div>
+            </div>
+            <span class="badge badge-mono mono" id="benchCountBadge">6 Tickers</span>
+          </div>
+          <div class="table-wrap" id="benchTableWrap"></div>
+        </div>
+
+        <!-- 4 HIGH-BETA COILED ROCKETS -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🚀 4 High-Beta Coiled Rockets (Explosive Day-1 Air-Pocket Watch)</div>
+              <div class="section-sub">Gated strictly by Guardrail 2A (9:15 AM CT 15m candle close &gt; 30m ORB High + Intraday VWAP on &gt;=1.3x RVOL)</div>
+            </div>
+            <span class="badge badge-mono mono" id="rocketsCountBadge">4 Rockets</span>
+          </div>
+          <div class="table-wrap" id="rocketsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 11-SECTOR GICS ROTATION & FLOW SHIFT -->
+      <section id="tab-sectors" class="tab-pane" aria-label="11-Sector GICS Rotation and Flow Shift">
+        <!-- OFFENSE VS GUARDRAIL 6 OUTFLOW CALLOUT CARDS -->
+        <div class="grid-2" style="margin-bottom:14px;" id="sectorCalloutsGrid"></div>
+
+        <!-- 11-SECTOR MATRIX -->
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🔄 11-Sector S&amp;P 500 GICS Institutional Money-Flow &amp; v1.3.1 Flow Shift Engine</div>
+              <div class="section-sub">Comparing 1D–2D short-term rank vs. 5D–7D structural rank (🚀 EARLY INFLECTION · 🟢 CONFIRMED LEADER · ⚠️ EARLY FADE)</div>
+            </div>
+            <div class="chip-bar">
+              <button type="button" class="chip active" id="btnSecCum">1D–7D Cumulative %</button>
+              <button type="button" class="chip" id="btnSecDaily">7-Session Daily Tape %</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="sectorsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: RONNIE V 2027 TRACKER -->
+      <section id="tab-ronnie" class="tab-pane" aria-label="Ronnie V 2027 Inflection Tracker">
+        <div class="section-box">
+          <div class="section-head">
+            <div>
+              <div class="section-title">🎯 Ronnie V 2027 Asymmetric Inflection &amp; Action-Zone Tracker (12 Tickers · All 8 Columns)</div>
+              <div class="section-sub">Standalone visibility tracker synced with Section 4 of performance_ledger.md — tap any row for Stock &amp; Option Inspector</div>
+            </div>
+            <div class="chip-bar" id="ronnieFilterChips">
+              <button type="button" class="chip active" data-rv-filter="ALL">All (12)</button>
+              <button type="button" class="chip" data-rv-filter="HELD">🔒 Held Core</button>
+              <button type="button" class="chip" data-rv-filter="TIER1">Tier 1 Flush</button>
+              <button type="button" class="chip" data-rv-filter="TIER2">Tier 2 Accum</button>
+              <button type="button" class="chip" data-rv-filter="HIGH">Near Highs</button>
+              <button type="button" class="chip" data-rv-filter="INFLOW">XLC / XLF Inflow</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="ronnieTableWrap"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FIXED MOBILE BOTTOM 5-TAB NAVIGATION -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Tab Navigation">
+      <button type="button" class="mob-tab-btn active" data-tab="tab-overview">
+        <span class="mob-ico mono">01</span>
+        <span>Overview</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-tab="tab-bays">
+        <span class="mob-ico mono">02</span>
+        <span>10 Bays</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-tab="tab-top20">
+        <span class="mob-ico mono">03</span>
+        <span>Top 20</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-tab="tab-sectors">
+        <span class="mob-ico mono">04</span>
+        <span>Sectors</span>
+      </button>
+      <button type="button" class="mob-tab-btn" data-tab="tab-ronnie">
+        <span class="mob-ico mono">05</span>
+        <span>Ronnie V</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- SLIDE-UP INSPECTOR BOTTOM SHEET (BAY & STOCK DRILL-DOWN) -->
+  <div id="inspectorBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-header">
+        <div>
+          <div id="inspectorTitle" style="font-size:16px;font-weight:800;"></div>
+          <div id="inspectorSubtitle" class="mono txt-muted" style="font-size:11.5px;margin-top:2px;"></div>
+        </div>
+        <button type="button" id="btnCloseInspector" class="btn btn-inv">✕ Close</button>
+      </div>
+      <div id="inspectorBody"></div>
+    </div>
+  </div>
+
+  <!-- SYNC SETTINGS & QUICK-PASTE JSON DRAWER MODAL -->
+  <div id="drawerBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-modal">
+      <div class="sheet-header">
+        <div>
+          <div id="drawerTitle" style="font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;">⚙ Live Google Sheet Sync &amp; Quick-Paste Drawer</div>
+          <div class="txt-muted" style="font-size:11.5px;margin-top:2px;">CORS-safe zero-header GET sync against RSI_Terminal_Feed + 5-second local JSON fallback</div>
+        </div>
+        <button type="button" id="btnCloseDrawer" class="btn btn-inv">✕ Close</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="mini-card">
+          <div class="section-title">1. Google Apps Script Live Feed Credentials (Saved Locally on Device)</div>
+          <div class="txt-muted" style="font-size:11.5px;">Uses a simple GET query (<code>?key=PIN&amp;limit=30</code>) with zero custom HTTP headers so Apps Script never triggers a blocked CORS preflight.</div>
+          <label style="font-size:11px;font-weight:700;margin-top:4px;" for="inputScriptUrl">Apps Script Web App URL (ending in <code>/exec</code>)</label>
+          <input type="url" id="inputScriptUrl" class="text-input mono" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;" />
+
+          <label style="font-size:11px;font-weight:700;margin-top:4px;" for="inputSecretPin">Secret PIN (matches <code>SECRET_PIN</code> in Code.gs)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="inputSecretPin" class="text-input mono" placeholder="Enter your SECRET_PIN" style="flex:1;" />
+            <button type="button" id="btnTogglePinVis" class="btn mono">Show</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+            <button type="button" id="btnSaveAndSync" class="btn btn-inv">💾 Save &amp; Sync Live Feed</button>
+            <button type="button" id="btnExportActiveJson" class="btn">📋 Copy Active Snapshot JSON</button>
+            <button type="button" id="btnClearLocalCache" class="btn">🗑 Reset Cached Snapshots</button>
+          </div>
+          <div id="drawerSyncMsg" class="mono" style="font-size:11px;margin-top:4px;"></div>
+        </div>
+
+        <div class="mini-card">
+          <div class="section-title">2. Quick-Paste Snapshot JSON Fallback (5-Second Local Import)</div>
+          <div class="txt-muted" style="font-size:11.5px;">Paste any <code>v1.3.2</code> JSON object (or full Apps Script <code>{"snapshots":[...]}</code> payload) from Gemini chat to validate, cache, and view immediately offline.</div>
+          <textarea id="textareaQuickPaste" class="text-input mono" rows="6" placeholder='{"v":"1.3.2","session_id":"2026-12-28_M1",...}' style="width:100%;resize:vertical;"></textarea>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btnImportJson" class="btn btn-inv">⚡ Validate &amp; Load Snapshot</button>
+            <span id="quickPasteMsg" class="mono" style="font-size:11px;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL HELPER MODAL -->
+  <div id="installBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="drawer-modal" style="max-width:500px;">
+      <div class="sheet-header">
+        <div id="installModalTitle" style="font-size:14px;font-weight:800;text-transform:uppercase;">📲 Install Standalone NE // RSI App</div>
+        <button type="button" id="btnCloseInstallModal" class="btn btn-inv">✕ Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+        <p><strong>Pixel / Android Chrome:</strong> Open <code>https://nathelent.com/rsi-app/</code> in Chrome, tap the <strong>⋮</strong> menu (top-right) → <strong>Add to Home screen</strong> → <strong>Install</strong>. Android builds a dedicated <strong>NE // RSI</strong> WebAPK scoped strictly to <code>/rsi-app/</code>.</p>
+        <p><strong>iPhone / iPad Safari:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</p>
+        <p class="txt-muted mono" style="font-size:11px;">Manifest start_url: "./" · Service Worker scope: "./" · Zero root-domain collision with nathelent.com.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. INLINE FALLBACK DATA — OFFICIAL WEEK 1 SETTLEMENT (2026-12-24_M3)
+       ========================================================================= */
+    const DEFAULT_SNAPSHOT = {"v":"1.3.2","session_id":"2026-12-24_M3","published_at_ct":"2026-12-24 12:25 PM CT","session_date":"2026-12-24","session_label":"Week 1 Official Settlement (Thu Dec 24 Early Close)","mode":"Mode 3","macro":{"gate":"GREEN","vix":14.82,"vix_1d_pct":-5.48,"vix_wtd_pct":-14.78,"spy_price":740.23,"spy_1d_pct":0.79,"spy_wtd_pct":1.77,"spy_5d_pct":2.93,"spy_7d_pct":7.5,"spy_drc":94.5,"qqq_price":680.84,"qqq_1d_pct":0.53,"qqq_wtd_pct":0.43,"qqq_drc":46.5,"chop_sub_gate":"CLEAR","summary":"6-month U.S.–China Busan trade truce lifted SPY to $740.23 (94.5% DRC) & crushed VIX to 14.82 (-14.78% WTD); late-session AI chip export bill comments pulled XLK/semis off highs."},"model_scoreboard":{"starting_capital":10000.0,"deployed_capital":8000.0,"protected_cash":2000.0,"current_value":10332.5,"day_pnl_dlr":138.14,"day_pnl_pct":1.36,"wtd_pnl_dlr":332.5,"wtd_pnl_pct":3.33,"spy_wtd_pct":1.77,"alpha_vs_spy_bps":156,"active_win_rate":"7/8 (88%)","wtd_curve":[{"day":"Fri 12/18","model_pct":0.0,"sleeve_a_pct":0.0,"sleeve_b_pct":0.0,"spy_pct":0.0},{"day":"Mon 12/21","model_pct":0.84,"sleeve_a_pct":0.96,"sleeve_b_pct":0.72,"spy_pct":0.56},{"day":"Tue 12/22","model_pct":0.91,"sleeve_a_pct":0.68,"sleeve_b_pct":1.14,"spy_pct":0.18},{"day":"Wed 12/23","model_pct":1.94,"sleeve_a_pct":1.99,"sleeve_b_pct":1.9,"spy_pct":0.97},{"day":"Thu 12/24","model_pct":3.33,"sleeve_a_pct":3.04,"sleeve_b_pct":3.61,"spy_pct":1.77}],"sleeves":[{"id":"SLEEVE_A","name":"Sleeve A · 5 Locked 2028 LEAP Bays","starting":5000.0,"deployed":5000.0,"cash":0.0,"value":5151.92,"day_dlr":52.4,"day_pct":1.03,"wtd_dlr":151.92,"wtd_pct":3.04,"win_rate":"4/5 (80%)","note":"Beats SPY (+1.77%) by +127 bps. ALLY (+9.49%) & NFLX (+7.99%) lead; all 5/5 HOLD THROUGH WEEKEND."},{"id":"SLEEVE_B","name":"Sleeve B · 5 ~3x Leverage Swing Bays","starting":5000.0,"deployed":3000.0,"cash":2000.0,"value":5180.58,"day_dlr":85.74,"day_pct":1.68,"wtd_dlr":180.58,"wtd_pct":3.61,"win_rate":"3/3 (100%)","note":"Beats SPY by +184 bps with 40% Protected Cash. B1 NFLX (+10.99% Est.), B2 AMZN (+4.03%), B3 META (+3.03%)."},{"id":"COMBINED_10K","name":"Combined 10-Bay Model ($10,000)","starting":10000.0,"deployed":8000.0,"cash":2000.0,"value":10332.5,"day_dlr":138.14,"day_pct":1.36,"wtd_dlr":332.5,"wtd_pct":3.33,"win_rate":"7/8 (88%)","note":"+156 bps alpha vs SPY while holding $2,000 Protected Cash in B4 & B5."},{"id":"SLEEVE_C","name":"Sleeve C · 5-Gate Off-List Breakouts","starting":0.0,"deployed":0.0,"cash":0.0,"value":0.0,"day_dlr":0.0,"day_pct":0.0,"wtd_dlr":0.0,"wtd_pct":0.0,"win_rate":"0 Alerts","note":"Silent in Week 1 — 0 off-list stocks cleared all 5 hard gates simultaneously."},{"id":"BENCHMARK_SPY","name":"Benchmark · SPY ($740.23)","starting":10000.0,"deployed":10000.0,"cash":0.0,"value":10177.0,"day_dlr":79.0,"day_pct":0.79,"wtd_dlr":177.0,"wtd_pct":1.77,"win_rate":"11/11 Sectors Thu","note":"Santa-rally early close (94.5% daily range; VIX 14.82)."}]},"personal_portfolio":{"basis_total":4321.6,"market_value_est":4291.48,"day_pnl_dlr":-29.52,"day_pnl_pct":-0.68,"unrlzd_pnl_dlr":-30.12,"unrlzd_pnl_pct":-0.7,"contracts_total":4,"win_rate":"1/2 (NFLX +10.99%)","positions":[{"ticker":"FPS","name":"Forgent Power Solutions","sector":"XLI","contract":"Jan 21, 2028 $20.00C","occ_symbol":"FPS#A2128D200000","qty":3,"unit_cost":10.18,"basis":3052.95,"stock_close":23.7,"stock_1d_pct":-1.58,"mark_est":"9.61 Est.","delta_anchor":"~0.76 Δ (12/23 $9.90 @ $24.08)","market_value":2883.36,"day_pnl_dlr":-86.64,"day_pnl_pct":-2.92,"unrlzd_pnl_dlr":-169.59,"unrlzd_pnl_pct":-5.55,"trim_plan":"Trim 1 ct (33%) @ $27.50–$28.00; hold 2 cts into $35.00–$40.00+","stop_loss":"Daily close < $17.50 (+ Guardrail 6 XLI defense)","binary_48h":"CLEAR","guardrail6":"CLEAR (XLI #3 WTD +2.22%)","verdict":"🔒 HOLD THROUGH WEEKEND"},{"ticker":"NFLX","name":"Netflix, Inc.","sector":"XLC","contract":"Jun 17, 2027 $55.00C","occ_symbol":"NFLX#F1727D550000","qty":1,"unit_cost":12.69,"basis":1268.65,"stock_close":65.59,"stock_1d_pct":1.3,"mark_est":"14.08 Est.","delta_anchor":"~0.68 Δ (12/23 $13.51 @ $64.75)","market_value":1408.12,"day_pnl_dlr":57.12,"day_pnl_pct":4.23,"unrlzd_pnl_dlr":139.47,"unrlzd_pnl_pct":10.99,"trim_plan":"Evaluate 1st Fast Shelf $66.50–$68.00 (+1.4% away); Full Target $72.00–$76.00+","stop_loss":"Daily close < $58.20 (+ Guardrail 6 XLC defense)","binary_48h":"CLEAR (NFL Xmas Live Stream)","guardrail6":"CLEAR (XLC #1 WTD +3.54%)","verdict":"🔒 HOLD THROUGH WEEKEND"}]},"guardrails":[{"id":"G1","name":"Guardrail 1 · Chop Sub-Gate","status":"CLEAR","tone":"GREEN","detail":"SPY 94.5% daily range above 200-DMA ($736.72); VIX 14.82."},{"id":"G2A","name":"Guardrail 2A · 9:15 AM CT 15m Close","status":"ARMED MON","tone":"GREEN","detail":"Mandatory 9:15 AM CT 15m close > 30m ORB High + VWAP on >=1.3x RVOL for B4/B5."},{"id":"G2B","name":"Guardrail 2B · 2:00 PM Day-1 ORB Trap","status":"PASSED","tone":"GREEN","detail":"0 Day-1 Sleeve B entries Thu; occupied B1–B3 Day 3–4 exempt & green."},{"id":"G3","name":"Guardrail 3 · IV Markup & 10D Timer","status":"CLEAR (Max 4/10)","tone":"GREEN","detail":"B1 NFLX Day 4/10 (+10.99%), B2 AMZN Day 3/10 (+4.03%), B3 META Day 3/10 (+3.03%)."},{"id":"G4","name":"Guardrail 4A/4B · Tier-1 Macro Pause","status":"CLEAR MON","tone":"GREEN","detail":"Mon Dec 28 clear; next key macro print is Wed Dec 30 FOMC Minutes."},{"id":"G5A","name":"Guardrail 5A · Occupied Bay Lock","status":"8/10 LOCKED","tone":"GREEN","detail":"5/5 Sleeve A + 3/5 Sleeve B locked; B4 & B5 ($2,000 Cash) shop non-XLC Mon."},{"id":"G6","name":"Guardrail 6 · Sector-Outflow Defense","status":"0 FLAGS","tone":"GREEN","detail":"XLC #1, XLI #3, XLF #4, XLY #9 all green. Watch XLK (-0.42%) & XLP (-0.15%)."},{"id":"SHIELD48","name":"48-Hour Corporate Binary Shield","status":"100% CLEAR","tone":"GREEN","detail":"Zero <48h earnings, guidance days, or FDA rulings across active bays."}],"handoff_915":{"target_session":"Mon, Dec 28, 2026 · 9:15 AM CT Guardrail 2A Check","occupied_carryover":"Sleeve A (5/5: A1 BAC, A2 ALLY, A3 FPS, A4 AMZN, A5 NFLX) + Sleeve B (3/5: B1 NFLX, B2 AMZN, B3 META — XLC capped 2/2)","open_bays_cash":"$2,000.00 Protected Cash (B4 & B5 — Non-XLC Only)","staged_candidates":[{"bay":"B4","ticker":"FOUR / PYPL / SCHW","sector":"XLF (#4 WTD)","contract":"Jun 17 '27 ITM ~0.65 Δ Call","trigger":"FOUR >$43.35 | PYPL >$57.50 | SCHW >$96.15 (9:15 AM 15m close + >=1.3x RVOL)"},{"bay":"B5","ticker":"UBER","sector":"XLI (#3 WTD)","contract":"Jun 17 '27 $55.00C (~3.2x)","trigger":"UBER >$61.75 (88.7% Thu DRC coil; 9:15 AM 15m close > ORB High + VWAP)"}],"watch_notes":"Monitor NFLX ($65.59) at $66.50–$68.00 1st Fast Shelf post-NFL Christmas doubleheader; keep XLK semis gated behind Guardrail 2A after Export Control Act headlines."},"option_bays":{"sector_caps":{"sleeve_a":{"XLF":2,"XLI":1,"XLY":1,"XLC":1},"sleeve_b":{"XLC":2,"XLY":1,"CASH":2}},"sleeve_a":[{"bay":"A1","sec":"XLF","sec_rk":"#4 WTD","ticker":"BAC","status":"🔒 OCCUPIED (Day 4)","contract":"Jan 21, '28 $42.00C","lev":"~1.9x","delta":"~0.76 Δ","entry_dt":"12/21","entry_px":46.56,"entry_mk":"—","px":47.45,"d1_pct":1.19,"cum_pct":1.91,"mk":"Est. +3.63%","val":1036.32,"day_dlr":22.85,"day_pct":2.25,"wtd_dlr":36.32,"wtd_pct":3.63,"trim1":"$50.00 (+5.4%)","tgt":"$54.00–$57.00","stop":"<$43.25","factors":"🟢 Trend · 🟢 Vol · 🟢 11.4x P/E · [REV-DIV] · 92.0% DRC","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"A2","sec":"XLF","sec_rk":"#4 WTD (2/2 Cap)","ticker":"ALLY","status":"🔒 OCCUPIED (Day 4)","contract":"Jan 21, '28 $32.00C","lev":"~1.9x","delta":"~0.78 Δ","entry_dt":"12/21","entry_px":36.43,"entry_mk":"—","px":38.25,"d1_pct":1.16,"cum_pct":5.0,"mk":"Est. +9.49%","val":1094.92,"day_dlr":22.95,"day_pct":2.14,"wtd_dlr":94.92,"wtd_pct":9.49,"trim1":"$39.75 (+3.9%)","tgt":"$44.00–$46.50","stop":"<$33.50","factors":"🟢 Triple-Green · 8.8x P/E · [CONT-DIV] · 76.3% DRC","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"A3","sec":"XLI","sec_rk":"#3 WTD","ticker":"FPS","status":"🔒 OCCUPIED (Day 4 · Broker Sync)","contract":"Jan 21, '28 $20.00C (0.9434 u)","lev":"~1.9x","delta":"~0.76 Δ","entry_dt":"12/18","entry_px":24.56,"entry_mk":"$10.60","px":23.7,"d1_pct":-1.58,"cum_pct":-3.5,"mk":"$9.61 Est.","val":906.72,"day_dlr":-27.24,"day_pct":-2.92,"wtd_dlr":-93.28,"wtd_pct":-9.33,"trim1":"$27.50–$28.00 (+16.0%)","tgt":"$35.00–$40.00+","stop":"<$17.50","factors":"🟡 Light-Vol Holiday Pullback · 🟢 PEG 0.68 · [CONT-DIV]","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"A4","sec":"XLY","sec_rk":"#9 WTD (+3.16% 5D)","ticker":"AMZN","status":"🔒 OCCUPIED (Day 3)","contract":"Jan 21, '28 $230.00C","lev":"~2.0x","delta":"~0.75 Δ","entry_dt":"12/22","entry_px":269.62,"entry_mk":"—","px":274.21,"d1_pct":0.35,"cum_pct":1.7,"mk":"Est. +3.40%","val":1034.05,"day_dlr":7.2,"day_pct":0.7,"wtd_dlr":34.05,"wtd_pct":3.4,"trim1":"$288.00 (+5.0%)","tgt":"$308.00–$320.00","stop":"<$255.00","factors":"🟢 Trend · 🟡 Vol · 🟢 PEG 0.95 · [CONT-DIV]","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"A5","sec":"XLC","sec_rk":"#1 WTD","ticker":"NFLX","status":"🔒 OCCUPIED (Day 3)","contract":"Jan 21, '28 $50.00C","lev":"~2.0x","delta":"~0.79 Δ","entry_dt":"12/22","entry_px":63.07,"entry_mk":"—","px":65.59,"d1_pct":1.3,"cum_pct":4.0,"mk":"Est. +7.99%","val":1079.91,"day_dlr":26.64,"day_pct":2.53,"wtd_dlr":79.91,"wtd_pct":7.99,"trim1":"$68.00 (+3.7%)","tgt":"$72.00–$76.00+","stop":"<$58.20","factors":"🟢 Triple-Green · #1 XLC Leader · [CONT-DIV] · 82.8% DRC","verdict":"🔒 HOLD THROUGH WEEKEND"}],"sleeve_b":[{"bay":"B1","sec":"XLC","sec_rk":"#1 WTD","ticker":"NFLX","status":"🔒 OCCUPIED (Day 4/10 · Real Sync)","contract":"Jun 17, '27 $55.00C (0.7882 u)","lev":"~3.1x","delta":"~0.68 Δ","entry_dt":"12/21","entry_px":62.15,"entry_mk":"$12.69","px":65.59,"d1_pct":1.3,"cum_pct":5.53,"mk":"$14.08 Est.","timer":"Exempt · Day 4/10","val":1109.94,"day_dlr":45.03,"day_pct":4.23,"wtd_dlr":109.94,"wtd_pct":10.99,"trim1":"$66.50–$68.00 (+1.4%)","tgt":"$72.00–$76.00+","stop":"<$58.20","factors":"🟢 Triple-Green · 1-to-1 Merrill Edge Sync · 82.8% DRC","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"B2","sec":"XLY","sec_rk":"#9 WTD","ticker":"AMZN","status":"🔒 OCCUPIED (Day 3/10)","contract":"Jun 17, '27 $245.00C","lev":"~3.2x","delta":"~0.66 Δ","entry_dt":"12/22","entry_px":270.8,"entry_mk":"—","px":274.21,"d1_pct":0.35,"cum_pct":1.26,"mk":"Est. +4.03%","timer":"Exempt · Day 3/10","val":1040.3,"day_dlr":11.47,"day_pct":1.11,"wtd_dlr":40.3,"wtd_pct":4.03,"trim1":"$284.00 (+3.6%)","tgt":"$305.00+","stop":"<$255.00","factors":"🟢 Trend · 🟢 PEG 0.95 · Holding >20D EMA ($261.20)","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"B3","sec":"XLC","sec_rk":"#1 WTD (2/2 CAP)","ticker":"META","status":"🔒 OCCUPIED (Day 3/10)","contract":"Jun 17, '27 $660.00C","lev":"~3.2x","delta":"~0.67 Δ","entry_dt":"12/22","entry_px":729.97,"entry_mk":"—","px":736.89,"d1_pct":0.91,"cum_pct":0.95,"mk":"Est. +3.03%","timer":"Exempt · Day 3/10","val":1030.34,"day_dlr":29.24,"day_pct":2.92,"wtd_dlr":30.34,"wtd_pct":3.03,"trim1":"$768.00 (+4.2%)","tgt":"$810.00+","stop":"<$690.00","factors":"🟢 Trend · 🟢 Vol · Caps XLC at 2/2 Bays · [CONT-DIV]","verdict":"🔒 HOLD THROUGH WEEKEND"},{"bay":"B4","sec":"CASH","sec_rk":"Open Non-XLC #1","ticker":"PROTECTED CASH","status":"💵 $1,000 PROTECTED CASH","contract":"Staged: XLF (FOUR / PYPL / SCHW)","lev":"0.0x (Cash)","delta":"—","entry_dt":"Mon 12/28","entry_px":0,"entry_mk":"$1,000 Cash","px":95.54,"d1_pct":0.0,"cum_pct":0.0,"mk":"$1,000.00","timer":"Cash · 0/10","val":1000.0,"day_dlr":0.0,"day_pct":0.0,"wtd_dlr":0.0,"wtd_pct":0.0,"trim1":"Mon 9:15 AM ORB","tgt":"Shop XLF/XLE Mon","stop":"Guardrail 2A","factors":"SCHW 39% DRC failed ORB Thu -> preserved $1,000 dry powder","verdict":"💵 CASH PROTECTED (SHOP MON 9:15 AM)"},{"bay":"B5","sec":"CASH","sec_rk":"Open Non-XLC #2","ticker":"PROTECTED CASH","status":"💵 $1,000 PROTECTED CASH","contract":"Staged: UBER Jun 17 '27 $55C","lev":"0.0x (Cash)","delta":"—","entry_dt":"Mon 12/28","entry_px":0,"entry_mk":"$1,000 Cash","px":61.67,"d1_pct":0.0,"cum_pct":0.0,"mk":"$1,000.00","timer":"Cash · 0/10","val":1000.0,"day_dlr":0.0,"day_pct":0.0,"wtd_dlr":0.0,"wtd_pct":0.0,"trim1":"UBER >$61.75 Trigger","tgt":"$74.00–$80.00","stop":"Guardrail 2A","factors":"UBER closed $61.67 (88.7% DRC [⚡ COIL-READY]) — $0.08 below trigger","verdict":"💵 CASH PROTECTED (STALK UBER >$61.75)"}],"sleeve_c":{"active_alerts":[],"gates":[{"gate":"Gate 1","rule":"+2.5% to +6.5% Controlled Base Breakout","status":"MONITORING"},{"gate":"Gate 2","rule":">= 2.0x Time-Adjusted Intraday RVOL + Verifiable Catalyst + >48h Binary Clear","status":"MONITORING"},{"gate":"Gate 3","rule":"Price > 30m ORB High & > Intraday VWAP + Top 25% Daily Range","status":"MONITORING"},{"gate":"Gate 4","rule":"Market Cap >= $5B + Tight <=5-8% Spread 120-180 DTE ~3x Call","status":"MONITORING"},{"gate":"Gate 5","rule":"GREEN Macro Gate & Non-Outflow GICS Sector Compliance","status":"GREEN READY"}]}},"top20":[{"rk":1,"t":"NFLX","name":"Netflix Inc","sec":"XLC","mcap":"$269.3B","px":65.59,"tr":"G","vol":"G","rvol":"1.34x","val":"G","val_m":"18.9x P/E · PEG 0.88","drc":82.8,"ema20":61.56,"ema_d":6.55,"coil":false,"rsi":63.5,"div":"CONT-DIV","cum":[1.3,3.78,4.0,6.6,8.45,10.05,11.99],"day":[1.76,1.48,1.74,2.5,0.21,2.45,1.3],"m1":11.41,"dd52":-39.8,"trim1":68.0,"pt":76.0,"opt":"Jan 21 '28 $50C / Jun 17 '27 $55C","trig3x":">65.85 ORB+VWAP","tgt":"72.00–76.00+","stop":58.2,"bin48":"48h Clear (NFL Xmas Live)"},{"rk":2,"t":"ALLY","name":"Ally Financial","sec":"XLF","mcap":"$11.5B","px":38.25,"tr":"G","vol":"G","rvol":"1.28x","val":"G","val_m":"8.8x P/E · 3.66% Div","drc":76.3,"ema20":36.96,"ema_d":3.49,"coil":false,"rsi":60.1,"div":"REV-DIV","cum":[1.16,2.77,3.49,5.0,6.43,8.42,9.35],"day":[0.86,1.87,1.36,1.45,0.7,1.59,1.16],"m1":2.38,"dd52":-19.1,"trim1":39.75,"pt":45.0,"opt":"Jan 21 '28 $32C (~1.9x) [A2]","trig3x":">38.4 ORB+VWAP","tgt":"44.00–46.50","stop":33.5,"bin48":"48h Clear"},{"rk":3,"t":"BAC","name":"Bank of America","sec":"XLF","mcap":"$327.4B","px":47.45,"tr":"G","vol":"G","rvol":"1.22x","val":"G","val_m":"11.4x P/E · 2.70% Div","drc":92.0,"ema20":46.92,"ema_d":1.12,"coil":false,"rsi":49.8,"div":"REV-DIV","cum":[1.19,1.98,1.17,1.91,2.91,5.96,7.33],"day":[1.29,2.97,0.98,0.73,-0.79,0.77,1.19],"m1":-2.29,"dd52":-27.3,"trim1":50.0,"pt":56.0,"opt":"Jan 21 '28 $42C (~1.9x) [A1]","trig3x":">47.64 ORB+VWAP","tgt":"54.00–57.00","stop":43.25,"bin48":"48h Clear"},{"rk":4,"t":"PYPL","name":"PayPal Holdings","sec":"XLF","mcap":"$47.5B","px":57.17,"tr":"G","vol":"G","rvol":"1.24x","val":"G","val_m":"10.9x P/E · 6.4% FCF","drc":67.0,"ema20":56.12,"ema_d":1.87,"coil":false,"rsi":52.4,"div":"REV-DIV","cum":[1.33,2.79,3.16,3.25,5.4,6.52,7.77],"day":[1.17,1.06,2.08,0.09,0.36,1.44,1.33],"m1":1.78,"dd52":-8.9,"trim1":60.5,"pt":68.0,"opt":"Jun 17 '27 $50C (~3.1x)","trig3x":">57.4 ORB+VWAP","tgt":"66.00–70.00","stop":52.8,"bin48":"48h Clear"},{"rk":5,"t":"GOOGL","name":"Alphabet Inc","sec":"XLC","mcap":"$3.58T","px":292.91,"tr":"G","vol":"G","rvol":"1.19x","val":"G","val_m":"15.3x P/E · PEG 0.92","drc":90.8,"ema20":282.5,"ema_d":3.68,"coil":false,"rsi":57.0,"div":"REV-DIV","cum":[1.21,1.03,0.95,3.69,4.64,10.12,11.56],"day":[1.31,5.23,0.92,2.72,-0.08,-0.17,1.21],"m1":4.97,"dd52":-28.3,"trim1":308.0,"pt":340.0,"opt":"Jan 21 '28 $250C (~1.9x)","trig3x":null,"tgt":"335.00–350.00","stop":272.0,"bin48":"48h Clear (XLC 2/2 Cap)"},{"rk":6,"t":"META","name":"Meta Platforms","sec":"XLC","mcap":"$1.91T","px":736.89,"tr":"G","vol":"G","rvol":"1.21x","val":"Y","val_m":"25.1x P/E · PEG 1.05","drc":48.8,"ema20":679.54,"ema_d":8.44,"coil":false,"rsi":67.4,"div":"CONT-DIV","cum":[0.91,0.66,1.99,3.43,4.7,8.7,12.04],"day":[3.07,3.82,1.23,1.41,1.32,-0.25,0.91],"m1":24.93,"dd52":-5.5,"trim1":768.0,"pt":825.0,"opt":"Jun 17 '27 $660C (~3.2x) [B3]","trig3x":">739.84 ORB+VWAP","tgt":"810.00–835.00","stop":690.0,"bin48":"48h Clear"},{"rk":7,"t":"DIS","name":"Walt Disney Co","sec":"XLC","mcap":"$232.8B","px":136.27,"tr":"G","vol":"Y","rvol":"0.96x","val":"G","val_m":"24.2x P/E · Fwd 17.4x","drc":73.6,"ema20":129.38,"ema_d":5.33,"coil":false,"rsi":68.9,"div":"CONT-DIV","cum":[0.99,3.12,4.24,5.54,7.83,7.95,5.05],"day":[-2.68,0.1,2.18,1.25,1.09,2.11,0.99],"m1":11.23,"dd52":-0.3,"trim1":142.0,"pt":155.0,"opt":"Jan 21 '28 $115C (~1.9x)","trig3x":null,"tgt":"150.00–158.00","stop":126.0,"bin48":"48h Clear (XLC 2/2 Cap)"},{"rk":8,"t":"UBER","name":"Uber Technologies","sec":"XLI","mcap":"$125.9B","px":61.67,"tr":"G","vol":"Y","rvol":"1.04x","val":"G","val_m":"Fwd 18.6x · PEG 0.79","drc":88.7,"ema20":62.17,"ema_d":-0.8,"coil":true,"rsi":41.4,"div":"REV-DIV","cum":[0.74,1.23,2.07,3.08,4.65,5.78,7.05],"day":[1.2,1.08,1.53,0.99,0.83,0.49,0.74],"m1":-4.68,"dd52":-30.1,"trim1":65.5,"pt":78.0,"opt":"Jun 17 '27 $55C (~3.2x) [B5 Stalk]","trig3x":">61.92 ORB+VWAP","tgt":"74.00–80.00","stop":57.5,"bin48":"48h Clear · Stalk >$61.75"},{"rk":9,"t":"AMZN","name":"Amazon.com Inc","sec":"XLY","mcap":"$2.97T","px":274.21,"tr":"G","vol":"Y","rvol":"0.94x","val":"G","val_m":"22.2x P/E · PEG 0.95","drc":43.3,"ema20":262.12,"ema_d":4.61,"coil":false,"rsi":59.7,"div":"CONT-DIV","cum":[0.35,0.51,1.7,3.72,5.7,9.56,9.3],"day":[-0.23,3.65,1.91,1.98,1.19,0.15,0.35],"m1":8.69,"dd52":-4.5,"trim1":288.0,"pt":315.0,"opt":"Jan '28 $230C [A4] / Jun '27 $245C [B2]","trig3x":">275.31 ORB+VWAP","tgt":"308.00–320.00","stop":255.0,"bin48":"48h Clear"},{"rk":10,"t":"XOM","name":"Exxon Mobil","sec":"XLE","mcap":"$653.3B","px":160.16,"tr":"G","vol":"Y","rvol":"0.91x","val":"G","val_m":"16.5x P/E · 5.2% FCF","drc":92.2,"ema20":157.59,"ema_d":1.63,"coil":false,"rsi":52.7,"div":"REV-DIV","cum":[0.62,0.94,2.73,3.79,6.68,9.03,9.23],"day":[0.18,2.2,2.78,1.03,1.78,0.32,0.62],"m1":1.22,"dd52":-15.0,"trim1":168.0,"pt":182.0,"opt":"Jan 21 '28 $135C (~1.8x)","trig3x":">160.8 ORB+VWAP","tgt":"178.00–185.00","stop":149.5,"bin48":"48h Clear"},{"rk":11,"t":"JNJ","name":"Johnson & Johnson","sec":"XLV","mcap":"$620.5B","px":257.76,"tr":"G","vol":"Y","rvol":"0.88x","val":"G","val_m":"Fwd 15.8x · 2.08% Div","drc":92.1,"ema20":261.41,"ema_d":-1.4,"coil":true,"rsi":38.9,"div":"REV-DIV","cum":[0.62,1.31,1.31,1.44,1.91,1.68,0.82],"day":[-0.85,-0.23,0.47,0.13,-0.0,0.69,0.62],"m1":-6.76,"dd52":-11.2,"trim1":268.0,"pt":285.0,"opt":"Jan 21 '28 $225C (~1.7x)","trig3x":null,"tgt":"280.00–288.00","stop":248.0,"bin48":"48h Clear"},{"rk":12,"t":"SCHW","name":"Charles Schwab","sec":"XLF","mcap":"$164.9B","px":95.54,"tr":"G","vol":"Y","rvol":"0.92x","val":"G","val_m":"16.3x P/E · PEG 0.86","drc":38.8,"ema20":92.86,"ema_d":2.88,"coil":false,"rsi":60.1,"div":"REV-DIV","cum":[0.22,0.83,1.6,2.97,3.89,6.72,7.2],"day":[0.45,2.73,0.89,1.36,0.75,0.61,0.22],"m1":1.74,"dd52":-16.6,"trim1":101.0,"pt":112.0,"opt":"Jun 17 '27 $85C (~3.2x) [B4 Watch]","trig3x":">95.92 ORB+VWAP","tgt":"108.00–114.00","stop":89.0,"bin48":"48h Clear"},{"rk":13,"t":"QCOM","name":"Qualcomm Inc","sec":"XLK","mcap":"$176.4B","px":164.86,"tr":"G","vol":"Y","rvol":"0.89x","val":"G","val_m":"13.0x P/E · PEG 0.82","drc":58.1,"ema20":162.69,"ema_d":1.34,"coil":false,"rsi":50.5,"div":"REV-DIV","cum":[0.41,1.9,-0.18,-2.36,-1.87,4.87,12.93],"day":[7.69,6.87,0.5,-2.19,-2.03,1.48,0.41],"m1":-0.06,"dd52":-36.6,"trim1":174.0,"pt":205.0,"opt":"Jan 21 '28 $140C (~1.9x)","trig3x":null,"tgt":"195.00–210.00","stop":152.0,"bin48":"48h Clear"},{"rk":14,"t":"RDDT","name":"Reddit Inc","sec":"XLC","mcap":"$22.3B","px":115.27,"tr":"Y","vol":"Y","rvol":"0.84x","val":"G","val_m":"23.5x P/E · PEG 0.64","drc":14.4,"ema20":102.82,"ema_d":12.11,"coil":false,"rsi":71.5,"div":"CONT-DIV","cum":[-0.16,0.91,1.61,6.89,14.66,17.81,20.0],"day":[1.85,2.75,7.27,5.19,0.7,1.08,-0.16],"m1":27.6,"dd52":-56.3,"trim1":124.0,"pt":150.0,"opt":"Jun 17 '27 $95C (~3.0x)","trig3x":null,"tgt":"142.00–155.00","stop":103.5,"bin48":"48h Clear"},{"rk":15,"t":"NXPI","name":"NXP Semiconductors","sec":"XLK","mcap":"$67.4B","px":267.52,"tr":"Y","vol":"Y","rvol":"0.86x","val":"G","val_m":"21.0x P/E · Fwd 16.8x","drc":70.4,"ema20":261.21,"ema_d":2.42,"coil":false,"rsi":52.6,"div":"CONT-DIV","cum":[-0.82,0.94,-1.77,-2.22,-1.92,5.88,10.7],"day":[4.55,7.96,0.3,-0.45,-2.68,1.77,-0.82],"m1":11.75,"dd52":-21.3,"trim1":282.0,"pt":315.0,"opt":"Jan 21 '28 $225C (~1.9x)","trig3x":null,"tgt":"305.00–320.00","stop":248.0,"bin48":"48h Clear (Chip Bill Watch)"},{"rk":16,"t":"MPWR","name":"Monolithic Power","sec":"XLK","mcap":"$70.0B","px":1435.27,"tr":"Y","vol":"Y","rvol":"0.82x","val":"Y","val_m":"Fwd 31.2x · PEG 1.18","drc":30.3,"ema20":1395.53,"ema_d":2.85,"coil":false,"rsi":52.5,"div":"CONT-DIV","cum":[-0.99,1.2,-6.35,-6.66,-6.8,3.8,12.1],"day":[7.99,11.38,-0.15,-0.33,-7.46,2.21,-0.99],"m1":20.59,"dd52":-16.3,"trim1":1525.0,"pt":1680.0,"opt":"Jan 21 '28 $1200C (~1.8x)","trig3x":null,"tgt":"1640.00–1700.00","stop":1310.0,"bin48":"48h Clear (Chip Bill Watch)"},{"rk":17,"t":"AMD","name":"Advanced Micro Devices","sec":"XLK","mcap":"$789.0B","px":481.1,"tr":"Y","vol":"Y","rvol":"0.95x","val":"G","val_m":"Fwd 24.5x · PEG 0.74","drc":21.7,"ema20":470.36,"ema_d":2.28,"coil":false,"rsi":50.7,"div":"REV-DIV","cum":[-1.34,1.15,-4.72,-6.19,-5.14,5.86,15.71],"day":[9.3,11.6,1.12,-1.54,-5.8,2.52,-1.34],"m1":16.41,"dd52":-26.9,"trim1":515.0,"pt":600.0,"opt":"Jan 21 '28 $400C (~1.9x)","trig3x":null,"tgt":"575.00–615.00","stop":435.0,"bin48":"48h Clear (Chip Bill Watch)"},{"rk":18,"t":"MU","name":"Micron Technology","sec":"XLK","mcap":"$859.5B","px":760.19,"tr":"R","vol":"R","rvol":"1.18x","val":"G","val_m":"6.9x P/E · PEG 0.35","drc":17.5,"ema20":754.9,"ema_d":0.7,"coil":false,"rsi":50.8,"div":"CONT-DIV","cum":[-1.41,-1.77,-4.98,-5.73,-11.59,-5.19,2.28],"day":[7.87,7.24,-6.22,-0.79,-3.26,-0.37,-1.41],"m1":20.71,"dd52":-39.4,"trim1":815.0,"pt":960.0,"opt":"Jan 21 '28 $620C (~1.8x)","trig3x":null,"tgt":"920.00–980.00","stop":695.0,"bin48":"48h Clear (Chip Bill Watch)"},{"rk":19,"t":"FPS","name":"Forgent Power Solutions","sec":"XLI","mcap":"$7.2B","px":23.7,"tr":"Y","vol":"Y","rvol":"0.81x","val":"G","val_m":"Fwd 19.4x · PEG 0.68","drc":11.0,"ema20":22.6,"ema_d":4.88,"coil":false,"rsi":54.1,"div":"CONT-DIV","cum":[-1.58,0.59,-7.2,-3.5,0.38,7.24,13.29],"day":[5.64,6.83,4.02,3.99,-7.75,2.21,-1.58],"m1":27.21,"dd52":-64.1,"trim1":27.75,"pt":38.0,"opt":"Jan 21 '28 $20C (~1.9x) [A3 / Real]","trig3x":null,"tgt":"35.00–40.00+","stop":17.5,"bin48":"48h Clear (Held Core)"},{"rk":20,"t":"MRVL","name":"Marvell Technology","sec":"XLK","mcap":"$140.9B","px":160.61,"tr":"R","vol":"R","rvol":"1.12x","val":"G","val_m":"PEG 0.38 · Fwd 22.1x","drc":27.4,"ema20":157.59,"ema_d":1.92,"coil":false,"rsi":51.4,"div":"CONT-DIV","cum":[-2.41,-0.57,-8.17,-8.33,-9.1,0.92,7.68],"day":[6.7,11.02,-0.84,-0.17,-7.64,1.89,-2.41],"m1":22.07,"dd52":-51.3,"trim1":174.0,"pt":210.0,"opt":"Jun 17 '27 $135C (~3.1x)","trig3x":null,"tgt":"198.00–215.00","stop":146.5,"bin48":"48h Clear (Chip Bill Watch)"}],"on_deck_bench":[{"t":"FOUR","name":"Shift4 Payments","sec":"XLF","px":43.0,"tr":"G","vol":"G","rvol":"1.18x","val":"G","val_m":"Fwd 14.2x · PEG 0.65","drc":39.1,"ema_d":4.29,"coil":false,"rsi":54.4,"div":"REV-DIV","cum":[1.53,4.02,4.8,4.93,10.37,13.31,14.21],"day":[0.8,2.66,5.18,0.12,0.76,2.44,1.53],"opt":"Jun 17 '27 $37.50C (~3.1x)","trig":">43.35 ORB+VWAP","note":"Top XLF bench candidate for Mon B4/B5 scan"},{"t":"ADBE","name":"Adobe Inc","sec":"XLK","px":209.3,"tr":"G","vol":"G","rvol":"1.16x","val":"G","val_m":"11.5x P/E · 7.8% FCF","drc":71.1,"ema_d":-1.23,"coil":false,"rsi":44.1,"div":"REV-DIV","cum":[2.07,1.66,3.3,2.05,3.38,3.98,5.64],"day":[1.59,0.58,1.3,-1.21,1.62,-0.4,2.07],"opt":"Jan 21 '28 $175C (~1.9x)","trig":">210.50 ORB+VWAP","note":"Reclaiming 20D EMA ($208.95) on 85.6% DRC"},{"t":"PLD","name":"Prologis Inc","sec":"XLRE","px":133.04,"tr":"G","vol":"Y","rvol":"0.98x","val":"Y","val_m":"29.4x P/E · 3.22% Div","drc":84.9,"ema_d":3.61,"coil":false,"rsi":64.0,"div":"CONT-DIV","cum":[1.02,2.49,3.32,3.24,3.08,5.87,4.57],"day":[-1.23,2.71,-0.15,-0.08,0.82,1.46,1.02],"opt":"Jan 21 '28 $115C (~1.8x)","trig":">133.40 ORB+VWAP","note":"XLRE rate-relief catch-up coil (84.9% DRC)"},{"t":"NEE","name":"NextEra Energy","sec":"XLU","px":83.95,"tr":"G","vol":"Y","rvol":"0.91x","val":"G","val_m":"15.1x P/E · 2.97% Div","drc":89.1,"ema_d":0.96,"coil":true,"rsi":50.4,"div":"REV-DIV","cum":[0.5,1.1,2.09,2.08,3.22,4.82,6.0],"day":[1.12,1.55,1.12,-0.01,0.99,0.59,0.5],"opt":"Jan 21 '28 $72.50C (~1.8x)","trig":">84.15 ORB+VWAP","note":"Defensive utility coil (89.1% DRC)"},{"t":"PFE","name":"Pfizer Inc","sec":"XLV","px":26.71,"tr":"G","vol":"Y","rvol":"0.89x","val":"G","val_m":"Fwd 9.4x · 6.44% Div","drc":86.2,"ema_d":-1.72,"coil":true,"rsi":39.6,"div":"REV-DIV","cum":[0.98,1.67,2.3,3.57,2.69,4.75,0.45],"day":[-4.1,2.0,-0.85,1.24,0.61,0.69,0.98],"opt":"Jan 21 '28 $22C (~1.8x)","trig":">26.85 ORB+VWAP","note":"Post-guidance base rebuild in XLV"},{"t":"CELH","name":"Celsius Holdings","sec":"XLP","px":34.38,"tr":"R","vol":"R","rvol":"1.09x","val":"Y","val_m":"38.4x P/E · XLP Laggard","drc":5.7,"ema_d":1.36,"coil":false,"rsi":50.9,"div":"CONT-DIV","cum":[-2.33,-2.22,0.94,-3.97,-0.58,0.73,-0.81],"day":[-1.53,1.32,3.53,-4.86,3.23,0.11,-2.33],"opt":"AVOID — XLP Outflow Watch","trig":"Wait >$35.80 20D EMA","note":"Former holding; -2.33% Thu validates Guardrail 6"}],"coiled_rockets":[{"t":"COIN","name":"Coinbase Global","sec":"XLF","px":101.72,"tr":"G","vol":"G","rvol":"1.42x","val":"Y","val_m":"Crypto Beta · $26.9B Cap","drc":68.2,"ema_d":1.0,"coil":false,"rsi":45.5,"div":"REV-DIV","cum":[3.55,4.78,5.05,8.59,9.53,17.5,12.65],"day":[-4.13,7.28,0.86,3.37,0.26,1.18,3.55],"opt":"Jun 17 '27 $85C (~3.1x)","trig":">103.00 ORB+VWAP","note":"Surged +3.55% Thu; reclaiming $100 psychological base"},{"t":"HOOD","name":"Robinhood Markets","sec":"XLF","px":76.64,"tr":"G","vol":"G","rvol":"1.31x","val":"G","val_m":"35.3x P/E · PEG 0.78","drc":32.6,"ema_d":6.41,"coil":false,"rsi":54.0,"div":"CONT-DIV","cum":[1.16,1.77,2.12,4.79,5.81,18.64,19.88],"day":[1.05,12.12,0.98,2.61,0.35,0.6,1.16],"opt":"Jun 17 '27 $65C (~3.2x)","trig":">77.50 ORB+VWAP","note":"4th straight green session (+4.79% WTD) in XLF"},{"t":"SOFI","name":"SoFi Technologies","sec":"XLF","px":13.36,"tr":"G","vol":"Y","rvol":"1.05x","val":"G","val_m":"24.6x P/E · PEG 0.71","drc":30.8,"ema_d":1.24,"coil":false,"rsi":44.1,"div":"REV-DIV","cum":[0.38,2.93,2.3,1.75,5.95,11.52,10.96],"day":[-0.5,5.26,4.12,-0.53,-0.61,2.54,0.38],"opt":"Jun 17 '27 $11C (~3.1x)","trig":">13.50 ORB+VWAP","note":"Probed $13.495 HOD above $13.39 ORB; stalk Mon"},{"t":"ALAB","name":"Astera Labs","sec":"XLK","px":207.05,"tr":"R","vol":"R","rvol":"1.14x","val":"Y","val_m":"AI Connectivity · PEG 0.94","drc":33.0,"ema_d":-0.97,"coil":false,"rsi":49.2,"div":"REV-DIV","cum":[-2.32,-0.63,-7.77,-13.95,-12.93,-0.17,10.25],"day":[10.44,14.66,1.18,-6.7,-7.19,1.73,-2.32],"opt":"Jun 17 '27 $175C (~3.0x)","trig":"Wait >$214.00 20D EMA","note":"Pulled back -2.32% on chip export bill headline"}],"sectors":[{"rk":1,"etf":"XLC","name":"Communication Services","px":118.03,"wtd":3.54,"drc":97.4,"cum":[1.21,1.55,2.43,3.54,6.22,8.48,9.28],"day":[0.73,2.13,2.58,1.09,0.87,0.34,1.21],"rk57":1,"rk12":2,"shift":"🟢 CONFIRMED LEADER","bkt":"BENEFICIARY","note":"#1 Weekly Leader (+3.54% WTD) — B1 NFLX & B3 META tailwind (capped 2/2)"},{"rk":2,"etf":"XLE","name":"Energy","px":62.08,"wtd":3.38,"drc":82.4,"cum":[0.88,1.03,2.53,3.38,5.78,8.55,8.99],"day":[0.4,2.62,2.32,0.83,1.49,0.15,0.88],"rk57":2,"rk12":9,"shift":"⚠️ EARLY FADE","bkt":"BENEFICIARY","note":"Strong inflow runner-up (+3.38% WTD) — XOM steady above rising 20D EMA"},{"rk":3,"etf":"XLI","name":"Industrials","px":169.66,"wtd":2.22,"drc":79.8,"cum":[0.65,1.93,1.75,2.22,3.68,5.96,6.58],"day":[0.58,2.2,1.43,0.46,-0.19,1.28,0.65],"rk57":4,"rk12":4,"shift":"🟢 CONFIRMED LEADER","bkt":"BENEFICIARY","note":"Top-quartile cyclical inflow (+2.22% WTD) — FPS & UBER structural support"},{"rk":4,"etf":"XLF","name":"Financials","px":56.1,"wtd":2.17,"drc":100.0,"cum":[1.04,1.54,2.09,2.17,3.41,5.51,6.23],"day":[0.68,2.03,1.22,0.07,0.55,0.49,1.04],"rk57":5,"rk12":5,"shift":"➖ STEADY (#5→#5)","bkt":"BENEFICIARY","note":"Closed at 100% HOD (+2.17% WTD) — A2 ALLY (+9.49%) & A1 BAC (+3.63%) leaders"},{"rk":5,"etf":"XLRE","name":"Real Estate","px":45.17,"wtd":1.96,"drc":96.1,"cum":[1.19,2.1,2.8,1.96,2.17,3.22,3.82],"day":[0.57,1.03,0.2,-0.81,0.68,0.9,1.19],"rk57":9,"rk12":1,"shift":"🚀 EARLY INFLECTION","bkt":"BENEFICIARY","note":"Rate-relief catch-up bid (+1.19% 1D, 96.1% DRC) — jumps into short-term top 4"},{"rk":6,"etf":"XLV","name":"Health Care","px":181.48,"wtd":1.93,"drc":99.3,"cum":[0.96,1.65,1.92,1.93,2.07,2.91,3.18],"day":[0.26,0.83,0.13,0.01,0.27,0.68,0.96],"rk57":10,"rk12":3,"shift":"🚀 EARLY INFLECTION","bkt":"BENEFICIARY","note":"Defensive breadth rebound (+0.96% 1D, 99.3% DRC) — JNJ steady compounder"},{"rk":7,"etf":"XLU","name":"Utilities","px":43.69,"wtd":1.68,"drc":94.3,"cum":[0.78,1.39,1.98,1.68,2.27,4.12,4.3],"day":[0.17,1.81,0.59,-0.3,0.58,0.6,0.78],"rk57":7,"rk12":7,"shift":"➖ STEADY (#7→#7)","bkt":"NEUTRAL","note":"In-line defensive support (+1.68% WTD, 94.3% DRC) — NEE bench steady"},{"rk":8,"etf":"XLB","name":"Materials","px":49.73,"wtd":1.57,"drc":95.3,"cum":[0.85,1.72,1.8,1.57,2.6,3.73,3.6],"day":[-0.13,1.11,1.01,-0.22,0.08,0.86,0.85],"rk57":8,"rk12":6,"shift":"➖ STEADY (#8→#6)","bkt":"NEUTRAL","note":"Broadening cyclical bid (+1.57% WTD, 95.3% DRC) — Busan truce tailwind"},{"rk":9,"etf":"XLY","name":"Consumer Discretionary","px":119.01,"wtd":1.14,"drc":37.8,"cum":[0.52,0.79,1.25,1.14,3.16,5.01,4.71],"day":[-0.29,1.79,2.0,-0.11,0.46,0.26,0.52],"rk57":6,"rk12":11,"shift":"➖ STEADY (#6→#11)","bkt":"NEUTRAL","note":"Healthy +3.16% 5D trend — A4/B2 AMZN occupied & green (+4.03% WTD)"},{"rk":10,"etf":"XLP","name":"Consumer Staples","px":89.01,"wtd":-0.15,"drc":99.1,"cum":[0.72,1.19,2.01,-0.15,1.12,1.47,1.26],"day":[-0.2,0.34,1.27,-2.11,0.8,0.47,0.72],"rk57":11,"rk12":10,"shift":"➖ STEADY (#11→#10)","bkt":"OUTFLOW_WATCH","note":"Weekly laggard (-0.15% WTD) — CELH (-2.33% 1D) still weak under Guardrail 6"},{"rk":11,"etf":"XLK","name":"Information Technology","px":167.56,"wtd":-0.42,"drc":52.4,"cum":[0.45,1.71,-0.61,-0.42,1.26,7.04,10.24],"day":[2.99,5.71,1.69,0.19,-2.28,1.26,0.45],"rk57":3,"rk12":8,"shift":"⚠️ EARLY FADE","bkt":"OUTFLOW_WATCH","note":"Late-session semi drag (-0.42% WTD) on AI chip export restriction headlines"}],"benchmarks":{"SPY":{"price":740.23,"wtd_pct":1.77,"drc":94.5,"cum_1d_7d":[0.79,1.58,1.2,1.77,2.93,6.33,7.5],"daily_7d":[1.1,3.3,1.15,0.56,-0.38,0.79,0.79]},"QQQ":{"price":680.84,"wtd_pct":0.43,"drc":46.5,"cum_1d_7d":[0.53,1.74,0.42,0.43,2.02,6.56,8.67],"daily_7d":[1.98,4.45,1.57,0.01,-1.3,1.21,0.53]}},"ronnie_v":[{"t":"MGNI","name":"Magnite Inc","bp_dca":"Near Highs Breakout · DCA $29.50–$31.50","px":33.27,"d1":5.62,"d5":0.91,"d7":10.24,"rng52":"$10.82–$33.90","dd52":-1.9,"drc":85.8,"sec":"XLC","rsi":64.3,"div":"CONT-DIV","ema_d":8.03,"coil":false,"vwap":"Above 20D EMA & Intraday VWAP (#1 Ronnie V Breakout)","val27":"16.8x Fwd '27 EBITDA · CTV Ad-Server Share Gains","liq48":"Tight Spread (≤6%) · IVR 34% · 48h Clear","verdict":"ACTIVE BREAKOUT — Jun 17 '27 $27.50C (~3.0x) on >$33.55 ORB+VWAP"},{"t":"KVYO","name":"Klaviyo Inc","bp_dca":"Tier 2 Accum (-41.6% DD) · DCA $17.50–$19.25","px":19.3,"d1":3.15,"d5":2.93,"d7":6.63,"rng52":"$12.53–$33.03","dd52":-41.6,"drc":77.6,"sec":"XLK","rsi":43.6,"div":"REV-DIV","ema_d":-5.21,"coil":false,"vwap":"Testing $19.47 HOD; -1.9% below $19.68 20D EMA","val27":"19.5x Fwd '27 FCF · B2C CRM AI Automation","liq48":"Mod. Spread (~7%) · IVR 41% · 48h Clear","verdict":"STALK 20D EMA — Jun 17 '27 $16C (~3.1x) on >$19.75 9:15 AM close"},{"t":"NOW","name":"ServiceNow Inc","bp_dca":"Tier 1 Deep Flush (-49.7% DD) · DCA $75.00–$81.00","px":80.26,"d1":2.79,"d5":1.42,"d7":3.87,"rng52":"$74.24–$159.50","dd52":-49.7,"drc":99.4,"sec":"XLK","rsi":39.3,"div":"REV-DIV","ema_d":-3.09,"coil":false,"vwap":"99.4% DRC HOD reclaim of $80; below $82.78 20D EMA","val27":"24.2x Fwd '27 FCF · Enterprise Agentic AI Workflows","liq48":"Tight Liquid Chain (≤3%) · IVR 38% · 48h Clear","verdict":"ACCUMULATE / STALK — Jan 21 '28 $65C (~1.9x) on >$83.00 20D EMA"},{"t":"APP","name":"AppLovin Corp","bp_dca":"Tier 3 Early Pullback (-30.9% DD) · DCA $435–$465","px":505.65,"d1":1.84,"d5":12.35,"d7":16.9,"rng52":"$225.19–$732.00","dd52":-30.9,"drc":68.5,"sec":"XLK","rsi":71.2,"div":"CONT-DIV","ema_d":12.27,"coil":false,"vwap":"Extended +14.8% above 20D EMA after +16.90% 7D run","val27":"21.4x Fwd '27 EBITDA · AXON 2.0 E-Commerce Expansion","liq48":"Liquid Chain (≤4%) · IVR 52% · 48h Clear","verdict":"DO NOT CHASE — Hold shares; wait for 20D EMA pullback (~$455)"},{"t":"PGY","name":"Pagaya Technologies","bp_dca":"Tier 2 Accum (-44.4% DD) · DCA $13.80–$15.00","px":14.89,"d1":1.71,"d5":-2.17,"d7":4.42,"rng52":"$10.41–$26.80","dd52":-44.4,"drc":48.1,"sec":"XLF","rsi":44.0,"div":"CONT-DIV","ema_d":-0.77,"coil":false,"vwap":"Base rebound near 20D EMA ($14.82); 48.1% DRC","val27":"8.9x P/E · Fwd '27 GAAP EPS Inflection","liq48":"⚠️ Wide Option Spreads (>10%) · 48h Clear","verdict":"COMMON SHARES PREFERRED — Passive Mid-Limit Jan '28 $12C only"},{"t":"FOUR","name":"Shift4 Payments","bp_dca":"Tier 2 Accum (-37.3% DD) · DCA $38.50–$42.00","px":43.0,"d1":1.53,"d5":10.37,"d7":14.21,"rng52":"$34.56–$68.57","dd52":-37.3,"drc":39.1,"sec":"XLF","rsi":54.4,"div":"REV-DIV","ema_d":4.29,"coil":false,"vwap":"Reclaimed $43.00 (+3.8% > 20D EMA); XLF #4 tailwind","val27":"14.2x Fwd '27 FCF · Global Hospitality & Stadium Scale","liq48":"Liquid Chain (≤5%) · IVR 36% · 48h Clear","verdict":"TOP MON B4/B5 CANDIDATE — Jun 17 '27 $37.50C on >$43.35 ORB+VWAP"},{"t":"NFLX","name":"Netflix Inc (Held)","bp_dca":"Tier 2 Accum (-39.8% DD) · DCA $58.50–$62.00","px":65.59,"d1":1.3,"d5":8.45,"d7":11.99,"rng52":"$56.56–$108.94","dd52":-39.8,"drc":82.8,"sec":"XLC","rsi":63.5,"div":"CONT-DIV","ema_d":6.55,"coil":false,"vwap":"Active Day-4 Breakout (+6.8% > 20D EMA, 82.8% DRC)","val27":"18.9x P/E · Live NFL Sports + Ad-Tier Operating Leverage","liq48":"Ultra-Liquid (≤2%) · IVR 29% · 48h Clear","verdict":"🔒 HELD (Real & B1/A5) — $14.08 Est. (+10.99%); 1st Shelf $66.50–$68"},{"t":"ZETA","name":"Zeta Global Holdings","bp_dca":"Near Highs Reset (-5.3% DD) · DCA $34.50–$36.80","px":37.25,"d1":1.22,"d5":-0.88,"d7":11.13,"rng52":"$14.37–$39.34","dd52":-5.3,"drc":48.8,"sec":"XLK","rsi":54.8,"div":"CONT-DIV","ema_d":3.83,"coil":false,"vwap":"Bounced off $36.64 support; holding +3.1% > 20D EMA","val27":"20.8x Fwd '27 FCF · AI Marketing Cloud Replacement Cycle","liq48":"Liquid Monthly Chain (≤6%) · IVR 44% · 48h Clear","verdict":"STALK CONTINUATION — Jun 17 '27 $32.50C (~3.0x) on >$37.90 ORB"},{"t":"SOFI","name":"SoFi Technologies","bp_dca":"Tier 1 Deep Flush (-55.3% DD) · DCA $12.00–$13.25","px":13.36,"d1":0.38,"d5":5.95,"d7":10.96,"rng52":"$11.70–$29.86","dd52":-55.3,"drc":30.8,"sec":"XLF","rsi":44.1,"div":"REV-DIV","ema_d":1.24,"coil":false,"vwap":"Probed $13.495 above $13.39 ORB; +2.1% > 20D EMA","val27":"17.5x Fwd '27 EPS · Capital-Light Loan Platform Fee Mix","liq48":"Ultra-Liquid (≤3%) · IVR 43% · 48h Clear","verdict":"STALK MON FOLLOW-THROUGH — Jun 17 '27 $11C (~3.1x) on >$13.50 ORB"},{"t":"NBIS","name":"Nebius Group NV","bp_dca":"Tier 1 Deep Flush (-68.3% DD) · DCA $84.00–$95.00","px":95.17,"d1":-0.15,"d5":-7.01,"d7":11.22,"rng52":"$73.52–$299.86","dd52":-68.3,"drc":21.1,"sec":"XLK","rsi":43.7,"div":"CONT-DIV","ema_d":-2.76,"coil":false,"vwap":"Flat consolidation at $95 support; -2.1% < 20D EMA","val27":"Fwd '27 AI Cloud ARR Inflection + Cash-Backed Balance Sheet","liq48":"Mod. Spread (~6%) · IV30 >65% ⚠️ · 48h Clear","verdict":"WAIT FOR 20D EMA — Stalk Jun 17 '27 $80C only above >$98.50 + VWAP"},{"t":"RDDT","name":"Reddit Inc","bp_dca":"Tier 1 Deep Flush (-56.3% DD) · DCA $94.00–$102.00","px":115.27,"d1":-0.16,"d5":14.66,"d7":20.0,"rng52":"$84.60–$263.50","dd52":-56.3,"drc":14.4,"sec":"XLC","rsi":71.5,"div":"CONT-DIV","ema_d":12.11,"coil":false,"vwap":"Healthy inside-day pause (+12.9% > 20D EMA) after +20% 7D","val27":"23.5x P/E · PEG 0.64 · AI Data Licensing + Intl Ad ARPU","liq48":"Liquid Chain (≤4%) · IVR 49% · 48h Clear","verdict":"DIGESTING SURGE — Wait for 10D/20D EMA catch-up (XLC capped 2/2)"},{"t":"FPS","name":"Forgent Power (Held)","bp_dca":"Tier 1 Deep Flush (-64.1% DD) · DCA $20.00–$22.50","px":23.7,"d1":-1.58,"d5":0.38,"d7":13.29,"rng52":"$16.88–$66.00","dd52":-64.1,"drc":11.0,"sec":"XLI","rsi":54.1,"div":"CONT-DIV","ema_d":4.88,"coil":false,"vwap":"Light-vol holiday pullback (+4.9% > 20D EMA); XLI #3","val27":"19.4x Fwd '27 EPS · Data-Center Switchgear Backlog","liq48":"Liquid 2028 LEAPs (≤6%) · IVR 37% · 48h Clear","verdict":"🔒 HELD CORE (3x Jan '28 $20C) — $9.61 Est.; Trim 1 ct @ $27.50–$28"}]};
+
+    const DAILY_DATES_DEFAULT = ["12/16", "12/17", "12/18", "12/21", "12/22", "12/23", "12/24"];
+    const CUM_LABELS = ["1D", "2D", "3D", "4D", "5D", "6D", "7D"];
+
+    const LS_KEYS = {
+      THEME: "ne_rsi_theme_v132",
+      PRIVACY: "ne_rsi_privacy_v132",
+      SCRIPT_URL: "ne_rsi_script_url_v132",
+      PIN: "ne_rsi_secret_pin_v132",
+      SNAPSHOTS: "ne_rsi_snapshots_v132",
+      LAST_SYNC: "ne_rsi_last_sync_v132"
+    };
+
+    function lsGet(k, fallback) {
+      try {
+        const v = window.localStorage.getItem(k);
+        return v !== null ? v : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+    function lsSet(k, v) {
+      try { window.localStorage.setItem(k, v); } catch (_) {}
+    }
+    function lsRemove(k) {
+      try { window.localStorage.removeItem(k); } catch (_) {}
+    }
+
+    /* =========================================================================
+       2. APPLICATION STATE & NORMALIZATION HELPERS
+       ========================================================================= */
+    const STATE = {
+      theme: lsGet(LS_KEYS.THEME, "ink"),
+      privacy: lsGet(LS_KEYS.PRIVACY, "personal"), // 'personal' | 'subscriber'
+      activeTab: "tab-overview",
+      chartMode: "curve", // 'curve' | 'waterfall'
+      bayFilter: "ALL",   // 'ALL' | 'A' | 'B' | 'C'
+      top20FlowMode: "cum", // 'cum' | 'daily'
+      top20Filter: "ALL",
+      top20Query: "",
+      secFlowMode: "cum",   // 'cum' | 'daily'
+      ronnieFilter: "ALL",
+      snapshots: [DEFAULT_SNAPSHOT],
+      activeSessionId: DEFAULT_SNAPSHOT.session_id,
+      deferredInstallPrompt: null,
+      isSyncing: false
+    };
+
+    function esc(s) {
+      return String(s === undefined || s === null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtMoney(n, signed) {
+      const num = Number(n || 0);
+      const abs = Math.abs(num).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (!signed) return "$" + abs;
+      return (num > 0 ? "+$" : num < 0 ? "-$" : "$") + abs;
+    }
+
+    function fmtPct(n, signed) {
+      if (n === null || n === undefined || n === "—" || Number.isNaN(Number(n))) return "—";
+      const num = Number(n);
+      const s = Math.abs(num).toFixed(2) + "%";
+      if (signed === false) return (num < 0 ? "-" : "") + s;
+      return (num > 0 ? "+" : num < 0 ? "-" : "") + s;
+    }
+
+    function sigCode(v) {
+      const s = String(v || "").toUpperCase();
+      if (s.startsWith("G")) return "G";
+      if (s.startsWith("R")) return "R";
+      return "Y";
+    }
+
+    function sigPill(code, label) {
+      const c = sigCode(code);
+      if (c === "G") return '<span class="badge badge-green mono">🟢 ' + esc(label) + '</span>';
+      if (c === "R") return '<span class="badge badge-red mono">🔴 ' + esc(label) + '</span>';
+      return '<span class="badge badge-yellow mono">🟡 ' + esc(label) + '</span>';
+    }
+
+    function heatClass(val) {
+      const n = Number(val || 0);
+      if (n >= 4.0) return "heat-pos-strong";
+      if (n > 0.0) return "heat-pos";
+      if (n <= -4.0) return "heat-neg-strong";
+      if (n < 0.0) return "heat-neg";
+      return "heat-flat";
+    }
+
+    // Normalize Top-20 / Bench / Rocket row supporting both compact v1.3.2 & verbose keys
+    function normStock(s, secMap) {
+      const t = s.t || s.ticker || "";
+      const sec = s.sec || s.sector || "";
+      const px = Number(s.px !== undefined ? s.px : s.price || 0);
+      const tr = sigCode(s.tr || s.trend_sig);
+      const vol = sigCode(s.vol || s.vol_sig);
+      const val = sigCode(s.val || s.val_sig);
+      const cum = Array.isArray(s.cum) ? s.cum : (Array.isArray(s.cum_1d_7d) ? s.cum_1d_7d : [0,0,0,0,0,0,0]);
+      const day = Array.isArray(s.day) ? s.day : (Array.isArray(s.daily_7d) ? s.daily_7d : [0,0,0,0,0,0,0]);
+      const drc = Number(s.drc !== undefined ? s.drc : 50);
+      const ema_d = Number(s.ema_d !== undefined ? s.ema_d : (s.ema20_dist || 0));
+      const coil = Boolean(s.coil !== undefined ? s.coil : s.coil_ready);
+      const trim1 = Number(s.trim1 || 0);
+      const trimGap = (px > 0 && trim1 > 0) ? ((trim1 / px - 1) * 100) : 0;
+      const secInfo = secMap[sec] || {};
+      const secBen = (secInfo.bkt === "BENEFICIARY") || ["XLC","XLE","XLI","XLF","XLRE"].includes(sec);
+      const dots = (tr === "G" ? 1 : 0) + (vol === "G" ? 1 : 0) + (val === "G" ? 1 : 0) + ((secBen || coil) ? 1 : 0);
+
+      return {
+        rk: s.rk || s.rank || "—",
+        t: t,
+        name: s.name || t,
+        sec: sec,
+        secShift: secInfo.shift || s.sector_flow || "",
+        mcap: s.mcap || s.mkt_cap || "—",
+        px: px,
+        tr: tr,
+        vol: vol,
+        rvol: s.rvol || "—",
+        val: val,
+        val_m: s.val_m || s.val_metric || "—",
+        dots: dots,
+        tripleGreen: (tr === "G" && vol === "G" && val === "G"),
+        exhaustionCoil: ((tr === "G" || tr === "Y") && vol === "Y"),
+        allDaysGreen: cum.length === 7 && cum.every(function(x) { return Number(x) > 0; }),
+        drc: drc,
+        ema20: s.ema20 || null,
+        ema_d: ema_d,
+        coil: coil,
+        rsi: Number(s.rsi || 50),
+        div: s.div || s.div_tag || "CONT-DIV",
+        cum: cum,
+        day: day,
+        m1: s.m1 !== undefined ? s.m1 : s.perf_1m,
+        dd52: s.dd52 !== undefined ? s.dd52 : s.dd_52w,
+        trim1: trim1,
+        trimGap: trimGap,
+        pt: s.pt || s.consensus_pt || null,
+        opt: s.opt || s.option_play || "—",
+        trig3x: s.trig3x !== undefined ? s.trig3x : (s.lev3x_trigger || s.trig || s.trigger || null),
+        tgt: s.tgt || s.full_target || "—",
+        stop: s.stop || s.stop_loss || "—",
+        bin48: s.bin48 || s.binary_48h || s.note || "48h Clear",
+        note: s.note || ""
+      };
+    }
+
+    function normBay(b) {
+      return {
+        bay: b.bay || "",
+        sec: b.sec || b.sector || "",
+        sec_rk: b.sec_rk || b.sector_rank || "",
+        ticker: b.ticker || "",
+        status: b.status || "",
+        contract: b.contract || "",
+        lev: b.lev || b.leverage || "",
+        delta: b.delta || "",
+        entry_dt: b.entry_dt || b.entry_date || "",
+        entry_px: b.entry_px !== undefined ? b.entry_px : b.entry_stock,
+        entry_mk: b.entry_mk || b.entry_mark || "—",
+        px: b.px !== undefined ? b.px : b.current_stock,
+        d1_pct: b.d1_pct !== undefined ? b.d1_pct : b.stock_1d_pct,
+        cum_pct: b.cum_pct !== undefined ? b.cum_pct : b.stock_cum_pct,
+        mk: b.mk || b.current_mark || "—",
+        timer: b.timer || b.timer_2b || "Exempt (2028 LEAP)",
+        val: Number(b.val !== undefined ? b.val : b.slot_value || 1000),
+        day_dlr: Number(b.day_dlr || 0),
+        day_pct: Number(b.day_pct || 0),
+        wtd_dlr: Number(b.wtd_dlr || 0),
+        wtd_pct: Number(b.wtd_pct || 0),
+        trim1: b.trim1 || "—",
+        tgt: b.tgt || b.full_target || "—",
+        stop: b.stop || b.stop_loss || "—",
+        factors: b.factors || "",
+        verdict: b.verdict || ""
+      };
+    }
+
+    function getActiveSnap() {
+      const found = STATE.snapshots.find(function(s) { return s.session_id === STATE.activeSessionId; });
+      return found || STATE.snapshots[0] || DEFAULT_SNAPSHOT;
+    }
+
+    function mergeSnapshots(list) {
+      const byId = {};
+      [DEFAULT_SNAPSHOT].concat(STATE.snapshots || []).concat(list || []).forEach(function(s) {
+        if (s && typeof s === "object" && s.session_id && s.macro && s.model_scoreboard) {
+          byId[s.session_id] = s;
+        }
+      });
+      const merged = Object.values(byId).sort(function(a, b) {
+        const da = String(a.session_date || "");
+        const db = String(b.session_date || "");
+        if (da !== db) return db.localeCompare(da);
+        return String(b.session_id || "").localeCompare(String(a.session_id || ""));
+      });
+      STATE.snapshots = merged.length ? merged : [DEFAULT_SNAPSHOT];
+      if (!byId[STATE.activeSessionId]) {
+        STATE.activeSessionId = STATE.snapshots[0].session_id;
+      }
+      lsSet(LS_KEYS.SNAPSHOTS, JSON.stringify(STATE.snapshots));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function() { el.classList.remove("show"); }, 3400);
+    }
+
+    /* =========================================================================
+       3. CORS-SAFE SIMPLE GET SYNC ENGINE (ZERO CUSTOM HEADERS)
+       ========================================================================= */
+    async function syncFromGoogleSheet(silent) {
+      const scriptUrl = (lsGet(LS_KEYS.SCRIPT_URL, "") || "").trim();
+      const pin = (lsGet(LS_KEYS.PIN, "") || "").trim();
+      const statusEl = document.getElementById("headerSyncStatus");
+      const drawerMsg = document.getElementById("drawerSyncMsg");
+
+      if (!scriptUrl || !pin) {
+        if (!silent) {
+          openDrawer();
+          if (drawerMsg) drawerMsg.textContent = "Enter your Apps Script /exec URL and Secret PIN above to activate live sync.";
+        }
+        return;
+      }
+
+      if (STATE.isSyncing) return;
+      STATE.isSyncing = true;
+      const syncBtn = document.getElementById("btnSyncNow");
+      if (syncBtn) syncBtn.textContent = "⟳ Syncing...";
+
+      try {
+        const sep = scriptUrl.indexOf("?") === -1 ? "?" : "&";
+        const targetUrl = scriptUrl + sep + "key=" + encodeURIComponent(pin) + "&limit=30";
+        // CRITICAL CORS RULE: Simple GET with ZERO custom HTTP headers (no Content-Type / Authorization)
+        const res = await fetch(targetUrl, { method: "GET", redirect: "follow" });
+        const data = await res.json();
+
+        if (!data || data.ok !== true) {
+          const errText = (data && data.error) ? data.error : "Feed error";
+          throw new Error(errText);
+        }
+
+        const incoming = Array.isArray(data.snapshots) ? data.snapshots : [];
+        if (incoming.length > 0) {
+          mergeSnapshots(incoming);
+          STATE.activeSessionId = STATE.snapshots[0].session_id;
+        }
+        const stamp = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        lsSet(LS_KEYS.LAST_SYNC, stamp + " (" + incoming.length + " rows)");
+        renderAll();
+        if (drawerMsg) drawerMsg.textContent = "✓ Synced " + incoming.length + " snapshot(s) at " + stamp;
+        if (!silent) showToast("✓ Live feed synced (" + incoming.length + " snapshots)");
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        if (statusEl) statusEl.textContent = "OFFLINE CACHE // Sync Err: " + msg;
+        if (drawerMsg) drawerMsg.textContent = "✕ Sync failed: " + msg;
+        if (!silent) showToast("Sync failed: " + msg);
+      } finally {
+        STATE.isSyncing = false;
+        if (syncBtn) syncBtn.textContent = "⟳ Sync Now";
+      }
+    }
+
+    /* =========================================================================
+       4. RENDERING: HEADER, THEME & PRIVACY TOGGLE
+       ========================================================================= */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", STATE.theme);
+      const btn = document.getElementById("btnThemeToggle");
+      if (btn) btn.textContent = STATE.theme === "ink" ? "☀ Paper" : "◐ Ink";
+      const meta = document.getElementById("metaThemeColor");
+      if (meta) meta.setAttribute("content", STATE.theme === "ink" ? "#000000" : "#ffffff");
+    }
+
+    function renderHeader(snap) {
+      const m = snap.macro || {};
+      const gate = String(m.gate || "GREEN").toUpperCase();
+      const gateCls = gate === "GREEN" ? "badge-green" : gate === "RED" ? "badge-red" : "badge-yellow";
+      const chopCls = String(m.chop_sub_gate || "CLEAR").includes("ACTIVE") ? "badge-yellow" : "badge-mono";
+
+      document.getElementById("headerGateStrip").innerHTML =
+        '<span class="badge ' + gateCls + ' mono">GATE: ' + esc(gate) + '</span>' +
+        '<span class="badge badge-mono mono">VIX ' + Number(m.vix || 0).toFixed(2) + ' (' + fmtPct(m.vix_1d_pct) + ')</span>' +
+        '<span class="badge badge-mono mono">SPY $' + Number(m.spy_price || 0).toFixed(2) + ' (' + fmtPct(m.spy_1d_pct) + ')</span>' +
+        '<span class="badge ' + chopCls + ' mono">CHOP: ' + esc(m.chop_sub_gate || "CLEAR") + '</span>';
+
+      // Session Select Dropdown
+      const sel = document.getElementById("sessionSelect");
+      sel.innerHTML = STATE.snapshots.map(function(s) {
+        const val = s.model_scoreboard ? fmtMoney(s.model_scoreboard.current_value, false) : "";
+        const wtd = s.model_scoreboard ? fmtPct(s.model_scoreboard.wtd_pnl_pct) : "";
+        const selected = s.session_id === STATE.activeSessionId ? " selected" : "";
+        return '<option value="' + esc(s.session_id) + '"' + selected + '>' +
+          esc(s.session_id) + " · " + esc(s.mode || "") + " · " + val + " (" + wtd + ")" +
+          '</option>';
+      }).join("");
+
+      // Privacy View Toggle Button
+      const pBtn = document.getElementById("btnPrivacyToggle");
+      if (STATE.privacy === "personal") {
+        pBtn.className = "btn btn-inv";
+        pBtn.textContent = "👁 Personal + $10k";
+      } else {
+        pBtn.className = "btn";
+        pBtn.textContent = "🔒 Subscriber $10k Only";
+      }
+
+      document.getElementById("headerSessionSummary").innerHTML =
+        '<span><strong>' + esc(snap.session_label || snap.session_id) + '</strong></span>' +
+        '<span class="txt-muted">|</span>' +
+        '<span>Published: ' + esc(snap.published_at_ct || "—") + '</span>' +
+        '<span class="txt-muted">|</span>' +
+        '<span class="txt-muted">' + esc(m.summary || "") + '</span>';
+
+      const lastSync = lsGet(LS_KEYS.LAST_SYNC, "");
+      const hasUrl = Boolean((lsGet(LS_KEYS.SCRIPT_URL, "") || "").trim());
+      document.getElementById("headerSyncStatus").textContent = lastSync
+        ? ("LIVE FEED // Last Sync: " + lastSync)
+        : (hasUrl ? "LIVE FEED READY // Tap Sync Now" : "LOCAL SEEDED FEED // Week 1 Verified");
+
+      // Desktop badges
+      const sb = snap.model_scoreboard || {};
+      const b1 = document.getElementById("tabBadge1");
+      if (b1) b1.textContent = fmtMoney(sb.current_value || 10000, false) + " (" + fmtPct(sb.wtd_pnl_pct) + ")";
+      const b2 = document.getElementById("tabBadge2");
+      if (b2) b2.textContent = "$" + Number((sb.deployed_capital || 8000) / 1000).toFixed(0) + "k / 10";
+      const b3 = document.getElementById("tabBadge3");
+      if (b3) b3.textContent = (snap.top20 ? snap.top20.length : 20) + " + Benches";
+    }
+
+    /* =========================================================================
+       5. TAB 1: OVERVIEW & $10K LEDGER + INTERACTIVE SVG CHARTS
+       ========================================================================= */
+    function renderTabOverview(snap) {
+      const sb = snap.model_scoreboard || {};
+      const pp = snap.personal_portfolio || {};
+      const m = snap.macro || {};
+      const isPersonal = STATE.privacy === "personal" && pp && Array.isArray(pp.positions);
+
+      const fifthCard = isPersonal
+        ? '<div class="kpi-card">' +
+            '<div class="kpi-label">Personal Real Portfolio (' + esc(pp.contracts_total || 4) + ' Cts)</div>' +
+            '<div class="kpi-val mono">' + fmtMoney(pp.market_value_est, false) + ' <span style="font-size:11px;font-weight:600;" class="txt-muted">Est.</span></div>' +
+            '<div class="kpi-foot mono">' +
+              '<span class="' + (pp.unrlzd_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(pp.unrlzd_pnl_dlr, true) + ' (' + fmtPct(pp.unrlzd_pnl_pct) + ')</span>' +
+              '<span class="txt-muted">Basis ' + fmtMoney(pp.basis_total, false) + '</span>' +
+            '</div>' +
+          '</div>'
+        : '<div class="kpi-card">' +
+            '<div class="kpi-label">Macro &amp; Volatility Regime</div>' +
+            '<div class="kpi-val mono">VIX ' + Number(m.vix || 0).toFixed(2) + '</div>' +
+            '<div class="kpi-foot mono">' +
+              '<span class="txt-pos">' + fmtPct(m.vix_wtd_pct) + ' WTD</span>' +
+              '<span class="txt-muted">SPY DRC ' + Number(m.spy_drc || 0).toFixed(1) + '%</span>' +
+            '</div>' +
+          '</div>';
+
+      document.getElementById("overviewKpis").innerHTML =
+        '<div class="kpi-card">' +
+          '<div class="kpi-label">$10,000 Combined Model Value</div>' +
+          '<div class="kpi-val mono">' + fmtMoney(sb.current_value, false) + '</div>' +
+          '<div class="kpi-foot mono">' +
+            '<span class="' + (sb.wtd_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(sb.wtd_pnl_dlr, true) + ' (' + fmtPct(sb.wtd_pnl_pct) + ' WTD)</span>' +
+            '<span class="txt-muted">1D: ' + fmtMoney(sb.day_pnl_dlr, true) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kpi-card">' +
+          '<div class="kpi-label">Alpha vs. Benchmark SPY</div>' +
+          '<div class="kpi-val mono txt-pos">+' + esc(sb.alpha_vs_spy_bps || 0) + ' bps</div>' +
+          '<div class="kpi-foot mono">' +
+            '<span>Model ' + fmtPct(sb.wtd_pnl_pct) + '</span>' +
+            '<span class="txt-muted">vs SPY ' + fmtPct(sb.spy_wtd_pct) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kpi-card">' +
+          '<div class="kpi-label">Deployed vs. Protected Cash</div>' +
+          '<div class="kpi-val mono">' + fmtMoney(sb.deployed_capital, false) + ' <span style="font-size:12px;" class="txt-muted">/ $10k</span></div>' +
+          '<div class="kpi-foot mono">' +
+            '<span>Cash: ' + fmtMoney(sb.protected_cash, false) + '</span>' +
+            '<span class="txt-muted">(B4 &amp; B5 Dry Powder)</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kpi-card">' +
+          '<div class="kpi-label">Active Occupied Win Rate</div>' +
+          '<div class="kpi-val mono txt-pos">' + esc(sb.active_win_rate || "7/8 (88%)") + '</div>' +
+          '<div class="kpi-foot mono">' +
+            '<span>A: 4/5 (80%)</span>' +
+            '<span class="txt-muted">· B: 3/3 (100%)</span>' +
+          '</div>' +
+        '</div>' +
+        fifthCard;
+
+      renderOverviewChart(snap);
+
+      // Scoreboard Attribution Table
+      document.getElementById("scoreboardWinBadge").textContent =
+        isPersonal ? "PERSONAL + $10K MODEL VIEW" : "SUBSCRIBER $10K CLEAN VIEW";
+      document.getElementById("scoreboardPrivacyNote").textContent = isPersonal
+        ? "Comparing standardized $10,000 10-Bay Model directly alongside your Merrill Edge real-money portfolio & SPY"
+        : "Subscriber mode active — personal brokerage contract counts and dollar basis hidden";
+
+      const sleeves = Array.isArray(sb.sleeves) ? sb.sleeves : [];
+      let rowsHtml = sleeves.map(function(sl) {
+        const isTotal = sl.id === "COMBINED_10K";
+        return '<tr class="' + (isTotal ? "total-row" : "") + '">' +
+          '<td><strong>' + esc(sl.name) + '</strong></td>' +
+          '<td class="r mono">' + fmtMoney(sl.starting, false) + '</td>' +
+          '<td class="r mono">' + fmtMoney(sl.deployed, false) + '</td>' +
+          '<td class="r mono">' + fmtMoney(sl.cash, false) + '</td>' +
+          '<td class="r mono"><strong>' + fmtMoney(sl.value, false) + '</strong></td>' +
+          '<td class="r mono ' + (sl.day_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(sl.day_dlr, true) + ' (' + fmtPct(sl.day_pct) + ')</td>' +
+          '<td class="r mono ' + (sl.wtd_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(sl.wtd_dlr, true) + ' (' + fmtPct(sl.wtd_pct) + ')</td>' +
+          '<td class="c mono">' + esc(sl.win_rate) + '</td>' +
+          '<td>' + esc(sl.note) + '</td>' +
+        '</tr>';
+      }).join("");
+
+      if (isPersonal) {
+        rowsHtml +=
+          '<tr style="border-top:2px solid var(--border-strong);">' +
+            '<td><strong>💼 Your Real-Money Portfolio (FPS + NFLX)</strong></td>' +
+            '<td class="r mono">' + fmtMoney(pp.basis_total, false) + '</td>' +
+            '<td class="r mono">' + fmtMoney(pp.basis_total, false) + ' (' + esc(pp.contracts_total) + ' cts)</td>' +
+            '<td class="r mono">—</td>' +
+            '<td class="r mono"><strong>' + fmtMoney(pp.market_value_est, false) + ' Est.</strong></td>' +
+            '<td class="r mono ' + (pp.day_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(pp.day_pnl_dlr, true) + ' (' + fmtPct(pp.day_pnl_pct) + ')</td>' +
+            '<td class="r mono ' + (pp.unrlzd_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(pp.unrlzd_pnl_dlr, true) + ' (' + fmtPct(pp.unrlzd_pnl_pct) + ')</td>' +
+            '<td class="c mono">' + esc(pp.win_rate) + '</td>' +
+            '<td>NFLX +$139.47 (+10.99% Est.) vs FPS -$169.59 (-5.55% Est.); both 🔒 HOLD THROUGH WEEKEND.</td>' +
+          '</tr>';
+      }
+
+      document.getElementById("scoreboardTableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th>Sleeve / Portfolio</th><th class="r">Starting</th><th class="r">Deployed</th><th class="r">Protected Cash</th>' +
+            '<th class="r">Current Value</th><th class="r">1D $ / % P/L</th><th class="r">WTD / Unrlzd P/L</th><th class="c">Win Rate</th><th>Weekend Protocol &amp; Attribution Notes</th>' +
+          '</tr></thead>' +
+          '<tbody>' + rowsHtml + '</tbody>' +
+        '</table>';
+
+      // Personal Real-Money Holdings Panel
+      const pSec = document.getElementById("personalHoldingsSection");
+      if (isPersonal) {
+        pSec.style.display = "block";
+        const pRows = pp.positions.map(function(p) {
+          return '<tr class="clickable-row" data-inspect-stock="' + esc(p.ticker) + '">' +
+            '<td><strong>' + esc(p.ticker) + '</strong> <span class="badge badge-mono mono">' + esc(p.sector) + '</span><div class="txt-muted mono" style="font-size:10.5px;">' + esc(p.contract) + '</div></td>' +
+            '<td class="r mono">' + esc(p.qty) + ' cts<div class="txt-muted" style="font-size:10.5px;">$' + Number(p.unit_cost).toFixed(2) + '/ct</div></td>' +
+            '<td class="r mono">' + fmtMoney(p.basis, false) + '</td>' +
+            '<td class="r mono">$' + Number(p.stock_close).toFixed(2) + ' <span class="' + (p.stock_1d_pct >= 0 ? "txt-pos" : "txt-neg") + '">(' + fmtPct(p.stock_1d_pct) + ')</span></td>' +
+            '<td class="r mono"><strong>$' + esc(p.mark_est) + '</strong><div class="txt-muted" style="font-size:10px;">' + esc(p.delta_anchor) + '</div></td>' +
+            '<td class="r mono"><strong>' + fmtMoney(p.market_value, false) + '</strong></td>' +
+            '<td class="r mono ' + (p.day_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(p.day_pnl_dlr, true) + ' (' + fmtPct(p.day_pnl_pct) + ')</td>' +
+            '<td class="r mono ' + (p.unrlzd_pnl_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(p.unrlzd_pnl_dlr, true) + ' (' + fmtPct(p.unrlzd_pnl_pct) + ')</td>' +
+            '<td><div>' + esc(p.trim_plan) + '</div><div class="txt-muted mono" style="font-size:10.5px;">Stop: ' + esc(p.stop_loss) + ' · ' + esc(p.guardrail6) + '</div></td>' +
+            '<td><span class="badge badge-green mono">' + esc(p.verdict) + '</span></td>' +
+          '</tr>';
+        }).join("");
+        document.getElementById("personalHoldingsTableWrap").innerHTML =
+          '<table class="swiss-table">' +
+            '<thead><tr>' +
+              '<th>Position &amp; Contract</th><th class="r">Qty / Unit</th><th class="r">Cost Basis</th><th class="r">Stock Close</th>' +
+              '<th class="r">Option Mark</th><th class="r">Est. Value</th><th class="r">1D P/L</th><th class="r">Total Unrlzd P/L</th>' +
+              '<th>Trim Ladder &amp; Stop-Loss</th><th>Weekend Verdict</th>' +
+            '</tr></thead>' +
+            '<tbody>' + pRows + '</tbody>' +
+          '</table>';
+      } else {
+        pSec.style.display = "none";
+      }
+
+      // Guardrails 1-6 + 48h Shield
+      const grs = Array.isArray(snap.guardrails) ? snap.guardrails : [];
+      document.getElementById("guardrailsGrid").innerHTML = grs.map(function(g) {
+        const cls = g.tone === "GREEN" ? "badge-green" : g.tone === "RED" ? "badge-red" : "badge-yellow";
+        return '<div class="mini-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+            '<strong style="font-size:11.5px;">' + esc(g.name) + '</strong>' +
+            '<span class="badge ' + cls + ' mono">' + esc(g.status) + '</span>' +
+          '</div>' +
+          '<div class="txt-muted" style="font-size:11px;">' + esc(g.detail) + '</div>' +
+        '</div>';
+      }).join("");
+
+      // Next-Session 9:15 AM CT Handoff
+      const ho = snap.handoff_915 || {};
+      const stagedHtml = (Array.isArray(ho.staged_candidates) ? ho.staged_candidates : []).map(function(c) {
+        return '<div class="mini-card" style="padding:8px;">' +
+          '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+            '<span class="mono"><strong>' + esc(c.bay) + ' // ' + esc(c.ticker) + '</strong></span>' +
+            '<span class="badge badge-mono mono">' + esc(c.sector) + '</span>' +
+          '</div>' +
+          '<div class="mono" style="font-size:11px;">Contract: ' + esc(c.contract) + '</div>' +
+          '<div class="mono txt-pos" style="font-size:11px;">Trigger: ' + esc(c.trigger) + '</div>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("handoffCardBody").innerHTML =
+        '<div style="display:flex;flex-direction:column;gap:9px;">' +
+          '<div><span class="badge badge-inv mono">' + esc(ho.target_session || "Next 9:15 AM CT ORB+VWAP Check") + '</span></div>' +
+          '<div style="font-size:12px;"><strong>🔒 Occupied Carryovers:</strong> ' + esc(ho.occupied_carryover || "—") + '</div>' +
+          '<div style="font-size:12px;"><strong>💵 Open Dry Powder:</strong> <span class="mono">' + esc(ho.open_bays_cash || "—") + '</span></div>' +
+          '<div style="display:flex;flex-direction:column;gap:6px;">' + stagedHtml + '</div>' +
+          '<div class="txt-muted" style="font-size:11.5px;border-top:1px solid var(--border);padding-top:8px;"><strong>Risk &amp; Shelf Watch:</strong> ' + esc(ho.watch_notes || "—") + '</div>' +
+        '</div>';
+    }
+
+    function renderOverviewChart(snap) {
+      const stage = document.getElementById("overviewSvgStage");
+      const sb = snap.model_scoreboard || {};
+      const btnCurve = document.getElementById("btnChartCurve");
+      const btnWater = document.getElementById("btnChartWaterfall");
+      btnCurve.classList.toggle("active", STATE.chartMode === "curve");
+      btnWater.classList.toggle("active", STATE.chartMode === "waterfall");
+
+      if (STATE.chartMode === "curve") {
+        document.getElementById("chartPanelTitle").textContent = "WTD Cumulative Return Curve (%) — Combined $10k vs. Sleeves A/B & SPY";
+        document.getElementById("chartPanelSub").textContent = "Official daily settlement trajectory (Model +3.33% vs. SPY +1.77% = +156 bps alpha)";
+        const pts = Array.isArray(sb.wtd_curve) && sb.wtd_curve.length ? sb.wtd_curve : [
+          { day: "Base", model_pct: 0, sleeve_a_pct: 0, sleeve_b_pct: 0, spy_pct: 0 },
+          { day: snap.session_date || "Close", model_pct: sb.wtd_pnl_pct || 0, sleeve_a_pct: 3.04, sleeve_b_pct: 3.61, spy_pct: sb.spy_wtd_pct || 0 }
+        ];
+        const W = 860, H = 230, padL = 52, padR = 28, padT = 22, padB = 36;
+        const vals = [0];
+        pts.forEach(function(p) { vals.push(p.model_pct, p.sleeve_a_pct, p.sleeve_b_pct, p.spy_pct); });
+        const minV = Math.min.apply(null, vals) - 0.35;
+        const maxV = Math.max.apply(null, vals) + 0.55;
+        const span = Math.max(maxV - minV, 1);
+        const xAt = function(i) { return padL + (pts.length <= 1 ? 0 : (i / (pts.length - 1)) * (W - padL - padR)); };
+        const yAt = function(v) { return padT + (1 - (v - minV) / span) * (H - padT - padB); };
+
+        const mkPath = function(key) {
+          return pts.map(function(p, i) { return (i === 0 ? "M" : "L") + xAt(i).toFixed(1) + "," + yAt(p[key]).toFixed(1); }).join(" ");
+        };
+
+        let gridSvg = "";
+        for (let g = 0; g <= 4; g++) {
+          const gv = minV + (span * g) / 4;
+          const gy = yAt(gv);
+          gridSvg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="var(--border)" stroke-dasharray="2,3" />' +
+            '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" fill="var(--fg-muted)" font-size="10" font-family="monospace">' + fmtPct(gv) + '</text>';
+        }
+
+        const xLabels = pts.map(function(p, i) {
+          return '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="var(--fg-muted)" font-size="10.5" font-family="monospace">' + esc(p.day) + '</text>';
+        }).join("");
+
+        const dotsModel = pts.map(function(p, i) {
+          const cx = xAt(i), cy = yAt(p.model_pct);
+          return '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" fill="var(--fg)" />' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (cy - 8).toFixed(1) + '" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="700" font-family="monospace">' + fmtPct(p.model_pct) + '</text>';
+        }).join("");
+
+        stage.innerHTML =
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="WTD Cumulative Return Curve">' +
+            gridSvg +
+            '<path d="' + mkPath("spy_pct") + '" fill="none" stroke="var(--fg-subtle)" stroke-width="1.6" stroke-dasharray="5,4" />' +
+            '<path d="' + mkPath("sleeve_a_pct") + '" fill="none" stroke="#16a34a" stroke-width="1.7" opacity="0.85" />' +
+            '<path d="' + mkPath("sleeve_b_pct") + '" fill="none" stroke="#eab308" stroke-width="1.7" opacity="0.85" />' +
+            '<path d="' + mkPath("model_pct") + '" fill="none" stroke="var(--fg)" stroke-width="2.8" />' +
+            dotsModel +
+            xLabels +
+            '<g transform="translate(' + (padL + 8) + ',' + (padT + 4) + ')" font-family="monospace" font-size="10">' +
+              '<rect x="0" y="-9" width="10" height="3" fill="var(--fg)" /><text x="14" y="-4" fill="var(--fg)">Model $10k (+3.33%)</text>' +
+              '<rect x="148" y="-9" width="10" height="3" fill="#eab308" /><text x="162" y="-4" fill="var(--fg-muted)">Sleeve B (+3.61%)</text>' +
+              '<rect x="288" y="-9" width="10" height="3" fill="#16a34a" /><text x="302" y="-4" fill="var(--fg-muted)">Sleeve A (+3.04%)</text>' +
+              '<rect x="428" y="-9" width="10" height="2" fill="var(--fg-subtle)" /><text x="442" y="-4" fill="var(--fg-muted)">SPY (+1.77%)</text>' +
+            '</g>' +
+          '</svg>';
+      } else {
+        document.getElementById("chartPanelTitle").textContent = "10-Bay Dollar P/L Waterfall ($) — Individual $1,000 Slot Contribution";
+        document.getElementById("chartPanelSub").textContent = "7/8 active bays profitable WTD; B4 & B5 preserved in $1,000 Protected Cash ($0.00)";
+        const baysA = ((snap.option_bays && snap.option_bays.sleeve_a) || []).map(normBay);
+        const baysB = ((snap.option_bays && snap.option_bays.sleeve_b) || []).map(normBay);
+        const allBays = baysA.concat(baysB);
+        const W = 860, H = 230, padL = 52, padR = 20, padT = 24, padB = 42;
+        const maxAbs = Math.max(120, Math.max.apply(null, allBays.map(function(b) { return Math.abs(b.wtd_dlr); })) + 22);
+        const zeroY = padT + (H - padT - padB) * 0.52;
+        const scaleY = ((H - padT - padB) * 0.44) / maxAbs;
+        const slotW = (W - padL - padR) / Math.max(allBays.length, 1);
+
+        const bars = allBays.map(function(b, idx) {
+          const x = padL + idx * slotW + slotW * 0.16;
+          const bw = slotW * 0.68;
+          const v = b.wtd_dlr;
+          const bh = Math.max(2, Math.abs(v) * scaleY);
+          const y = v >= 0 ? (zeroY - bh) : zeroY;
+          const fill = v > 0 ? "#16a34a" : v < 0 ? "#dc2626" : "var(--fg-subtle)";
+          const lblY = v >= 0 ? (y - 5) : (y + bh + 12);
+          const shortT = b.ticker === "PROTECTED CASH" ? "CASH" : b.ticker;
+          return '<g>' +
+            '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="' + fill + '" />' +
+            '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" fill="var(--fg)" font-size="9.5" font-weight="700" font-family="monospace">' + fmtMoney(v, true) + '</text>' +
+            '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="700" font-family="monospace">' + esc(b.bay) + '</text>' +
+            '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" fill="var(--fg-muted)" font-size="9.5" font-family="monospace">' + esc(shortT) + '</text>' +
+          '</g>';
+        }).join("");
+
+        stage.innerHTML =
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="10-Bay Dollar P/L Waterfall">' +
+            '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="var(--border-strong)" stroke-width="1" />' +
+            '<text x="' + (padL - 6) + '" y="' + (zeroY + 3).toFixed(1) + '" text-anchor="end" fill="var(--fg-muted)" font-size="10" font-family="monospace">$0</text>' +
+            bars +
+          '</svg>';
+      }
+    }
+
+    /* =========================================================================
+       6. TAB 2: 10 SEPARATED OPTION BAYS (A / B / C) + BAY INSPECTOR
+       ========================================================================= */
+    function renderTabBays(snap) {
+      const ob = snap.option_bays || {};
+      const baysA = (ob.sleeve_a || []).map(normBay);
+      const baysB = (ob.sleeve_b || []).map(normBay);
+      const caps = ob.sector_caps || { sleeve_a: {}, sleeve_b: {} };
+
+      // Render Sector Cap Strip
+      const fmtCaps = function(obj) {
+        return Object.keys(obj).map(function(sec) {
+          const cnt = obj[sec];
+          const isCap = sec !== "CASH" && cnt >= 2;
+          const cls = sec === "CASH" ? "badge-mono" : (isCap ? "badge-yellow" : "badge-green");
+          const txt = sec === "CASH" ? ("PROTECTED CASH: " + cnt + "/5") : (sec + ": " + cnt + "/2" + (isCap ? " [MAX CAP]" : ""));
+          return '<span class="badge ' + cls + ' mono">' + esc(txt) + '</span>';
+        }).join(" ");
+      };
+
+      document.getElementById("sectorCapStripBody").innerHTML =
+        '<div class="grid-2">' +
+          '<div class="mini-card">' +
+            '<div class="kpi-label">🏛️ Sleeve A Sector Allocation (Max 2/5 per GICS)</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + fmtCaps(caps.sleeve_a || {}) + '</div>' +
+          '</div>' +
+          '<div class="mini-card">' +
+            '<div class="kpi-label">⚡ Sleeve B Sector Allocation (Max 2/5 per GICS)</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + fmtCaps(caps.sleeve_b || {}) + '</div>' +
+          '</div>' +
+        '</div>';
+
+      // Filter visibility
+      document.getElementById("sleeveABlock").style.display = (STATE.bayFilter === "ALL" || STATE.bayFilter === "A") ? "block" : "none";
+      document.getElementById("sleeveBBlock").style.display = (STATE.bayFilter === "ALL" || STATE.bayFilter === "B") ? "block" : "none";
+      document.getElementById("sleeveCBlock").style.display = (STATE.bayFilter === "ALL" || STATE.bayFilter === "C") ? "block" : "none";
+
+      const renderBayCard = function(b) {
+        const isCash = b.sec === "CASH" || b.ticker === "PROTECTED CASH";
+        const pnlCls = isCash ? "txt-muted" : (b.wtd_dlr >= 0 ? "txt-pos" : "txt-neg");
+        return '<div class="mini-card clickable" data-inspect-bay="' + esc(b.bay) + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<span class="badge badge-inv mono">' + esc(b.bay) + '</span>' +
+            '<span class="badge badge-mono mono">' + esc(b.sec) + '</span>' +
+          '</div>' +
+          '<div style="font-size:15px;font-weight:800;">' + esc(b.ticker) + '</div>' +
+          '<div class="mono txt-muted" style="font-size:11px;">' + esc(b.contract) + '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border);padding-top:6px;margin-top:auto;">' +
+            '<span class="mono" style="font-weight:800;">' + fmtMoney(b.val, false) + '</span>' +
+            '<span class="mono ' + pnlCls + '" style="font-size:11.5px;">' + (isCash ? "0.00% Cash" : (fmtMoney(b.wtd_dlr, true) + " (" + fmtPct(b.wtd_pct) + ")")) + '</span>' +
+          '</div>' +
+          '<div style="font-size:10.5px;" class="mono txt-muted">' + esc(b.verdict) + '</div>' +
+        '</div>';
+      };
+
+      // Sleeve A cards + full ledger table
+      const sumA = baysA.reduce(function(a, b) { return a + b.val; }, 0);
+      const dayA = baysA.reduce(function(a, b) { return a + b.day_dlr; }, 0);
+      const wtdA = sumA - 5000;
+      document.getElementById("sleeveASummaryBadge").textContent = fmtMoney(sumA, false) + " (" + fmtMoney(wtdA, true) + " / " + fmtPct(wtdA / 50) + " WTD)";
+      document.getElementById("sleeveACards").innerHTML = baysA.map(renderBayCard).join("");
+      document.getElementById("sleeveATableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th>Bay (Sector)</th><th>Ticker &amp; Multi-Day Lock</th><th>2028 LEAP Contract (~Lev)</th>' +
+            '<th class="r">Entry → Close</th><th class="r">Slot Value</th><th class="r">1D P/L</th><th class="r">WTD P/L</th>' +
+            '<th>1st Trim / Target / Stop</th><th>Weekend Verdict</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            baysA.map(function(b) {
+              return '<tr class="clickable-row" data-inspect-bay="' + esc(b.bay) + '">' +
+                '<td class="mono"><strong>' + esc(b.bay) + '</strong> <span class="txt-muted">(' + esc(b.sec) + ')</span></td>' +
+                '<td><strong>' + esc(b.ticker) + '</strong><div class="txt-muted mono" style="font-size:10.5px;">' + esc(b.status) + '</div></td>' +
+                '<td class="mono">' + esc(b.contract) + ' <span class="txt-muted">(' + esc(b.lev) + ')</span></td>' +
+                '<td class="r mono">' + esc(b.entry_dt) + ' $' + Number(b.entry_px).toFixed(2) + ' → <strong>$' + Number(b.px).toFixed(2) + '</strong> (' + fmtPct(b.d1_pct) + ')</td>' +
+                '<td class="r mono"><strong>' + fmtMoney(b.val, false) + '</strong></td>' +
+                '<td class="r mono ' + (b.day_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(b.day_dlr, true) + ' (' + fmtPct(b.day_pct) + ')</td>' +
+                '<td class="r mono ' + (b.wtd_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(b.wtd_dlr, true) + ' (' + fmtPct(b.wtd_pct) + ')</td>' +
+                '<td class="mono" style="font-size:11px;">Trim ' + esc(b.trim1) + ' · Tgt ' + esc(b.tgt) + ' · Stop ' + esc(b.stop) + '</td>' +
+                '<td><span class="badge badge-green mono">' + esc(b.verdict) + '</span></td>' +
+              '</tr>';
+            }).join("") +
+            '<tr class="total-row">' +
+              '<td colspan="4">SLEEVE A TOTAL (5/5 OCCUPIED · $5,000 BASELINE)</td>' +
+              '<td class="r mono">' + fmtMoney(sumA, false) + '</td>' +
+              '<td class="r mono ' + (dayA >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(dayA, true) + '</td>' +
+              '<td class="r mono ' + (wtdA >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(wtdA, true) + ' (' + fmtPct(wtdA / 50) + ')</td>' +
+              '<td colspan="2">4/5 Green WTD · All 5/5 Locked Under Guardrail 5A</td>' +
+            '</tr>' +
+          '</tbody>' +
+        '</table>';
+
+      // Sleeve B cards + full ledger table
+      const sumB = baysB.reduce(function(a, b) { return a + b.val; }, 0);
+      const dayB = baysB.reduce(function(a, b) { return a + b.day_dlr; }, 0);
+      const wtdB = sumB - 5000;
+      document.getElementById("sleeveBSummaryBadge").textContent = fmtMoney(sumB, false) + " (" + fmtMoney(wtdB, true) + " / " + fmtPct(wtdB / 50) + " WTD)";
+      document.getElementById("sleeveBCards").innerHTML = baysB.map(renderBayCard).join("");
+      document.getElementById("sleeveBTableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th>Bay (Sector)</th><th>Ticker &amp; Status</th><th>~3x Swing Contract</th>' +
+            '<th class="r">Entry / Staging</th><th class="r">Close / Mark</th><th class="c">2B &amp; 10D Timer</th>' +
+            '<th class="r">Slot Value</th><th class="r">1D P/L</th><th class="r">WTD P/L</th><th>Weekend Verdict</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            baysB.map(function(b) {
+              const isCash = b.sec === "CASH" || b.ticker === "PROTECTED CASH";
+              return '<tr class="clickable-row" data-inspect-bay="' + esc(b.bay) + '">' +
+                '<td class="mono"><strong>' + esc(b.bay) + '</strong> <span class="txt-muted">(' + esc(b.sec) + ')</span></td>' +
+                '<td><strong>' + esc(b.ticker) + '</strong><div class="txt-muted mono" style="font-size:10.5px;">' + esc(b.status) + '</div></td>' +
+                '<td class="mono">' + esc(b.contract) + '</td>' +
+                '<td class="r mono">' + (isCash ? esc(b.entry_dt) + " 9:15 AM ORB" : (esc(b.entry_dt) + " $" + Number(b.entry_px).toFixed(2))) + '</td>' +
+                '<td class="r mono">' + (isCash ? ("Watch $" + Number(b.px).toFixed(2)) : ("$" + Number(b.px).toFixed(2) + " / " + esc(b.mk))) + '</td>' +
+                '<td class="c mono">' + esc(b.timer) + '</td>' +
+                '<td class="r mono"><strong>' + fmtMoney(b.val, false) + '</strong></td>' +
+                '<td class="r mono ' + (isCash ? "txt-muted" : (b.day_dlr >= 0 ? "txt-pos" : "txt-neg")) + '">' + fmtMoney(b.day_dlr, true) + ' (' + fmtPct(b.day_pct) + ')</td>' +
+                '<td class="r mono ' + (isCash ? "txt-muted" : (b.wtd_dlr >= 0 ? "txt-pos" : "txt-neg")) + '">' + fmtMoney(b.wtd_dlr, true) + ' (' + fmtPct(b.wtd_pct) + ')</td>' +
+                '<td><span class="badge ' + (isCash ? "badge-mono" : "badge-green") + ' mono">' + esc(b.verdict) + '</span></td>' +
+              '</tr>';
+            }).join("") +
+            '<tr class="total-row">' +
+              '<td colspan="6">SLEEVE B TOTAL (3 OCCUPIED / 2 PROTECTED CASH · $5,000 BASELINE)</td>' +
+              '<td class="r mono">' + fmtMoney(sumB, false) + '</td>' +
+              '<td class="r mono ' + (dayB >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(dayB, true) + '</td>' +
+              '<td class="r mono ' + (wtdB >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(wtdB, true) + ' (' + fmtPct(wtdB / 50) + ')</td>' +
+              '<td>3/3 Win Rate · $2,000 Dry Powder Ready</td>' +
+            '</tr>' +
+          '</tbody>' +
+        '</table>';
+
+      // Sleeve C 5-Gate Verification Box
+      const sc = ob.sleeve_c || { active_alerts: [], gates: [] };
+      const alerts = Array.isArray(sc.active_alerts) ? sc.active_alerts : [];
+      document.getElementById("sleeveCSummaryBadge").textContent = alerts.length
+        ? (alerts.length + " ACTIVE ALERT(S)")
+        : "SILENT // 0 ALERTS ($0 DEPLOYED)";
+
+      const gatesHtml = (sc.gates || []).map(function(g) {
+        return '<div class="mini-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong class="mono">' + esc(g.gate) + '</strong>' +
+            '<span class="badge badge-mono mono">' + esc(g.status) + '</span>' +
+          '</div>' +
+          '<div class="txt-muted" style="font-size:11.5px;">' + esc(g.rule) + '</div>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("sleeveCBody").innerHTML =
+        (alerts.length === 0
+          ? '<div class="mini-card" style="margin-bottom:10px;background:var(--bg-alt);"><strong>Strict 5-Gate Silence Verified:</strong> Zero off-list stocks cleared all 5 hard institutional breakout gates simultaneously during this session ($0.00 capital deployed).</div>'
+          : '') +
+        '<div class="bay-cards-grid" style="margin-bottom:0;">' + gatesHtml + '</div>';
+    }
+
+    /* =========================================================================
+       7. TAB 3: TOP 20 VISUAL CONFLUENCE MATRIX + BENCHES + ROCKETS
+       ========================================================================= */
+    function buildSecLookup(snap) {
+      const map = {};
+      (snap.sectors || []).forEach(function(s) { map[s.etf] = s; });
+      return map;
+    }
+
+    function renderConfluenceDots(n) {
+      let html = '<span class="dots-row" title="' + n + '/4 Confluence Score">';
+      for (let i = 1; i <= 4; i++) {
+        html += '<span class="dot' + (i <= n ? " filled" : "") + '"></span>';
+      }
+      return html + ' <span class="mono" style="font-size:10.5px;margin-left:3px;">' + n + '/4</span></span>';
+    }
+
+    function renderDrcBar(drc) {
+      const pct = Math.max(0, Math.min(100, Number(drc || 0)));
+      const cls = pct >= 75 ? "high" : pct <= 25 ? "low" : "";
+      return '<div class="drc-wrap">' +
+        '<span class="mono" style="font-size:10.5px;font-weight:700;">' + pct.toFixed(1) + '%</span>' +
+        '<div class="drc-track"><div class="drc-fill ' + cls + '" style="width:' + pct + '%;"></div></div>' +
+      '</div>';
+    }
+
+    function renderTabTop20(snap) {
+      const secMap = buildSecLookup(snap);
+      const allTop20 = (snap.top20 || []).map(function(s) { return normStock(s, secMap); });
+      const bench = (snap.on_deck_bench || []).map(function(s) { return normStock(s, secMap); });
+      const rockets = (snap.coiled_rockets || []).map(function(s) { return normStock(s, secMap); });
+
+      document.getElementById("btnFlowCum").classList.toggle("active", STATE.top20FlowMode === "cum");
+      document.getElementById("btnFlowDaily").classList.toggle("active", STATE.top20FlowMode === "daily");
+
+      // Criteria counts & filter chips
+      const criteriaDefs = [
+        { id: "ALL", label: "All Roster", fn: function() { return true; } },
+        { id: "TRIPLE", label: "🟢 Triple-Green", fn: function(s) { return s.tripleGreen; } },
+        { id: "COIL", label: "⚡ Coil-Ready", fn: function(s) { return s.coil; } },
+        { id: "ALLDAYS", label: "7/7 Days Green", fn: function(s) { return s.allDaysGreen; } },
+        { id: "TREND", label: "Green Trend", fn: function(s) { return s.tr === "G"; } },
+        { id: "VOL", label: "Volume Spike", fn: function(s) { return s.vol === "G"; } },
+        { id: "VAL", label: "Undervalued", fn: function(s) { return s.val === "G"; } },
+        { id: "EXHAUST", label: "Exhaustion Coil", fn: function(s) { return s.exhaustionCoil; } }
+      ];
+
+      document.getElementById("top20CriteriaChips").innerHTML = criteriaDefs.map(function(c) {
+        const cnt = allTop20.filter(c.fn).length;
+        const act = STATE.top20Filter === c.id ? " active" : "";
+        return '<button type="button" class="chip' + act + '" data-t20-chip="' + c.id + '">' +
+          esc(c.label) + ' <span class="mono">(' + cnt + ')</span></button>';
+      }).join("");
+
+      // ~3x Leverage Trigger Badges Strip
+      const trigList = allTop20.filter(function(s) { return Boolean(s.trig3x); });
+      document.getElementById("lev3xBadgesStrip").innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+          '<span class="kpi-label" style="margin-right:4px;">🟢 ~3x Leverage Trigger Badges (Guardrail 2A 9:15 AM ORB+VWAP):</span>' +
+          trigList.map(function(s) {
+            return '<button type="button" class="badge ' + (s.coil ? "badge-green" : "badge-mono") + ' mono" style="cursor:pointer;" data-inspect-stock="' + esc(s.t) + '">' +
+              (s.coil ? "⚡ " : "🟢 ") + esc(s.t) + ' (' + esc(s.sec) + ') ' + esc(s.trig3x) +
+            '</button>';
+          }).join("") +
+        '</div>';
+
+      // Apply active filter + search query
+      const activeFn = (criteriaDefs.find(function(c) { return c.id === STATE.top20Filter; }) || criteriaDefs[0]).fn;
+      const q = STATE.top20Query.trim().toUpperCase();
+      const filtered = allTop20.filter(function(s) {
+        if (!activeFn(s)) return false;
+        if (!q) return true;
+        return s.t.toUpperCase().includes(q) || s.name.toUpperCase().includes(q) || s.sec.toUpperCase().includes(q);
+      });
+
+      document.getElementById("top20CountBadge").textContent = filtered.length + " / " + allTop20.length + " SHOWN";
+      const colHeaders = STATE.top20FlowMode === "cum" ? CUM_LABELS : DAILY_DATES_DEFAULT;
+
+      const renderHeatCols = function(arr) {
+        return colHeaders.map(function(_, idx) {
+          const v = arr[idx] !== undefined ? arr[idx] : 0;
+          return '<td class="heat-cell ' + heatClass(v) + '">' + fmtPct(v) + '</td>';
+        }).join("");
+      };
+
+      const thHeat = colHeaders.map(function(lbl) {
+        return '<th class="r mono">' + esc(lbl) + '</th>';
+      }).join("");
+
+      document.getElementById("top20TableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th class="c">#</th><th>Ticker &amp; Sector</th><th class="r">Price</th><th class="c">4-Dot</th>' +
+            '<th>1D–2D Trend</th><th>Vol / RVOL</th><th>Valuation</th>' +
+            thHeat +
+            '<th>v1.3.1 Coil / DRC % / 20D EMA</th><th>RSI(14) &amp; Div</th>' +
+            '<th class="r">1st Trim / PT</th><th>Single-Leg Option &amp; Target/Stop</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            (filtered.length === 0
+              ? '<tr><td colspan="18" class="c txt-muted" style="padding:18px;">No Top 20 tickers match current filter criteria.</td></tr>'
+              : filtered.map(function(s) {
+                  const arr = STATE.top20FlowMode === "cum" ? s.cum : s.day;
+                  const trLabel = s.tr === "G" ? "UP" : s.tr === "R" ? "DOWN" : "MIXED";
+                  return '<tr class="clickable-row" data-inspect-stock="' + esc(s.t) + '">' +
+                    '<td class="c mono txt-muted">' + esc(s.rk) + '</td>' +
+                    '<td>' +
+                      '<div style="display:flex;align-items:center;gap:5px;"><strong>' + esc(s.t) + '</strong><span class="badge badge-mono mono">' + esc(s.sec) + '</span></div>' +
+                      '<div class="txt-muted" style="font-size:10.5px;">' + esc(s.name) + ' · ' + esc(s.mcap) + '</div>' +
+                    '</td>' +
+                    '<td class="r mono"><strong>$' + s.px.toFixed(2) + '</strong><div class="txt-muted" style="font-size:10px;">52W ' + fmtPct(s.dd52) + '</div></td>' +
+                    '<td class="c">' + renderConfluenceDots(s.dots) + '</td>' +
+                    '<td>' + sigPill(s.tr, trLabel) + '</td>' +
+                    '<td>' + sigPill(s.vol, s.rvol) + '</td>' +
+                    '<td>' + sigPill(s.val, s.val_m) + '</td>' +
+                    renderHeatCols(arr) +
+                    '<td>' +
+                      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                        renderDrcBar(s.drc) +
+                        '<span class="mono" style="font-size:10.5px;">EMA ' + fmtPct(s.ema_d) + '</span>' +
+                        (s.coil ? '<span class="badge badge-green mono">[⚡ COIL-READY]</span>' : '') +
+                      '</div>' +
+                    '</td>' +
+                    '<td class="mono">' +
+                      '<div><strong>' + s.rsi.toFixed(1) + '</strong></div>' +
+                      '<span class="badge badge-mono mono" style="font-size:9.5px;">[' + esc(s.div) + ']</span>' +
+                    '</td>' +
+                    '<td class="r mono">' +
+                      '<div>$' + s.trim1.toFixed(2) + ' <span class="txt-pos">(+' + s.trimGap.toFixed(1) + '%)</span></div>' +
+                      '<div class="txt-muted" style="font-size:10.5px;">PT $' + Number(s.pt || 0).toFixed(0) + '</div>' +
+                    '</td>' +
+                    '<td>' +
+                      '<div class="mono" style="font-size:11px;font-weight:700;">' + esc(s.opt) + '</div>' +
+                      '<div class="txt-muted mono" style="font-size:10px;">Tgt $' + esc(s.tgt) + ' · Stop &lt;$' + esc(s.stop) + ' · ' + esc(s.bin48) + '</div>' +
+                    '</td>' +
+                  '</tr>';
+                }).join("")) +
+          '</tbody>' +
+        '</table>';
+
+      // Render Bench & Rockets helper
+      const renderSubTable = function(list) {
+        return '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th>Ticker &amp; Sector</th><th class="r">Price</th><th>Trend / RVOL / Val</th>' +
+            thHeat +
+            '<th>Coil / DRC % / 20D EMA</th><th>RSI &amp; Div</th><th>Option Setup &amp; Trigger</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            list.map(function(s) {
+              const arr = STATE.top20FlowMode === "cum" ? s.cum : s.day;
+              return '<tr class="clickable-row" data-inspect-stock="' + esc(s.t) + '">' +
+                '<td><strong>' + esc(s.t) + '</strong> <span class="badge badge-mono mono">' + esc(s.sec) + '</span><div class="txt-muted" style="font-size:10.5px;">' + esc(s.name) + '</div></td>' +
+                '<td class="r mono"><strong>$' + s.px.toFixed(2) + '</strong></td>' +
+                '<td><div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                  sigPill(s.tr, s.tr === "G" ? "UP" : s.tr === "R" ? "DOWN" : "MIX") +
+                  sigPill(s.vol, s.rvol) +
+                  sigPill(s.val, s.val_m) +
+                '</div></td>' +
+                renderHeatCols(arr) +
+                '<td><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  renderDrcBar(s.drc) +
+                  '<span class="mono" style="font-size:10.5px;">EMA ' + fmtPct(s.ema_d) + '</span>' +
+                  (s.coil ? '<span class="badge badge-green mono">[⚡ COIL-READY]</span>' : '') +
+                '</div></td>' +
+                '<td class="mono"><strong>' + s.rsi.toFixed(1) + '</strong> <span class="badge badge-mono mono">[' + esc(s.div) + ']</span></td>' +
+                '<td><div class="mono" style="font-size:11px;font-weight:700;">' + esc(s.opt) + ' · <span class="txt-pos">' + esc(s.trig3x || "—") + '</span></div>' +
+                '<div class="txt-muted" style="font-size:10.5px;">' + esc(s.note) + '</div></td>' +
+              '</tr>';
+            }).join("") +
+          '</tbody>' +
+        '</table>';
+      };
+
+      document.getElementById("benchTableWrap").innerHTML = renderSubTable(bench);
+      document.getElementById("rocketsTableWrap").innerHTML = renderSubTable(rockets);
+    }
+
+    /* =========================================================================
+       8. TAB 4: 11-SECTOR GICS ROTATION & FLOW SHIFT ENGINE
+       ========================================================================= */
+    function renderTabSectors(snap) {
+      const secs = Array.isArray(snap.sectors) ? snap.sectors : [];
+      const bm = snap.benchmarks || {};
+      document.getElementById("btnSecCum").classList.toggle("active", STATE.secFlowMode === "cum");
+      document.getElementById("btnSecDaily").classList.toggle("active", STATE.secFlowMode === "daily");
+
+      const leaders = secs.filter(function(s) { return s.bkt === "BENEFICIARY"; });
+      const laggards = secs.filter(function(s) { return s.bkt === "OUTFLOW_WATCH" || String(s.shift).includes("EARLY FADE"); });
+
+      document.getElementById("sectorCalloutsGrid").innerHTML =
+        '<div class="section-box" style="margin-bottom:0;">' +
+          '<div class="section-head"><div class="section-title">🟢 Offense — Current Sector Rotation Beneficiaries</div><span class="badge badge-green mono">INFLOW TAILWINDS</span></div>' +
+          '<div class="section-body" style="display:flex;flex-direction:column;gap:6px;">' +
+            leaders.map(function(s) {
+              return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:5px;">' +
+                '<div><strong class="mono">' + esc(s.etf) + '</strong> <span class="txt-muted">(' + esc(s.name) + ')</span> · <span class="mono txt-pos">' + fmtPct(s.wtd) + ' WTD</span></div>' +
+                '<span class="badge badge-green mono">' + esc(s.shift) + '</span>' +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="section-box" style="margin-bottom:0;">' +
+          '<div class="section-head"><div class="section-title">🛡️ Guardrail 6 Outflow &amp; Early-Fade Watch</div><span class="badge badge-yellow mono">DEFENSE SCRUTINY</span></div>' +
+          '<div class="section-body" style="display:flex;flex-direction:column;gap:6px;">' +
+            laggards.map(function(s) {
+              const cls = s.wtd < 0 ? "badge-red" : "badge-yellow";
+              return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:5px;">' +
+                '<div><strong class="mono">' + esc(s.etf) + '</strong> · <span class="mono ' + (s.wtd < 0 ? "txt-neg" : "txt-pos") + '">' + fmtPct(s.wtd) + ' WTD</span><div class="txt-muted" style="font-size:11px;">' + esc(s.note) + '</div></div>' +
+                '<span class="badge ' + cls + ' mono">' + esc(s.shift) + '</span>' +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+
+      const colHeaders = STATE.secFlowMode === "cum" ? CUM_LABELS : DAILY_DATES_DEFAULT;
+      const thHeat = colHeaders.map(function(lbl) { return '<th class="r mono">' + esc(lbl) + '</th>'; }).join("");
+
+      const shiftBadge = function(sh) {
+        const s = String(sh || "");
+        if (s.includes("CONFIRMED LEADER") || s.includes("EARLY INFLECTION")) return '<span class="badge badge-green mono">' + esc(s) + '</span>';
+        if (s.includes("EARLY FADE")) return '<span class="badge badge-yellow mono">' + esc(s) + '</span>';
+        return '<span class="badge badge-mono mono">' + esc(s) + '</span>';
+      };
+
+      const renderBmRow = function(sym, obj) {
+        if (!obj) return "";
+        const arr = STATE.secFlowMode === "cum" ? (obj.cum_1d_7d || []) : (obj.daily_7d || []);
+        return '<tr class="total-row">' +
+          '<td class="c mono">BM</td>' +
+          '<td class="mono"><strong>' + esc(sym) + '</strong> (Benchmark)</td>' +
+          '<td class="r mono">$' + Number(obj.price || 0).toFixed(2) + '</td>' +
+          '<td class="r mono ' + (obj.wtd_pct >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtPct(obj.wtd_pct) + '</td>' +
+          '<td>' + renderDrcBar(obj.drc) + '</td>' +
+          colHeaders.map(function(_, i) {
+            const v = arr[i] || 0;
+            return '<td class="heat-cell ' + heatClass(v) + '">' + fmtPct(v) + '</td>';
+          }).join("") +
+          '<td class="c mono">—</td>' +
+          '<td><span class="badge badge-inv mono">BENCHMARK</span></td>' +
+          '<td>Broad market reference anchor for Guardrail 6 relative-strength checks</td>' +
+        '</tr>';
+      };
+
+      document.getElementById("sectorsTableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th class="c">WTD #</th><th>GICS ETF &amp; Sector</th><th class="r">Close</th><th class="r">WTD %</th><th>DRC %</th>' +
+            thHeat +
+            '<th class="c">5D–7D → 1D–2D</th><th>v1.3.1 Flow Shift</th><th>Rotation &amp; Guardrail 6 Status</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            secs.map(function(s) {
+              const arr = STATE.secFlowMode === "cum" ? (s.cum || []) : (s.day || []);
+              return '<tr>' +
+                '<td class="c mono">#' + esc(s.rk) + '</td>' +
+                '<td><strong class="mono">' + esc(s.etf) + '</strong> <span class="txt-muted">' + esc(s.name) + '</span></td>' +
+                '<td class="r mono">$' + Number(s.px || 0).toFixed(2) + '</td>' +
+                '<td class="r mono ' + (s.wtd >= 0 ? "txt-pos" : "txt-neg") + '"><strong>' + fmtPct(s.wtd) + '</strong></td>' +
+                '<td>' + renderDrcBar(s.drc) + '</td>' +
+                colHeaders.map(function(_, i) {
+                  const v = arr[i] || 0;
+                  return '<td class="heat-cell ' + heatClass(v) + '">' + fmtPct(v) + '</td>';
+                }).join("") +
+                '<td class="c mono">#' + esc(s.rk57) + ' → #' + esc(s.rk12) + '</td>' +
+                '<td>' + shiftBadge(s.shift) + '</td>' +
+                '<td style="font-size:11.5px;">' + esc(s.note) + '</td>' +
+              '</tr>';
+            }).join("") +
+            renderBmRow("SPY", bm.SPY) +
+            renderBmRow("QQQ", bm.QQQ) +
+          '</tbody>' +
+        '</table>';
+    }
+
+    /* =========================================================================
+       9. TAB 5: RONNIE V 2027 TRACKER (ALL 12 TICKERS · ALL 8 REQUIRED COLUMNS)
+       ========================================================================= */
+    function renderTabRonnie(snap) {
+      const secMap = buildSecLookup(snap);
+      const list = Array.isArray(snap.ronnie_v) ? snap.ronnie_v : [];
+
+      const filtered = list.filter(function(r) {
+        const bp = String(r.bp_dca || "").toUpperCase();
+        const nm = String(r.name || "").toUpperCase();
+        if (STATE.ronnieFilter === "HELD") return nm.includes("HELD") || ["NFLX", "FPS"].includes(r.t);
+        if (STATE.ronnieFilter === "TIER1") return bp.includes("TIER 1");
+        if (STATE.ronnieFilter === "TIER2") return bp.includes("TIER 2");
+        if (STATE.ronnieFilter === "HIGH") return bp.includes("NEAR HIGHS");
+        if (STATE.ronnieFilter === "INFLOW") return ["XLC", "XLF"].includes(r.sec);
+        return true;
+      });
+
+      document.getElementById("ronnieTableWrap").innerHTML =
+        '<table class="swiss-table">' +
+          '<thead><tr>' +
+            '<th>1. Ticker &amp; Company</th>' +
+            '<th>2. Playbook Blueprint &amp; DCA Zone</th>' +
+            '<th class="r">3. Price, % Chg, 52W Range &amp; DRC %</th>' +
+            '<th>4. GICS Sector &amp; Flow Shift</th>' +
+            '<th>5. RSI(14) [Div], 20D EMA Dist %, [⚡ COIL] &amp; VWAP</th>' +
+            '<th>6. Fwd 2027 Valuation &amp; Core Catalyst</th>' +
+            '<th>7. Option Liquidity / IV &amp; 48h Shield</th>' +
+            '<th>8. Options Verdict &amp; Exact Single-Leg Setup</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            filtered.map(function(r) {
+              const secObj = secMap[r.sec] || {};
+              const shift = secObj.shift || "—";
+              return '<tr class="clickable-row" data-inspect-stock="' + esc(r.t) + '">' +
+                '<td><strong class="mono">' + esc(r.t) + '</strong><div class="txt-muted" style="font-size:10.5px;">' + esc(r.name) + '</div></td>' +
+                '<td style="font-size:11.5px;">' + esc(r.bp_dca) + '</td>' +
+                '<td class="r mono">' +
+                  '<div><strong>$' + Number(r.px).toFixed(2) + '</strong> <span class="' + (r.d1 >= 0 ? "txt-pos" : "txt-neg") + '">(' + fmtPct(r.d1) + ')</span></div>' +
+                  '<div style="font-size:10px;" class="txt-muted">5D ' + fmtPct(r.d5) + ' · 7D ' + fmtPct(r.d7) + '</div>' +
+                  '<div style="font-size:10px;" class="txt-muted">' + esc(r.rng52) + ' (' + fmtPct(r.dd52) + ') · DRC ' + Number(r.drc).toFixed(1) + '%</div>' +
+                '</td>' +
+                '<td><span class="badge badge-mono mono">' + esc(r.sec) + '</span><div style="margin-top:3px;">' +
+                  '<span class="badge ' + (shift.includes("LEADER") || shift.includes("INFLECTION") ? "badge-green" : shift.includes("FADE") ? "badge-yellow" : "badge-mono") + ' mono" style="font-size:9.5px;">' + esc(shift) + '</span>' +
+                '</div></td>' +
+                '<td>' +
+                  '<div class="mono"><strong>RSI ' + Number(r.rsi).toFixed(1) + '</strong> <span class="badge badge-mono mono">[' + esc(r.div) + ']</span> ' +
+                  (r.coil ? '<span class="badge badge-green mono">[⚡ COIL-READY]</span>' : '') + '</div>' +
+                  '<div class="mono txt-muted" style="font-size:10.5px;">20D EMA Dist: ' + fmtPct(r.ema_d) + '</div>' +
+                  '<div style="font-size:11px;">' + esc(r.vwap) + '</div>' +
+                '</td>' +
+                '<td style="font-size:11.5px;">' + esc(r.val27) + '</td>' +
+                '<td class="mono" style="font-size:11px;">' + esc(r.liq48) + '</td>' +
+                '<td style="font-size:11.5px;font-weight:700;">' + esc(r.verdict) + '</td>' +
+              '</tr>';
+            }).join("") +
+          '</tbody>' +
+        '</table>';
+    }
+
+    /* =========================================================================
+       10. SLIDE-UP INSPECTOR BOTTOM SHEET (BAY & STOCK DRILL-DOWN)
+       ========================================================================= */
+    function openBayInspector(bayId) {
+      const snap = getActiveSnap();
+      const ob = snap.option_bays || {};
+      const all = (ob.sleeve_a || []).concat(ob.sleeve_b || []).map(normBay);
+      const b = all.find(function(x) { return x.bay === bayId; });
+      if (!b) return;
+
+      document.getElementById("inspectorTitle").textContent = b.bay + " // " + b.ticker + " (" + b.sec + ")";
+      document.getElementById("inspectorSubtitle").textContent = b.contract + " · " + b.status;
+
+      const isCash = b.sec === "CASH" || b.ticker === "PROTECTED CASH";
+      document.getElementById("inspectorBody").innerHTML =
+        '<div class="kv-grid">' +
+          '<div class="kv-cell"><div class="kv-k">Slot Value ($1k Base)</div><div class="kv-v mono">' + fmtMoney(b.val, false) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">WTD $ / % P/L</div><div class="kv-v mono ' + (b.wtd_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(b.wtd_dlr, true) + ' (' + fmtPct(b.wtd_pct) + ')</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">1D $ / % P/L</div><div class="kv-v mono ' + (b.day_dlr >= 0 ? "txt-pos" : "txt-neg") + '">' + fmtMoney(b.day_dlr, true) + ' (' + fmtPct(b.day_pct) + ')</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Leverage / Delta</div><div class="kv-v mono">' + esc(b.lev) + ' · ' + esc(b.delta) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Locked Entry Anchor</div><div class="kv-v mono">' + esc(b.entry_dt) + (isCash ? "" : (" @ $" + Number(b.entry_px).toFixed(2))) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Current Stock / Mark</div><div class="kv-v mono">$' + Number(b.px).toFixed(2) + ' / ' + esc(b.mk) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">1st Trim Shelf</div><div class="kv-v mono">' + esc(b.trim1) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Full Target / Stop</div><div class="kv-v mono">' + esc(b.tgt) + ' / ' + esc(b.stop) + '</div></div>' +
+        '</div>' +
+        '<div class="mini-card" style="margin-bottom:10px;">' +
+          '<div class="kpi-label">Confluence Factors &amp; Guardrail 5A / 2B Status</div>' +
+          '<div style="font-size:12.5px;">' + esc(b.factors) + '</div>' +
+          '<div class="mono txt-muted" style="font-size:11px;">Guardrail 2B / 10D Timer: ' + esc(b.timer) + ' · Sector Rank: ' + esc(b.sec_rk) + '</div>' +
+          '<div><span class="badge badge-green mono">' + esc(b.verdict) + '</span></div>' +
+        '</div>' +
+        (!isCash
+          ? '<button type="button" class="btn btn-inv" data-inspect-stock="' + esc(b.ticker) + '">🔬 Open Underlying Stock Confluence (' + esc(b.ticker) + ')</button>'
+          : '');
+
+      document.getElementById("inspectorBackdrop").classList.add("open");
+    }
+
+    function openStockInspector(ticker) {
+      const snap = getActiveSnap();
+      const secMap = buildSecLookup(snap);
+      const pool = (snap.top20 || []).concat(snap.on_deck_bench || []).concat(snap.coiled_rockets || []).map(function(s) {
+        return normStock(s, secMap);
+      });
+      let st = pool.find(function(x) { return x.t === ticker; });
+      const rv = (snap.ronnie_v || []).find(function(x) { return x.t === ticker; });
+
+      if (!st && rv) {
+        st = normStock({
+          t: rv.t, name: rv.name, sec: rv.sec, px: rv.px,
+          tr: rv.d1 >= 0 ? "G" : "Y", vol: "Y", rvol: "—", val: "G", val_m: rv.val27,
+          drc: rv.drc, ema_d: rv.ema_d, coil: rv.coil, rsi: rv.rsi, div: rv.div,
+          cum: [rv.d1, 0, 0, 0, rv.d5, 0, rv.d7], day: [0,0,0,0,0,0,rv.d1],
+          dd52: rv.dd52, opt: rv.verdict, bin48: rv.liq48
+        }, secMap);
+      }
+      if (!st) return;
+
+      document.getElementById("inspectorTitle").textContent = st.t + " — " + st.name + " (" + st.sec + ")";
+      document.getElementById("inspectorSubtitle").textContent =
+        "$" + st.px.toFixed(2) + " · " + (st.secShift || st.sec) + " · RSI(14) " + st.rsi.toFixed(1) + " [" + st.div + "]";
+
+      const renderMiniTape = function(labels, arr) {
+        return '<table class="swiss-table" style="margin-bottom:10px;"><thead><tr>' +
+          labels.map(function(l) { return '<th class="r mono">' + esc(l) + '</th>'; }).join("") +
+          '</tr></thead><tbody><tr>' +
+          labels.map(function(_, i) {
+            const v = arr[i] || 0;
+            return '<td class="heat-cell ' + heatClass(v) + '">' + fmtPct(v) + '</td>';
+          }).join("") +
+          '</tr></tbody></table>';
+      };
+
+      document.getElementById("inspectorBody").innerHTML =
+        '<div class="kv-grid">' +
+          '<div class="kv-cell"><div class="kv-k">Official Close</div><div class="kv-v mono">$' + st.px.toFixed(2) + ' (' + fmtPct(st.cum[0]) + ')</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Confluence Score</div><div class="kv-v">' + renderConfluenceDots(st.dots) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Daily Range Close</div><div class="kv-v mono">' + st.drc.toFixed(1) + '% ' + (st.coil ? "⚡ COIL" : "") + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">20D EMA Dist %</div><div class="kv-v mono">' + fmtPct(st.ema_d) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Valuation</div><div class="kv-v mono" style="font-size:11.5px;">' + esc(st.val_m) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">1st Trim / PT</div><div class="kv-v mono">' + (st.trim1 ? ("$" + st.trim1.toFixed(2) + " (+" + st.trimGap.toFixed(1) + "%)") : "—") + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Full Target</div><div class="kv-v mono">$' + esc(st.tgt) + '</div></div>' +
+          '<div class="kv-cell"><div class="kv-k">Daily-Close Stop</div><div class="kv-v mono">&lt;$' + esc(st.stop) + '</div></div>' +
+        '</div>' +
+        '<div class="kpi-label" style="margin-bottom:4px;">1D–7D Cumulative Money-Flow Array (%)</div>' +
+        renderMiniTape(CUM_LABELS, st.cum) +
+        '<div class="kpi-label" style="margin-bottom:4px;">7-Session Day-by-Day Institutional Tape (%)</div>' +
+        renderMiniTape(DAILY_DATES_DEFAULT, st.day) +
+        '<div class="mini-card">' +
+          '<div class="kpi-label">Single-Leg Option Play &amp; Guardrail 2A 5-Second Broker Check</div>' +
+          '<div class="mono" style="font-weight:700;font-size:12.5px;">' + esc(st.opt) + '</div>' +
+          (st.trig3x ? '<div class="mono txt-pos" style="font-size:11.5px;">~3x Ignition Trigger: ' + esc(st.trig3x) + ' (9:15 AM CT 15m close + &gt;=1.3x RVOL)</div>' : '') +
+          '<div class="txt-muted mono" style="font-size:11px;">Binary Shield: ' + esc(st.bin48) + '</div>' +
+          (rv ? '<div style="border-top:1px solid var(--border);padding-top:6px;margin-top:4px;font-size:11.5px;"><strong>Ronnie V 2027 Playbook:</strong> ' + esc(rv.bp_dca) + ' — ' + esc(rv.verdict) + '</div>' : '') +
+        '</div>';
+
+      document.getElementById("inspectorBackdrop").classList.add("open");
+    }
+
+    /* =========================================================================
+       11. MASTER RENDER & EVENT LISTENERS
+       ========================================================================= */
+    function renderAll() {
+      applyTheme();
+      const snap = getActiveSnap();
+      renderHeader(snap);
+      renderTabOverview(snap);
+      renderTabBays(snap);
+      renderTabTop20(snap);
+      renderTabSectors(snap);
+      renderTabRonnie(snap);
+    }
+
+    function switchTab(tabId) {
+      STATE.activeTab = tabId;
+      document.querySelectorAll(".tab-pane").forEach(function(p) {
+        p.classList.toggle("active", p.id === tabId);
+      });
+      document.querySelectorAll("[data-tab]").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openDrawer() {
+      document.getElementById("inputScriptUrl").value = lsGet(LS_KEYS.SCRIPT_URL, "");
+      document.getElementById("inputSecretPin").value = lsGet(LS_KEYS.PIN, "");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function initEvents() {
+      // Tab Navigation (Desktop + Mobile Bottom Bar)
+      document.querySelectorAll("[data-tab]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      // Session Switcher
+      document.getElementById("sessionSelect").addEventListener("change", function(e) {
+        STATE.activeSessionId = e.target.value;
+        renderAll();
+      });
+
+      // Privacy Toggle
+      document.getElementById("btnPrivacyToggle").addEventListener("click", function() {
+        STATE.privacy = STATE.privacy === "personal" ? "subscriber" : "personal";
+        lsSet(LS_KEYS.PRIVACY, STATE.privacy);
+        renderAll();
+        showToast(STATE.privacy === "personal" ? "Personal + $10k View Active" : "Subscriber $10k Clean Mode Active");
+      });
+
+      // Theme Toggle
+      document.getElementById("btnThemeToggle").addEventListener("click", function() {
+        STATE.theme = STATE.theme === "ink" ? "paper" : "ink";
+        lsSet(LS_KEYS.THEME, STATE.theme);
+        applyTheme();
+      });
+
+      // Chart Mode Toggle
+      document.getElementById("btnChartCurve").addEventListener("click", function() {
+        STATE.chartMode = "curve";
+        renderOverviewChart(getActiveSnap());
+      });
+      document.getElementById("btnChartWaterfall").addEventListener("click", function() {
+        STATE.chartMode = "waterfall";
+        renderOverviewChart(getActiveSnap());
+      });
+
+      // Bay Sleeve Filter
+      document.getElementById("baySleeveFilterBar").addEventListener("click", function(e) {
+        const btn = e.target.closest("[data-bay-filter]");
+        if (!btn) return;
+        STATE.bayFilter = btn.getAttribute("data-bay-filter");
+        document.querySelectorAll("[data-bay-filter]").forEach(function(b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderTabBays(getActiveSnap());
+      });
+
+      // Top 20 Flow Mode & Search & Criteria Chips
+      document.getElementById("btnFlowCum").addEventListener("click", function() {
+        STATE.top20FlowMode = "cum";
+        renderTabTop20(getActiveSnap());
+      });
+      document.getElementById("btnFlowDaily").addEventListener("click", function() {
+        STATE.top20FlowMode = "daily";
+        renderTabTop20(getActiveSnap());
+      });
+      document.getElementById("top20Search").addEventListener("input", function(e) {
+        STATE.top20Query = e.target.value || "";
+        renderTabTop20(getActiveSnap());
+      });
+      document.getElementById("top20CriteriaChips").addEventListener("click", function(e) {
+        const btn = e.target.closest("[data-t20-chip]");
+        if (!btn) return;
+        STATE.top20Filter = btn.getAttribute("data-t20-chip");
+        renderTabTop20(getActiveSnap());
+      });
+
+      // Sector Flow Mode
+      document.getElementById("btnSecCum").addEventListener("click", function() {
+        STATE.secFlowMode = "cum";
+        renderTabSectors(getActiveSnap());
+      });
+      document.getElementById("btnSecDaily").addEventListener("click", function() {
+        STATE.secFlowMode = "daily";
+        renderTabSectors(getActiveSnap());
+      });
+
+      // Ronnie V Filter Chips
+      document.getElementById("ronnieFilterChips").addEventListener("click", function(e) {
+        const btn = e.target.closest("[data-rv-filter]");
+        if (!btn) return;
+        STATE.ronnieFilter = btn.getAttribute("data-rv-filter");
+        document.querySelectorAll("[data-rv-filter]").forEach(function(b) {
+          b.classList.toggle("active", b === btn);
+        });
+        renderTabRonnie(getActiveSnap());
+      });
+
+      // Delegated Inspector Openers (Bay or Stock)
+      document.body.addEventListener("click", function(e) {
+        const bayEl = e.target.closest("[data-inspect-bay]");
+        if (bayEl) {
+          openBayInspector(bayEl.getAttribute("data-inspect-bay"));
+          return;
+        }
+        const stEl = e.target.closest("[data-inspect-stock]");
+        if (stEl) {
+          openStockInspector(stEl.getAttribute("data-inspect-stock"));
+        }
+      });
+
+      // Close Modals
+      document.getElementById("btnCloseInspector").addEventListener("click", function() {
+        document.getElementById("inspectorBackdrop").classList.remove("open");
+      });
+      document.getElementById("inspectorBackdrop").addEventListener("click", function(e) {
+        if (e.target.id === "inspectorBackdrop") e.target.classList.remove("open");
+      });
+
+      // Sync Now & Drawer Controls
+      document.getElementById("btnSyncNow").addEventListener("click", function() {
+        syncFromGoogleSheet(false);
+      });
+      document.getElementById("btnOpenDrawer").addEventListener("click", openDrawer);
+      document.getElementById("btnCloseDrawer").addEventListener("click", function() {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      });
+      document.getElementById("drawerBackdrop").addEventListener("click", function(e) {
+        if (e.target.id === "drawerBackdrop") e.target.classList.remove("open");
+      });
+
+      document.getElementById("btnTogglePinVis").addEventListener("click", function() {
+        const inp = document.getElementById("inputSecretPin");
+        const isPw = inp.type === "password";
+        inp.type = isPw ? "text" : "password";
+        this.textContent = isPw ? "Hide" : "Show";
+      });
+
+      document.getElementById("btnSaveAndSync").addEventListener("click", function() {
+        const u = document.getElementById("inputScriptUrl").value.trim();
+        const p = document.getElementById("inputSecretPin").value.trim();
+        lsSet(LS_KEYS.SCRIPT_URL, u);
+        lsSet(LS_KEYS.PIN, p);
+        syncFromGoogleSheet(false);
+      });
+
+      document.getElementById("btnExportActiveJson").addEventListener("click", function() {
+        const raw = JSON.stringify(getActiveSnap());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(raw).then(function() {
+            showToast("✓ Copied active snapshot JSON");
+          }).catch(function() {
+            document.getElementById("textareaQuickPaste").value = raw;
+            showToast("JSON placed in textarea below");
+          });
+        } else {
+          document.getElementById("textareaQuickPaste").value = raw;
+          showToast("JSON placed in textarea below");
+        }
+      });
+
+      document.getElementById("btnClearLocalCache").addEventListener("click", function() {
+        lsRemove(LS_KEYS.SNAPSHOTS);
+        lsRemove(LS_KEYS.LAST_SYNC);
+        STATE.snapshots = [DEFAULT_SNAPSHOT];
+        STATE.activeSessionId = DEFAULT_SNAPSHOT.session_id;
+        renderAll();
+        document.getElementById("drawerSyncMsg").textContent = "Reset to embedded Official Week 1 (2026-12-24_M3) baseline.";
+        showToast("Local snapshot cache reset");
+      });
+
+      // Quick-Paste JSON Validator & Loader
+      document.getElementById("btnImportJson").addEventListener("click", function() {
+        const raw = document.getElementById("textareaQuickPaste").value.trim();
+        const msgEl = document.getElementById("quickPasteMsg");
+        if (!raw) {
+          msgEl.textContent = "Paste a v1.3.2 JSON snapshot first.";
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed.snapshots) ? parsed.snapshots : [parsed];
+          const valid = list.filter(function(x) { return x && x.session_id && x.macro && x.model_scoreboard; });
+          if (!valid.length) {
+            throw new Error("Missing session_id, macro, or model_scoreboard keys");
+          }
+          mergeSnapshots(valid);
+          STATE.activeSessionId = valid[0].session_id;
+          renderAll();
+          msgEl.textContent = "✓ Loaded " + valid[0].session_id;
+          document.getElementById("textareaQuickPaste").value = "";
+          document.getElementById("drawerBackdrop").classList.remove("open");
+          showToast("✓ Loaded snapshot " + valid[0].session_id);
+        } catch (err) {
+          msgEl.textContent = "✕ Invalid JSON: " + (err && err.message ? err.message : String(err));
+        }
+      });
+
+      // PWA Install Prompt
+      window.addEventListener("beforeinstallprompt", function(e) {
+        e.preventDefault();
+        STATE.deferredInstallPrompt = e;
+      });
+
+      document.getElementById("btnInstallApp").addEventListener("click", async function() {
+        if (STATE.deferredInstallPrompt) {
+          STATE.deferredInstallPrompt.prompt();
+          await STATE.deferredInstallPrompt.userChoice;
+          STATE.deferredInstallPrompt = null;
+        } else {
+          document.getElementById("installBackdrop").classList.add("open");
+        }
+      });
+      document.getElementById("btnCloseInstallModal").addEventListener("click", function() {
+        document.getElementById("installBackdrop").classList.remove("open");
+      });
+      document.getElementById("installBackdrop").addEventListener("click", function(e) {
+        if (e.target.id === "installBackdrop") e.target.classList.remove("open");
+      });
+    }
+
+    /* =========================================================================
+       12. BOOTSTRAP & SERVICE WORKER REGISTRATION
+       ========================================================================= */
+    function boot() {
+      try {
+        const cached = JSON.parse(lsGet(LS_KEYS.SNAPSHOTS, "null"));
+        if (Array.isArray(cached) && cached.length) {
+          mergeSnapshots(cached);
+        }
+      } catch (_) {}
+
+      initEvents();
+      renderAll();
+
+      // Automatic CORS-safe background fetch on app open when credentials exist
+      const hasUrl = Boolean((lsGet(LS_KEYS.SCRIPT_URL, "") || "").trim());
+      const hasPin = Boolean((lsGet(LS_KEYS.PIN, "") || "").trim());
+      if (hasUrl && hasPin) {
+        syncFromGoogleSheet(true);
+      }
+    }
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function() {});
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", boot);
+  </script>
+</body>
+</html>
